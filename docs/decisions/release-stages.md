@@ -9,8 +9,8 @@ related: [how-we-decide, status-semantics, components-and-patterns]
 
 ## Decision
 
-1. **Inception.** Shaped in the open: names, props and pages can still change without notice. Vita itself is in Inception today.
-2. **Experimental.** The shape holds and people can build on it; details still move, and breaking changes come with a note.
+1. **Inception.** Shaped in the open: names, props and pages can still change without notice.
+2. **Experimental.** The shape holds and people can build on it; details still move, and breaking changes come with a note. Vita itself is Experimental today.
 3. **Stable.** Decided and enforced: changes follow `how-we-decide`, never a silent reversal.
 
 ## How it shows
@@ -26,3 +26,7 @@ related: [how-we-decide, status-semantics, components-and-patterns]
 ## Revision (2026-10-03)
 
 - **Draft is renamed Inception.** "Draft" is already an object status (Status semantics); a release stage needs its own word. Pages use `status: inception`.
+
+## Revision (2026-12-08)
+
+- **Vita itself moves to Experimental.** Since October the work has refined and added to Vita rather than reshaped it, so makers can build on it. Phones and 15 pages aren't stable yet, so Vita stops short of Stable.
