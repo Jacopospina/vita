@@ -79,7 +79,7 @@ const adoption = [
 
 export function GuidelinesPage() {
   return (
-    <Container className="max-w-5xl py-10">
+    <Container className="max-w-5xl py-5 md:py-8">
       <Stack gap="3xl" className="stagger">
         <Stack gap="xs">
           <Text variant="large-title" as="h1">About Vita</Text>
