@@ -140,18 +140,18 @@ Are items uniform records with the same attributes?
 
 ## Red flags
 
-If you catch yourself doing any of these, stop and re-read this page:
+If you catch yourself doing any of these, switch to what follows the arrow, and re-read this page:
 
-- Writing a `div` with `onClick`.
-- A placeholder used as the only label.
-- A search that shows blank space when nothing matches.
-- A shortcut that no tooltip shows.
-- Filters applied but not visible as tags.
-- A second primary button.
-- A modal that opens another modal.
-- A tooltip containing a link.
-- A table with one column.
-- Tabs with one tab.
-- An accordion with one item.
-- A dropdown with two options.
-- A checkbox that saves instantly.
+- Writing a `div` with `onClick` → a `Button`, `Link` or `ClickableTile`.
+- A placeholder used as the only label → a visible label; the placeholder is only an example.
+- A search that shows blank space when nothing matches → an `EmptyState` that says nothing matches and how to broaden.
+- A shortcut that no tooltip shows → its keys in the control's tooltip.
+- Filters applied but not visible as tags → every applied filter as a tag.
+- A second primary button → one primary, the rest secondary in a `ButtonSet`.
+- A modal that opens another modal → a disclosure inside it, or the flow as a page.
+- A tooltip containing a link → a `Toggletip` or `Popover`.
+- A table with one column → a `ContainedList` or `List`.
+- Tabs with one tab → the content on its own.
+- An accordion with one item → a `Disclosure` or `ExpandableTile`.
+- A dropdown with two options → a `RadioGroup`, or a `Toggle` or `Checkbox` when it's on/off.
+- A checkbox that saves instantly → a `Toggle`; a checkbox applies on submit.

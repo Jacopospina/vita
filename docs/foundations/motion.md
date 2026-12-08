@@ -7,7 +7,7 @@ use_when:
 avoid_when:
   - Switching transitions off on a component → tune duration or easing instead
   - Raw durations or cubic-beziers (duration-300, ease-[...]) → use tokens
-  - Decorative loops, parallax, attention-seeking bounces
+  - Decorative loops, parallax, attention-seeking bounces → motion only where something changes
 ---
 
 > [!IMPORTANT] Vita reflects the life of the product behind it. If a position, size, color, value or variant changes, it moves there, it never jumps.

@@ -17,6 +17,7 @@ related: [cli, skills, registry, theming]
 - **Your agent's know-how.** The [[skills|`.claude/skills/vita-*`]] and [[rules|the Vita block in `AGENTS.md`]] your agent reads before it builds, plus a [[check on every file it changes|an edit hook that runs the audit]].
 - **A quality check.** One [[command|`npm run vita:audit`]] that flags anything not built from Vita.
 - **A place for your product.** [[Files|`vita/product.md`, `vita/personae/`, `vita/taxonomy.json`]] where you describe what you make and who it's for.
+- **Feedback for Vita.** [[A file|`vita/feedback.md`]] where your agents note what Vita lacked each time they finish, so Vita can learn it.
 
 ## Then
 

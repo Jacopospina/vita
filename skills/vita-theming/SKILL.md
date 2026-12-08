@@ -5,7 +5,7 @@ description: Personalise Vita for a product or brand by changing only the theme 
 
 # Vita Theming
 
-Everything visual derives from about 10 knobs in `src/styles/vita/theme.css`. **Edit only that file.** Never override tokens or component classes.
+Everything visual derives from about 10 knobs in `src/styles/vita/theme.css`. **Edit only that file,** because every token and component class derives from it, and an override anywhere else is a value the knobs stop reaching.
 
 ## Map the request to knobs
 
@@ -23,10 +23,10 @@ Everything visual derives from about 10 knobs in `src/styles/vita/theme.css`. **
 ## Guardrails
 
 1. **Contrast check after any color change:** labels on the primary turn black on their own once white drops under APCA Lc 45. What can still fail is a light brand on the light page: under APCA Lc 30 (the theme panel's dial flags it), darken the brand or warn the user.
-2. **Support hues keep their meaning:** you can shift success/warning/error/info hues by ±15°, but never swap them.
+2. **Support hues keep their meaning:** you can shift success/warning/error/info hues by ±15°, each staying in its own role, because people already read green as success and red as error.
 3. **Density follows the primary persona**, not taste (see `vita/personae`).
 4. **One sans and one mono.** A display face is allowed only for marketing surfaces.
-5. **Don't change semantic tokens** (`tokens.css`) per product. If a new semantic role is needed, that's a design-system change.
+5. **Semantic tokens (`tokens.css`) stay the same in every product,** so each one means the same thing everywhere; a new semantic role is a design-system change.
 6. **Corners always come from the radius knob.** Whatever radius the product picks (Default or its own), every corner follows it: no `rounded-none`, no local radius. After a radius change, check a picker, a tree row, a tile and a panel; a corner that didn't move is a bug to fix in the component, not in the theme.
 
 ## Deliver

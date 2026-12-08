@@ -5,8 +5,8 @@ status: stable
 use_when:
   - Coloring anything, via semantic utilities (bg-layer-1, text-muted-foreground, border-border-subtle)
 avoid_when:
-  - Palette colors in product code (bg-blue-500) → they don't exist as utilities
-  - Hex/rgb/oklch literals → forbidden
+  - Palette colors in product code (bg-blue-500) → semantic tokens, since palette utilities don't exist
+  - Hex/rgb/oklch literals → only semantic tokens
   - Color as the only carrier of meaning → pair it with an icon and text
 ---
 

@@ -29,9 +29,9 @@ related: [live-waveform, mic-selector, thinking, agent-conversation, composer]
 
 ## Don't
 
-- **Don't record before Start.** No pre-warming the microphone, ever.
+- **Don't record before Start.** The microphone opens only when the person presses Start, with no pre-warming, so nothing is heard before they choose to talk.
 - **Don't hide that sound is flowing.** If the microphone is live, the waveform shows it.
-- **Don't animate a fake waveform** outside previews.
+- **Don't animate a fake waveform.** Outside previews it moves only with real sound, so it stays a true sign that sound is flowing.
 
 ## States of the bar
 

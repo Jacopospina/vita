@@ -7,13 +7,13 @@ import { IconPlaceholder } from "@/registry/ui/icon-placeholder"
 import { Truncate } from "@/registry/ui/truncate"
 import { Avatar } from "@/registry/ui/avatar"
 import { Separator } from "@/registry/ui/separator"
-import { SideNavItem, sideNavRow, sideNavTileInset } from "@/registry/ui/ui-shell"
+import { SideNavItem, sideNavRow, sideNavTileInset, useCloseNav } from "@/registry/ui/ui-shell"
 import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@/registry/ui/popover"
 import { ContentSwitcher } from "@/registry/ui/content-switcher"
 
 /**
- * SideNavigation, a side nav that goes one level deeper in place: a group's row slides its own pages in, and the
- * level's top row slides back. The account sits at the foot. Goes inside LeftPanel; two levels at most.
+ * SideNavigation, a side nav that goes one level deeper in place: a group's row opens its first page and slides its
+ * own pages in, and the level's top row slides back. The account sits at the foot. Goes inside LeftPanel; two levels at most.
  * Every area is one page → SideNavItem rows. The rail, or groups used side by side → SideNavMenu.
  */
 export interface SideNavigationLink {
@@ -65,7 +65,13 @@ const asEntry = (e: SideNavigationLink | SideNavigationGroup) =>
     ? { ...e.items[0], label: e.label, icon: e.icon ?? e.items[0].icon, badge: e.badge ?? e.items[0].badge }
     : e
 
+/** A section's rows. A group with no pages has no first page to open, so it gets no row. */
+const rowsOf = (s: SideNavigationSection) => s.items.filter((e) => !isGroup(e) || e.items.length > 0).map(asEntry)
+
 const row = cn(sideNavRow, "w-full text-left")
+
+/** ⌘-, Ctrl-, Shift- and Alt-clicks keep the browser's own meaning, like opening a new tab. */
+const plain = (e: React.MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
 
 /** A sequence is six beats at most: later rows share the sixth. */
 const beats = ["[--beat:0]", "[--beat:1]", "[--beat:2]", "[--beat:3]", "[--beat:4]", "[--beat:5]"]
@@ -83,7 +89,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
   onLogOut?: () => void
   className?: string
 }) {
-  const groups = sections.flatMap((s) => s.items.map(asEntry)).filter(isGroup)
+  const groups = sections.flatMap(rowsOf).filter(isGroup)
   const levelOf = (id?: string) => groups.find((g) => g.items.some((i) => i.id === id))?.id ?? null
   const [level, setLevel] = React.useState(() => levelOf(current))
   // A new current page brings its level into view.
@@ -105,6 +111,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
 
   const open = (id: string) => { focusNext.current = `back:${id}`; setLevel(id) }
   const back = (id: string) => { focusNext.current = `row:${id}`; setLevel(null) }
+  const closeNav = useCloseNav()
 
   const link = (l: SideNavigationLink, main?: boolean) => (
     <SideNavItem
@@ -114,7 +121,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
       badge={l.badge}
       active={l.id === current}
       onClick={(e) => {
-        if (!onNavigate || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        if (!onNavigate || !plain(e)) return
         e.preventDefault()
         onNavigate(l)
       }}
@@ -123,7 +130,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
     </SideNavItem>
   )
 
-  const sectionStart = sections.map((_, i) => sections.slice(0, i).reduce((n, s) => n + (s.title ? 1 : 0) + s.items.length, 0))
+  const sectionStart = sections.map((_, i) => sections.slice(0, i).reduce((n, s) => n + (s.title ? 1 : 0) + rowsOf(s).length, 0))
 
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
@@ -138,15 +145,28 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                     <p className="flex h-8 items-end px-2.5 pb-1 text-footnote font-semibold text-muted-foreground">{s.title}</p>
                   </Beat>
                 )}
-                {s.items.map(asEntry).map((e, n) => {
+                {rowsOf(s).map((e, n) => {
                   if (!isGroup(e)) return <Beat key={e.id} i={first + n} from="left">{link(e, true)}</Beat>
-                  // Never marked current, even holding the current page: it leads somewhere, only a page is where you are.
+                  // A group isn't a page: it opens its first one, so its row is never marked.
+                  const page = e.items[0]
                   return (
                     <Beat key={e.id} i={first + n} from="left">
-                      <button
+                      <a
                         ref={keep(`row:${e.id}`)}
-                        type="button"
-                        onClick={() => open(e.id)}
+                        href={page.href}
+                        onClick={(ev) => {
+                          if (!plain(ev)) return
+                          open(e.id)
+                          // Already on its first page: nothing to load, so the phone menu stays open on the list.
+                          if (page.id === current) {
+                            ev.preventDefault()
+                            return
+                          }
+                          closeNav()
+                          if (!onNavigate) return
+                          ev.preventDefault()
+                          onNavigate(page)
+                        }}
                         className={cn("group/go relative", row, e.icon && sideNavTileInset)}
                       >
                         {e.icon && <IconPlaceholder icon={e.icon} tone="brand" size="sm" />}
@@ -155,7 +175,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                           {e.badge}
                           <Icon as={ChevronRight} className="text-muted-foreground duration-fast-02 group-hover/go:translate-x-0.5" />
                         </span>
-                      </button>
+                      </a>
                     </Beat>
                   )
                 })}

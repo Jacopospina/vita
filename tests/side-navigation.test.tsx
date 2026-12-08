@@ -3,6 +3,8 @@ import { render, cleanup, fireEvent, screen, within } from "@testing-library/rea
 import { Dashboard, Settings } from "@/registry/icons"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
 import { Counter } from "@/registry/ui/counter"
+import { Shell, Header, LeftPanel } from "@/registry/ui/ui-shell"
+import { TooltipProvider } from "@/registry/ui/tooltip"
 
 afterEach(cleanup)
 
@@ -25,7 +27,7 @@ const sections: SideNavigationSection[] = [
 ]
 
 const backRow = () => screen.getByRole("button", { name: "Settings, back to main menu" })
-const groupRow = () => screen.getByRole("button", { name: "Settings" })
+const groupRow = () => screen.getByRole("link", { name: "Settings" })
 const isShown = (el: HTMLElement) => el.closest("[inert]") === null
 
 describe("SideNavigation", () => {
@@ -48,11 +50,54 @@ describe("SideNavigation", () => {
     expect(document.activeElement).toBe(groupRow())
   })
 
-  it("never marks a group row, even the one holding the current page", () => {
+  it("never marks a group, even the one that holds the current page", () => {
     render(<SideNavigation sections={sections} current="general" />)
     fireEvent.click(backRow())
-    expect(groupRow().hasAttribute("aria-current")).toBe(false)
+    expect(groupRow().getAttribute("aria-current")).toBeNull()
     expect(groupRow().className).not.toContain("bg-active")
+  })
+
+  it("opens a group's first page with its level, and leaves modified clicks to the browser", () => {
+    const onNavigate = vi.fn()
+    render(<SideNavigation sections={sections} current="dashboard" onNavigate={onNavigate} />)
+    expect(groupRow().getAttribute("href")).toBe("#general")
+    expect(fireEvent.click(groupRow(), { metaKey: true })).toBe(true)
+    expect(onNavigate).not.toHaveBeenCalled()
+    expect(isShown(backRow())).toBe(false)
+    expect(fireEvent.click(groupRow())).toBe(false)
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: "general" }))
+    expect(isShown(backRow())).toBe(true)
+  })
+
+  it("only opens the level when the group's first page is already open", () => {
+    const onNavigate = vi.fn()
+    render(<SideNavigation sections={sections} current="general" onNavigate={onNavigate} />)
+    fireEvent.click(backRow())
+    expect(fireEvent.click(groupRow())).toBe(false)
+    expect(onNavigate).not.toHaveBeenCalled()
+    expect(isShown(backRow())).toBe(true)
+  })
+
+  it("closes the phone menu only when a group opens a page", () => {
+    const app = (current: string) => (
+      <TooltipProvider>
+        <Shell>
+          <Header productName="Theo" />
+          <LeftPanel>
+            <SideNavigation sections={sections} current={current} onNavigate={() => {}} />
+          </LeftPanel>
+        </Shell>
+      </TooltipProvider>
+    )
+    const { rerender } = render(app("general"))
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }))
+    fireEvent.click(backRow())
+    fireEvent.click(groupRow())
+    expect(screen.getByRole("button", { name: "Close menu" })).toBeTruthy()
+    rerender(app("billing"))
+    fireEvent.click(backRow())
+    fireEvent.click(groupRow())
+    expect(screen.queryByRole("button", { name: "Close menu" })).toBeNull()
   })
 
   it("follows the current page", () => {
@@ -61,17 +106,24 @@ describe("SideNavigation", () => {
     expect(isShown(backRow())).toBe(true)
   })
 
-  it("shows a group of one page as a link under the group's name", () => {
-    render(<SideNavigation sections={sections} />)
-    expect(screen.getByRole("link", { name: "Help" }).getAttribute("href")).toBe("#docs")
-    expect(screen.queryByRole("button", { name: "Help" })).toBeNull()
+  it("shows a group of one page as a link under the group's name, marked while its page is open", () => {
+    render(<SideNavigation sections={sections} current="docs" />)
+    const help = screen.getByRole("link", { name: "Help" })
+    expect(help.getAttribute("href")).toBe("#docs")
+    expect(help.getAttribute("aria-current")).toBe("page")
+    expect(screen.queryByRole("button", { name: "Help, back to main menu" })).toBeNull()
+  })
+
+  it("leaves out a group with no pages", () => {
+    render(<SideNavigation sections={[{ items: [...sections[0].items, { id: "empty", label: "Empty", items: [] }] }]} />)
+    expect(screen.queryByText("Empty")).toBeNull()
   })
 
   it("puts a group's count just before its chevron, for screen readers too", () => {
     const todo = [{ id: "connect", label: "Connect your tools", href: "#connect" }, { id: "invite", label: "Invite your team", href: "#invite" }]
     render(<SideNavigation sections={[{ items: [{ id: "setup", label: "Finish setting up", badge: <Counter value={todo.length} label="left" tone="error" size="sm" />, items: todo }] }]} />)
     // jsdom has no layout, so it adds no space between the label and the count the way a browser does.
-    const row = screen.getByRole("button", { name: /^Finish setting up\W*2 left$/ })
+    const row = screen.getByRole("link", { name: /^Finish setting up\W*2 left$/ })
     const [count, chevron] = Array.from(row.lastElementChild!.children)
     expect(within(count as HTMLElement).getByText("2 left")).toBeTruthy()
     expect(chevron.tagName.toLowerCase()).toBe("svg")

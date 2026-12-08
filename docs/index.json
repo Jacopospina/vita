@@ -83,7 +83,7 @@
       "slug": "skills",
       "path": "docs/getting-started/skills.md",
       "title": "Skills",
-      "summary": "Seven skills teach AI agents to design and build with Vita like a designer would, installed with Vita into every product.",
+      "summary": "Eight skills teach AI agents to design and build with Vita like a designer would, installed with Vita into every product.",
       "status": "stable",
       "related": [
         "vita-for-ai",
@@ -118,7 +118,7 @@
         "Always"
       ],
       "avoid_when": [
-        "Never \"add accessibility later\""
+        "Never \"add accessibility later\" → check it before calling UI done"
       ]
     },
     {
@@ -132,8 +132,8 @@
         "Coloring anything, via semantic utilities (bg-layer-1, text-muted-foreground, border-border-subtle)"
       ],
       "avoid_when": [
-        "Palette colors in product code (bg-blue-500) → they don't exist as utilities",
-        "Hex/rgb/oklch literals → forbidden",
+        "Palette colors in product code (bg-blue-500) → semantic tokens, since palette utilities don't exist",
+        "Hex/rgb/oklch literals → only semantic tokens",
         "Color as the only carrier of meaning → pair it with an icon and text"
       ]
     },
@@ -191,8 +191,8 @@
         "Icon-only controls with universal meaning (close, search, menu, overflow), always with a tooltip"
       ],
       "avoid_when": [
-        "Other icon libraries → forbidden",
-        "Decorating headings or list items",
+        "Other icon libraries → only Vita's icons",
+        "Decorating headings or list items → the words alone",
         "Large illustrative use → Pictogram"
       ]
     },
@@ -225,7 +225,7 @@
       "avoid_when": [
         "Switching transitions off on a component → tune duration or easing instead",
         "Raw durations or cubic-beziers (duration-300, ease-[...]) → use tokens",
-        "Decorative loops, parallax, attention-seeking bounces"
+        "Decorative loops, parallax, attention-seeking bounces → motion only where something changes"
       ]
     },
     {
@@ -257,8 +257,8 @@
         "Any padding, margin or gap"
       ],
       "avoid_when": [
-        "Arbitrary values like p-[13px] → forbidden",
-        "Off-scale steps (p-5, gap-7, m-9) → the audit rejects them"
+        "Arbitrary values like p-[13px] → only steps on the scale",
+        "Off-scale steps (p-7, gap-7, m-9) → a step on the scale, since the audit rejects the rest"
       ]
     },
     {
@@ -297,7 +297,7 @@
         "Any text, pick the ROLE (title-2, body, caption), not a size"
       ],
       "avoid_when": [
-        "Tailwind sizes (text-sm, text-2xl) → they don't exist in Vita",
+        "Tailwind sizes (text-sm, text-2xl) → a role such as body or caption, since those sizes don't exist in Vita",
         "Changing size to create emphasis inside a paragraph → use font-medium or font-semibold"
       ]
     },
@@ -407,7 +407,7 @@
         "Detail pages reached from a list, where \"up\" is meaningful"
       ],
       "avoid_when": [
-        "Flat products (≤ 2 levels) → the side nav already tells users where they are",
+        "Flat products (≤ 2 levels) → no breadcrumb, since the side nav already tells users where they are",
         "Showing history (\"back\") → browser back / explicit Back button in flows",
         "Steps in a process → ProgressIndicator"
       ],
@@ -656,7 +656,7 @@
         "Few rows of key/value details → StructuredList",
         "Heterogeneous items with one action each → ContainedList",
         "Visual browsing → Tile grid",
-        "One column → it's a list"
+        "One column → a List or ContainedList"
       ],
       "related": [
         "pagination",
@@ -964,7 +964,7 @@
       "avoid_when": [
         "The AI is working without sound → Thinking",
         "A recording's playback position → a progress control",
-        "Decoration with no real sound behind it"
+        "Decoration with no real sound behind it → leave it out, since a waveform means audio is flowing"
       ],
       "related": [
         "voice-conversation",
@@ -1062,7 +1062,7 @@
         "A couple of options next to a control → Popover",
         "Long forms or multi-step flows → a page",
         "Success messages → toast",
-        "Opening a modal from a modal → never"
+        "Opening a modal from a modal → a disclosure inside it, or the flow as a page"
       ],
       "related": [
         "dialogs",
@@ -1516,7 +1516,7 @@
         "A single action → Button loading / InlineLoading",
         "Measurable progress → ProgressBar",
         "Anything under 300ms → show nothing",
-        "Spinners → they belong to the old world (the audit rejects them)"
+        "Spinners → Thinking or a Skeleton (the audit rejects spinners)"
       ],
       "related": [
         "inline-loading",
@@ -1654,7 +1654,7 @@
         "Every authenticated product screen (inside Shell)"
       ],
       "avoid_when": [
-        "Building a custom top bar → forbidden",
+        "Building a custom top bar → only this Header",
         "Page-level titles and actions → PageHeader (inside the main area)",
         "Marketing sites → a marketing header block"
       ],
@@ -1671,7 +1671,7 @@
       "title": "UI shell left panel",
       "summary": "Side navigation between the product's main areas. Expanded (default) or rail; an overlay drawer on small screens.",
       "status": "stable",
-      "import": "import { LeftPanel, SideNavItem, SideNavMenu, SideNavSection } from \"@/components/vita/ui-shell\"",
+      "import": "import { LeftPanel, SideNavItem, SideNavMenu, SideNavSection, useCloseNav } from \"@/components/vita/ui-shell\"",
       "use_when": [
         "Products with 5+ top-level areas or two-level navigation",
         "Settings/admin areas with many sections"
@@ -1769,7 +1769,7 @@
         "Any page, table, card or panel that exposes actions"
       ],
       "avoid_when": [
-        "Inventing a new placement or verb for an action that already has one here"
+        "Inventing a new placement or verb for an action that already has one here → use the one here"
       ],
       "related": [
         "button",
@@ -1789,7 +1789,7 @@
         "Any time UI needs to appear on top of the current page"
       ],
       "avoid_when": [
-        "Content that could simply live on the page"
+        "Content that could simply live on the page → keep it on the page"
       ],
       "related": [
         "modal",
@@ -1831,8 +1831,8 @@
         "Secondary details that would clutter a summary"
       ],
       "avoid_when": [
-        "Hiding required fields",
-        "Hiding errors or critical information"
+        "Hiding required fields → keep them in view",
+        "Hiding errors or critical information → keep it in view"
       ],
       "related": [
         "accordion",
@@ -1875,7 +1875,7 @@
         "A table, list, dashboard widget or page has nothing to show"
       ],
       "avoid_when": [
-        "Showing a blank area or a lonely \"No data\""
+        "Showing a blank area or a lonely \"No data\" → a designed empty state with a next step"
       ],
       "related": [
         "data-table",
@@ -1919,7 +1919,7 @@
       ],
       "avoid_when": [
         "Consumer/first-time flows → default form style (more whitespace, calmer)",
-        "Mixing with default fields in the same form"
+        "Mixing with default fields in the same form → one field style per form"
       ],
       "related": [
         "form",
@@ -2043,7 +2043,7 @@
         "Any view that fetches data"
       ],
       "avoid_when": [
-        "Blocking the whole page for partial data"
+        "Blocking the whole page for partial data → skeletons only in the regions still loading"
       ],
       "related": [
         "thinking",
@@ -2129,7 +2129,7 @@
         "Too many tags/actions/items for the space"
       ],
       "avoid_when": [
-        "Truncating labels, errors, buttons, or anything the user must read to act"
+        "Truncating labels, errors, buttons, or anything the user must read to act → wrap it or redesign the space"
       ],
       "related": [
         "tooltip",
@@ -2151,7 +2151,7 @@
         "Values set by the system or by someone with more permissions"
       ],
       "avoid_when": [
-        "Using disabled fields to display data (low contrast, not selectable)"
+        "Using disabled fields to display data (low contrast, not selectable) → a read view, or a read-only field in a form"
       ],
       "related": [
         "disabled-states",
@@ -2234,7 +2234,7 @@
       "slug": "side-navigation",
       "path": "docs/patterns/side-navigation.md",
       "title": "Side navigation",
-      "summary": "A side nav that goes one level deeper in place. A group slides in its own pages, its top row slides back, and the account menu sits at the foot.",
+      "summary": "A side nav that goes one level deeper in place. A group slides in its pages and opens the first, its top row slides back, and the account menu sits at the foot.",
       "status": "experimental",
       "import": "import { SideNavigation } from \"@/components/vita/blocks/side-navigation\"",
       "use_when": [
@@ -2317,6 +2317,21 @@
         "thinking",
         "agent-conversation",
         "composer"
+      ]
+    },
+    {
+      "section": "decisions",
+      "slug": "agent-debriefs",
+      "path": "docs/decisions/agent-debriefs.md",
+      "title": "Agents debrief",
+      "summary": "Before an agent hands back UI work in a product, it writes down what Vita lacked, in a file the product keeps. Vita reads those notes, so it learns from every build.",
+      "status": "accepted",
+      "date": "2026-12-08",
+      "decided_by": "Jacopo",
+      "related": [
+        "how-we-decide",
+        "cli",
+        "release-stages"
       ]
     },
     {

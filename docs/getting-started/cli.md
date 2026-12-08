@@ -14,6 +14,7 @@ related: [installation, registry, skills]
 | `vita update` | Refreshes system files; never touches your `theme.css` or `vita/` product files |
 | `vita audit` | Runs the design-system audit on your code |
 | `vita list` | Lists every component you can add |
+| `vita feedback` | Shows what your agents noted Vita lacked, newest first, here or in the folders you name; `--since=YYYY-MM-DD` shows only what's new |
 
 Run any of them with `npx github:Jacopospina/vita <command>`.
 

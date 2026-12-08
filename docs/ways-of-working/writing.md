@@ -19,14 +19,14 @@ Write like the best product makers: calm, precise and free of hype. Every word i
 - **Two sentences, then cards.** A paragraph stops at two sentences; anything longer becomes a list. `pnpm check` fails a longer paragraph in `docs/`.
 - **Half the words.** Cut what you first wrote by about half; what's left is the point.
 - **Only what the reader can't see.** Write the insight, the rule or the trade-off. Never describe code, a screen, the site's navigation or tabs, a page's own structure, how it was generated, or past renames.
-- **Give the reason.** A rule with its why gets followed with judgement; without it, it gets followed blindly.
+- **A rule says what to do, and why.** Lead with the right way and its reason, so an agent can judge a case the rule didn't foresee instead of following it blindly. The wrong way is only the example of what goes wrong: a red ✕ card names it, then the right way.
 - **Point at real files.** A path to a missing file sends every agent the wrong way; `pnpm check` fails on one in backticks.
 
 ## Never
 
 - **The em dash.** Use a comma, colon, full stop or parentheses. `pnpm check` fails on one.
-- **Hype.** Robust, seamless, powerful, delightful: words that describe nothing.
-- **Filler.** No preamble, no recap, no throat-clearing.
+- **Hype.** Name what it does, with the number or the fact, because robust, seamless, powerful and delightful describe nothing.
+- **Filler.** Start at the point and stop once it's made, because a preamble, a recap or throat-clearing only delays it.
 - **Another company's name.** Vita names no external design system or vendor; describe the idea instead.
 - **A real client.** The example product is Theo, in docs and demos alike.
 

@@ -1,13 +1,13 @@
 ---
 title: Skills
-summary: Seven skills teach AI agents to design and build with Vita like a designer would, installed with Vita into every product.
+summary: Eight skills teach AI agents to design and build with Vita like a designer would, installed with Vita into every product.
 status: stable
 related: [vita-for-ai, installation, content]
 ---
 
 > [!NOTE] Skills live in `.claude/skills/vita-*`. An agent loads the right one on its own when the task matches.
 
-## The seven skills
+## The eight skills
 
 - **Architect.** Your product's designer: it asks what you want to achieve, recommends the best pattern, then builds it from Vita components and tokens only (`vita-architect`).
 - **Psychology.** Decide grouping, order, defaults, feedback and wording by how people see, choose, act and judge, and keep every principle on the person's side (`vita-psychology`).
@@ -16,6 +16,7 @@ related: [vita-for-ai, installation, content]
 - **Copywriting.** Write and review every word users see: labels, buttons, errors, empty states, in the product's voice. Describe your audience and it refines the personae and taxonomy, then re-tunes the copy to fit (`vita-copywriting`). <!-- setup: vita/personae | Tell Vita about your users. It tailors every word to them. -->
 - **Personae.** Create the product's personae, their journeys and the taxonomy of words derived from them (`vita-personae`). <!-- setup: vita/product.md, vita/personae | Tell Vita what you make and who uses it. It writes their personae and taxonomy. -->
 - **Theming.** Personalise Vita for a brand by changing only the theme knobs (`vita-theming`).
+- **Review.** Check any screen as Vita's designer would: his questions, fast spot checks, and a report of only what fails, each with what was seen (`vita-review`).
 
 ## Three kinds of context
 

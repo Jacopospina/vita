@@ -1,6 +1,6 @@
 ---
 title: Side navigation
-summary: A side nav that goes one level deeper in place. A group slides in its own pages, its top row slides back, and the account menu sits at the foot.
+summary: A side nav that goes one level deeper in place. A group slides in its pages and opens the first, its top row slides back, and the account menu sits at the foot.
 status: experimental
 import: "import { SideNavigation } from \"@/components/vita/blocks/side-navigation\""
 use_when:
@@ -15,7 +15,7 @@ related: [ui-shell-left-panel, global-header, popover, content-switcher, avatar,
 
 ## Anatomy
 
-- **Main list.** Sections of rows, each led by its icon in a small tile, as in a phone's settings. A link goes to its page; a group ends in › and opens its level.
+- **Main list.** Sections of rows, each led by its icon in a small tile, as in a phone's settings. A link goes to its page; a group ends in › and opens its level and its first page.
 - **A row without an icon.** It stands in a section of its own, like Finish setting up, so the tiled rows' labels still line up.
 - **Level.** One group's pages and nothing else. Its top row is ‹ and the group's name: the way back and the title in one.
 - **Account.** Avatar and name at the foot, under a hairline where the list stops scrolling. It opens the account menu above it, as wide as the row.
@@ -23,14 +23,15 @@ related: [ui-shell-left-panel, global-header, popover, content-switcher, avatar,
 ## The pattern
 
 1. **Deeper in place.** Opening a group slides the main list out to the left and the group's pages in from the right. Back reverses it.
-2. **Opens where you are.** The level that holds the current page is the one shown, on load and whenever the page changes. Only that page is marked: a row that opens a level never is, even the one holding it.
-3. **Focus follows.** Opening a group moves focus to its back row; back returns it to the group row. A level out of view is inert.
-4. **A group of one is a link.** One page doesn't earn a level: it shows as a link, under the group's name.
-5. **A checklist counts what's left.** A group of things to do, like finishing setup, shows how many remain in a red `Counter` at the end of its row. Each page leaves once it's done, and the group leaves with the last.
-6. **The account menu.** The email, Account, the theme switcher (Auto, Light, Dark), then Log out after a separator. A theme applies at once and the menu stays open, so people can compare.
-7. **A popover, not a Menu.** It holds a page, a setting and an action, and the switcher needs Tab and the arrow keys, which a Menu takes over.
-8. **Log out is destructive.** The session ends, so it is red and last. It doesn't confirm: logging back in restores everything saved, and unsaved work keeps its "Discard changes?" check.
-9. **On a phone,** the nav is the menu sheet: a link closes it, a group or the back row doesn't.
+2. **Opens where you are.** The level that holds the current page is the one shown, on load and whenever the page changes.
+3. **A group opens its first page.** A group isn't a page of its own, so its row is never marked: the page it opens is. When that page is already open, the group only opens its level.
+4. **Focus follows.** Opening a group moves focus to its back row; back returns it to the group row. A level out of view is inert.
+5. **A group of one is a link.** One page doesn't earn a level: it shows as a link, under the group's name. A group with none doesn't show.
+6. **A checklist counts what's left.** A group of things to do, like finishing setup, shows how many remain in a red `Counter` at the end of its row. Each page leaves once it's done, and the group leaves with the last.
+7. **The account menu.** The email, Account, the theme switcher (Auto, Light, Dark), then Log out after a separator. A theme applies at once and the menu stays open, so people can compare.
+8. **A popover, not a Menu.** It holds a page, a setting and an action, and the switcher needs Tab and the arrow keys, which a Menu takes over.
+9. **Log out is destructive.** The session ends, so it is red and last. It doesn't confirm: logging back in restores everything saved, and unsaved work keeps its "Discard changes?" check.
+10. **On a phone,** the nav is the menu sheet: it closes when a link or a group opens a page, never on the back row.
 
 ## Motion
 
@@ -45,7 +46,7 @@ related: [ui-shell-left-panel, global-header, popover, content-switcher, avatar,
 ## States
 
 - **Rows.** Rest, hover (`bg-hover`), keyboard focus (inset ring) and current (`bg-active`, medium weight).
-- **Group row.** Rest, hover and keyboard focus, never current: it leads to pages rather than being one.
+- **Group row.** Rest, hover and keyboard focus only, never current: it opens pages rather than being one.
 - **Account row.** Rest, hover, keyboard focus, and `bg-active` while its menu is open.
 - **Log out.** Red at rest; solid red with white text on hover, and a red focus ring.
 

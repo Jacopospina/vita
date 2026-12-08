@@ -12,7 +12,7 @@ avoid_when:
   - A couple of options next to a control → Popover
   - Long forms or multi-step flows → a page
   - Success messages → toast
-  - Opening a modal from a modal → never
+  - Opening a modal from a modal → a disclosure inside it, or the flow as a page
 related: [dialogs, ui-shell-right-panel, popover, notification]
 ---
 

@@ -295,6 +295,12 @@ export function SideNavItem({ href, icon, tile, active, badge, children, onClick
   )
 }
 
+/** For a nav control that opens a page without being a SideNavItem: it closes the phone menu the way a link does. */
+export function useCloseNav() {
+  const { setNavOpen } = React.useContext(ShellCtx)
+  return () => setNavOpen(false)
+}
+
 export function SideNavMenu({ icon, title, defaultOpen, children }: { icon?: IconType; title: string; defaultOpen?: boolean; children: React.ReactNode }) {
   return (
     <Collapsible.Root defaultOpen={defaultOpen}>

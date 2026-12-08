@@ -11,7 +11,7 @@ avoid_when:
   - A single action → Button loading / InlineLoading
   - Measurable progress → ProgressBar
   - Anything under 300ms → show nothing
-  - Spinners → they belong to the old world (the audit rejects them)
+  - Spinners → Thinking or a Skeleton (the audit rejects spinners)
 related: [inline-loading, progress-bar, loading-pattern]
 ---
 

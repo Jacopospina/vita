@@ -6,7 +6,7 @@ import: "import { Text, Heading } from \"@/components/vita/text\""
 use_when:
   - Any text, pick the ROLE (title-2, body, caption), not a size
 avoid_when:
-  - Tailwind sizes (text-sm, text-2xl) → they don't exist in Vita
+  - Tailwind sizes (text-sm, text-2xl) → a role such as body or caption, since those sizes don't exist in Vita
   - Changing size to create emphasis inside a paragraph → use font-medium or font-semibold
 ---
 

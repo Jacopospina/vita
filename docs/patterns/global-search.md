@@ -14,6 +14,6 @@ related: [global-search, global-header, search]
 
 ## Don't
 
-- **A search results page for simple lookups.** Only deep, filterable search earns a page.
+- **A search results page for simple lookups.** Simple lookups open straight from the panel; only deep, filterable search earns a page.
 - **Searching on Enter only.** Results update while typing.
 - **A dark scrim.** The panel floats on glass; the page stays visible.
