@@ -25,14 +25,14 @@ const counterVariants = cva(
 
 export interface CounterProps extends VariantProps<typeof counterVariants> {
   value: number
-  /** Above it, the counter reads "99+". */
+  /** Above it, the counter shows the cap and a plus: "99+". */
   max?: number
   /** What it counts, for screen readers: "left" reads "3 left". */
   label?: string
   className?: string
 }
 
-/** At zero it folds away sideways, so the row closes up instead of jumping. */
+/** At zero it folds away sideways, its width closing instead of jumping. */
 export function Counter({ value, max = 99, label, tone, size, className }: CounterProps) {
   const on = value > 0
   return (
