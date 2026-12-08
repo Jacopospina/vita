@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * pnpm visual, every docs page in a real browser:
- *   1. Layout and accessibility, the checks in visual-checks.mjs that `vita visual` runs on a product's pages.
+ *   1. Errors, layout and accessibility, the checks in visual-checks.mjs that `vita visual` runs on a product's pages.
  *   2. Screenshots, saved to tests/visual/latest; compared with tests/visual/baseline (pnpm visual --update
  *      accepts them). Changes are listed for review, not failed: live components make pixels noisy.
  * Flags: --update · --only <section/slug>

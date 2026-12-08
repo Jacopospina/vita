@@ -32,7 +32,7 @@ Run any of them with `npx github:Jacopospina/vita <command>`.
 - **Name the server and the pages.** `vita visual http://localhost:5173 / /settings`, or list them once in `vita.config.json` as `"visual": { "url": "http://localhost:5173", "pages": ["/", "/settings"] }` and run `vita visual`.
 - **Or let it start your app.** With no server named or set, it runs your `dev` script for the check, then stops it, and checks `/` unless you name pages.
 - **Open the screenshots.** One per page and width lands in `.vita/visual/`, which git ignores, and each run replaces the last.
-- **Fix what it prints.** A page taller or wider than the window, an element still gliding after load, a serious accessibility issue or an error page fails the run with exit code 1.
+- **Fix what it prints.** An uncaught error, a page taller or wider than the window, an element still gliding after load, a serious accessibility issue or an error page fails the run with exit code 1.
 - **The first run says what's missing.** It drives the browser you have installed and prints the install command for anything it lacks.
 
 ## Working on Vita itself
