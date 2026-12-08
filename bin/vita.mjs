@@ -6,7 +6,7 @@
  *   npx github:Jacopospina/vita add button  add components (+ internal deps)
  *   npx github:Jacopospina/vita update      refresh system files; never touches theme.css or vita/ (your product files)
  *   npx github:Jacopospina/vita audit       run the design-system audit
- *   npx github:Jacopospina/vita visual      screenshot your pages at desktop and phone width, and check layout and accessibility: [url] [page…]
+ *   npx github:Jacopospina/vita visual      screenshot your pages at desktop and phone width, and check layout and accessibility: [url] [page…] [--json]
  *   npx github:Jacopospina/vita list        list components
  *   npx github:Jacopospina/vita feedback    what agents noted Vita lacked, newest first: [dir…] [--since=YYYY-MM-DD]
  *
@@ -14,7 +14,7 @@
  */
 import fs from "node:fs"
 import path from "node:path"
-import { execSync, spawnSync } from "node:child_process"
+import { execSync, spawn, spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -214,6 +214,28 @@ function patchPackageJson() {
   ok("package.json scripts: vita:audit, vita:update")
 }
 
+/** Starts the product's dev script for `vita visual` and resolves with the first local address it prints, or null. */
+function startDevServer() {
+  // Its own process group, so stopping it on exit also stops whatever the script started.
+  const child = spawn(`${pm().split(" ")[0]} run dev`, { cwd: CWD, shell: true, detached: true, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, BROWSER: "none", NO_COLOR: "1" } })
+  process.on("exit", () => { try { process.kill(-child.pid) } catch { child.kill() } })
+  for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(130))
+  return new Promise((resolve) => {
+    let seen = "", done = false
+    const give = (url) => { if (!done) { done = true; clearTimeout(timer); resolve(url) } }
+    const timer = setTimeout(() => give(null), 60_000)
+    const read = (chunk) => {
+      if (done) return
+      seen += chunk
+      const url = /https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):\d+/.exec(seen.replace(/\x1b\[[\d;]*m/g, ""))?.[0]
+      if (url) give(url)
+    }
+    child.stdout.on("data", read)
+    child.stderr.on("data", read)
+    child.on("exit", () => give(null))
+  })
+}
+
 /* ---------------- commands ---------------- */
 const commands = {
   init() {
@@ -269,14 +291,22 @@ Next:
   },
   async visual() {
     const { tools, launch, sizes, open, check } = await import("../scripts/visual-checks.mjs")
-    const fail = (m) => { log(`\n  ✗ ${m}\n`); process.exit(1) }
+    const json = flags.json === true
+    const say = (m) => { if (!json) process.stdout.write(m) }
+    const fail = (m) => { log(json ? JSON.stringify({ error: m }) : `\n  ✗ ${m}\n`); process.exit(1) }
     const isUrl = (a) => /^https?:\/\//.test(a)
-    const url = positional.find(isUrl) ?? cfg.visual?.url
     const listed = positional.filter((a) => !isUrl(a))
     const pages = [...new Set(listed.length ? listed : cfg.visual?.pages ?? ["/"])]
-    if (!url) fail(`usage: vita visual <dev server url> [page…]\n    or set "visual": { "url": "…", "pages": ["/", …] } in vita.config.json`)
     const { chromium, axe, missing } = tools([CWD, PKG])
     if (missing.length) fail(`vita visual needs ${missing.join(" and ")} to open your pages: run \`${pm()} -D ${missing.join(" ")}\``)
+    let url = positional.find(isUrl) ?? cfg.visual?.url
+    if (!url) {
+      const pkgFile = path.join(CWD, "package.json")
+      if (!(fs.existsSync(pkgFile) && JSON.parse(fs.readFileSync(pkgFile, "utf8")).scripts?.dev)) fail(`usage: vita visual <dev server url> [page…]\n    or set "visual": { "url": "…", "pages": ["/", …] } in vita.config.json`)
+      say("\nStarting your dev script…")
+      url = await startDevServer()
+      if (!url) fail("your dev script gave no local address: start your dev server and pass its address")
+    }
     try {
       await (await fetch(url, { signal: AbortSignal.timeout(10_000) })).body?.cancel()
     } catch (e) {
@@ -296,11 +326,11 @@ Next:
       taken.add(n)
       return n
     }
-    log(`\nChecking ${pages.length} page(s) on ${url} at desktop and phone width`)
+    say(`\nChecking ${pages.length} page(s) on ${url} at desktop and phone width\n`)
     const browser = await launch(chromium).catch((e) => fail(e.message))
     const contexts = {}
     for (const [size, options] of Object.entries(sizes)) contexts[size] = await browser.newContext(options)
-    const problems = []
+    const problems = [], screenshots = []
     for (const p of pages) {
       const target = new URL(p, url)
       const name = nameOf(target)
@@ -308,20 +338,27 @@ Next:
         const page = await context.newPage()
         try {
           const response = await open(page, target.href)
-          await page.screenshot({ path: path.join(out, `${name}.${size}.png`) })
+          const file = path.join(out, `${name}.${size}.png`)
+          await page.screenshot({ path: file })
+          screenshots.push(rel(file))
           if (response && response.status() >= 400) problems.push(`${p} ${size}: the server answered ${response.status()}`)
           for (const problem of await check(page, axe)) problems.push(`${p} ${size}: ${problem}`)
         } catch (e) {
           problems.push(`${p} ${size}: couldn't be checked (${e.message.split("\n")[0]})`)
         }
         await page.close()
-        process.stdout.write(".")
+        say(".")
       }
     }
     await browser.close()
-    log(`\n\n  Screenshots → ${rel(out)}/<page>.desktop.png and <page>.phone.png: open each one and look.`)
-    if (problems.length) fail(`${problems.length} problem(s):\n    ${problems.join("\n    ")}`)
-    ok("layout and accessibility clean")
+    if (json) log(JSON.stringify({ problems, screenshots }))
+    else {
+      log(`\n\n  Screenshots → ${rel(out)}/<page>.desktop.png and <page>.phone.png: open each one and look.`)
+      if (problems.length) log(`\n  ✗ ${problems.length} problem(s):\n    ${problems.join("\n    ")}\n`)
+      else ok("layout and accessibility clean")
+    }
+    // An explicit exit, so a dev server started for this run stops with it.
+    process.exit(problems.length ? 1 : 0)
   },
   list() {
     allComponentIds().forEach((id) => log(`  ${id.replace(/^ui\//, "")}`))
