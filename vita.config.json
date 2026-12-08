@@ -6,7 +6,8 @@
   "audit": {
     "include": [
       "src/playground",
-      "src/showcase"
+      "src/showcase",
+      "src/specimen"
     ],
     "exclude": [
       "src/registry",
