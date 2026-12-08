@@ -139,6 +139,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "components-and-patterns", title: "Components and patterns" },
     { slug: "release-stages", title: "Release stages" },
     { slug: "the-slogan", title: "The slogan" },
+    { slug: "agent-debriefs", title: "Agents debrief" },
   ],
 }
 

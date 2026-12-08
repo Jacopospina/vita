@@ -515,12 +515,12 @@ export const patternDemos: DemoMap = {
   "patterns/side-navigation": [
     {
       title: "Groups go deeper in place",
-      description: "Open Agents, Knowledge or Settings: its pages slide in, and the top row takes you back. Your name at the foot opens the account menu.",
+      description: "Open Agents, Knowledge or Settings: its pages slide in and the first one opens. The top row takes you back, and your name at the foot opens the account menu.",
       render: () => <SideNavigationDemo />,
     },
     {
       title: "Opens where you are",
-      description: "Billing is in Settings, so the nav starts on that level. Back to the main list, Settings is marked.",
+      description: "Billing is in Settings, so the nav starts on that level. Back on the main list, nothing is marked: a group isn't a page.",
       render: () => <SideNavigationDemo start="billing" />,
     },
   ],

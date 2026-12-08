@@ -5,28 +5,28 @@ description: Decide whether and how anything should animate in a Vita product, d
 
 # Vita Motion Design
 
-Motion explains change. It never decorates. Read `.vita/docs/foundations/motion.md` for the full rules.
+Motion only explains change, so people can trust every movement to mean something. Read `.vita/docs/foundations/motion.md` for the full rules.
 
 ## Step 1: nothing snaps
 
-Vita transitions every property change by default and morphs variants. Your job is to never break that and to use the right character:
+Vita transitions every property change by default and morphs variants. Your job is to keep it that way and to use the right character:
 
 - **Productive** (default): task-focused changes, states, dropdowns, reveals, tables.
 - **Expressive**: significant moments, page changes, the primary action, alerts and notifications appearing, movement that carries meaning.
-- **Glyphs**: an icon that changes with state is a `SwapIcon`: the old glyph morphs into the new one (copy → check). Never swap the `as` of a plain `Icon`.
+- **Glyphs**: an icon that changes with state is a `SwapIcon`: the old glyph morphs into the new one (copy → check), where swapping the `as` of a plain `Icon` would snap.
 - **Values**: numbers use `AnimatedNumber` (slot-machine roll, staggered, blur→sharp); changing text uses `AnimatedText` (letter-by-letter stagger, slide up, blur→sharp).
 - **Reorders and layout jumps**: wrap the state change in `morph()` and give moving items a `view-transition-name`.
 - **The space a thing leaves closes over time.** When an item leaves a row, check its NEIGHBOURS, not just the item: a field that fills the row (`flex-1`), the next chip, the button after it. Close the space with it: `Tag onDismiss` does it for you; for your own items use `collapseOut(el)` with `useExit`, or wrap optional controls in `reveal-x` and pull back their gap (`-ml-2` while closed). An exit that fades the item and then lets the row jump is still a snap.
-- **Nothing travels on arrival.** Never transition `top`/`left` (or a translate that places something); a floating surface appears in place, and its size glides only after its first paint.
-- **Content that pages slides.** Paged content rides a track that slides under the container's edge, and the container's size moves in the same duration, computed ahead, never measured after.
+- **Nothing travels on arrival.** A floating surface appears in place and its size glides only after its first paint, because a transition on `top`/`left` (or a translate that places it) flies it in from where it never was.
+- **Content that pages slides.** Paged content rides a track that slides under the container's edge, and the container's size moves in the same duration, computed ahead rather than measured after, so the size and the slide move as one.
 - **Every state of an interactive thing eases.** Hover, pressed, focus, open or selected and disabled each get a transition (colours `duration-fast-02`, press `duration-fast-01`). Changing one state (a colour, a fill) means checking all of them.
 - **Test the neighbour.** Add and remove every optional item (applied filters, clear buttons, counts) and watch the widest sibling. If it changes size in one frame, it snaps.
 
 ## Step 2: prefer what the component already does
 
-Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, Accordion, RightPanel, Toggle, Button press, Skeleton. **Don't add or override their animation.**
+Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, Accordion, RightPanel, Toggle, Button press, Skeleton. **Keep their animation as it ships,** because it already follows Vita's choreography and anything added on top fights it.
 
-## Step 3: pick tokens (never raw values)
+## Step 3: pick tokens, which follow the motion scale and reduced motion
 
 | Situation | Classes |
 |---|---|
@@ -53,16 +53,16 @@ Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, 
 
 Vita automatically turns movement into fades under `prefers-reduced-motion`. Your job:
 
-- Never hide essential information behind animation.
-- Never use JS-driven animation without checking `matchMedia("(prefers-reduced-motion: reduce)")`.
+- Show essential information in the end state, not only in the movement, because under reduced motion the end state is all people see.
+- Check `matchMedia("(prefers-reduced-motion: reduce)")` before any JS-driven animation, because Vita's automatic fades cover only its CSS tokens.
 - Wrap decorative spins in `motion-safe:`.
 
 ## Anti-patterns (reject)
 
-- Bouncy entrances.
-- Parallax.
-- Attention-seeking pulses on CTAs.
-- `animate-bounce` or `animate-ping`.
-- Durations over 400ms for UI chrome.
-- Animating layout (width/top) on large surfaces.
-- Motion that delays a user's next action.
+- Bouncy entrances → productive UI enters straight, and only expressive arrivals dip once with gravity.
+- Parallax → content moves with the scroll as one surface.
+- Attention-seeking pulses on CTAs → the primary stands out by being the only primary.
+- `animate-bounce` or `animate-ping` → `animate-enter-*` / `animate-exit-*`.
+- Durations over 400ms for UI chrome → `duration-fast-01` to `duration-slow-01`.
+- Animating layout (width/top) on large surfaces → `transform` and `opacity`.
+- Motion that delays a user's next action → the next action works while the motion plays.

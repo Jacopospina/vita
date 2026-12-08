@@ -5,8 +5,8 @@ status: stable
 use_when:
   - Any padding, margin or gap
 avoid_when:
-  - Arbitrary values like p-[13px] → forbidden
-  - Off-scale steps (p-5, gap-7, m-9) → the audit rejects them
+  - Arbitrary values like p-[13px] → only steps on the scale
+  - Off-scale steps (p-7, gap-7, m-9) → a step on the scale, since the audit rejects the rest
 ---
 
 > [!IMPORTANT] Belonging has no gaps. Items that belong together (button sets, action bars, swatches, segments) touch at 0px, use `Group`, `ButtonSet` or `ActionBar`. Spacing is for separating things that don't belong together.

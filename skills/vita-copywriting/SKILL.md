@@ -34,7 +34,7 @@ Every AI message (replies, summaries, AI labels, explanations) follows this file
 ## Procedure for each string
 
 1. **Identify the concept.** Look up the object or action in `taxonomy.json`. Use the preferred term, or the persona override if this screen serves that persona.
-2. **Check `avoid`.** Never use a banned word; use its replacement.
+2. **Check `avoid`.** Use the replacement for any banned word, because the banned word is one that confuses these users.
 3. **Apply the pattern formula** (below).
 4. **Apply the voice rules.**
 5. **Check the length budget.**
@@ -48,7 +48,7 @@ Every AI message (replies, summaries, AI labels, explanations) follows this file
 | Page title | Object (plural for lists) or object name | "Agents" / "Support triage" |
 | Field label | Noun, sentence case | "Go-live date" |
 | Helper text | Constraint or format, before the user errs | "Weekdays only. Deployments start at 09:00." |
-| Error | What happened + how to fix, in the person's words (never codes or jargon, see below) | "Enter a go-live date on a weekday." |
+| Error | What happened + how to fix, in the person's own plain words (see below) | "Enter a go-live date on a weekday." |
 | Empty, first-use | Title: create your first X · Body: value + effort · Action | "Create your first agent" / "…about five minutes." |
 | Empty, no results | "No {objects} match…" + how to broaden + clear action | |
 | Toast | Past-tense result, ≤ 5 words | "Agent deployed" |
@@ -65,9 +65,9 @@ The person reading an error doesn't write software and can't read it. Every erro
 
 1. **Say what happened, in the person's world.** "We couldn't save your changes" ✓. "500 Internal Server Error", "Request failed", "Unexpected token" ✗.
 2. **Say what to do next.** "Check your connection and try again", "Ask an admin for access". Every error has a way forward; if none exists, say who can help.
-3. **Never show the machine.** No status codes, exception names, stack traces, field keys (`go_live_at`), IDs, JSON, file paths or "null/undefined". If support needs a reference, add it last and label it: "Reference: AGT-1042".
+3. **Translate every machine word.** Status codes, exception names, stack traces, field keys (`go_live_at`), IDs, JSON, file paths and "null/undefined" mean nothing to the reader, so each becomes what it means for them. If support needs a reference, add it last and label it: "Reference: AGT-1042".
 4. **Name their thing, not the system's.** "Support triage couldn't connect to Slack", not "Integration sync failed (provider: slack)".
-5. **No blame, no alarm.** Not "invalid", "illegal", "fatal", "you failed to". Not "Oops" either.
+5. **Calm and blameless.** Say what happened and what to do, because "invalid", "illegal", "fatal", "you failed to" or "Oops" alarm or blame the person instead of helping them fix it.
 6. **Two sentences at most.** What happened, then what to do.
 
 | Machine says | People read |
@@ -77,7 +77,7 @@ The person reading an error doesn't write software and can't read it. Every erro
 | `ValidationError: go_live_at must be a weekday` | "Choose a weekday for the go-live date." |
 | `TypeError: cannot read properties of undefined` | "Something went wrong on our side. Try again in a moment; if it keeps happening, contact support." |
 
-## Don't say it twice
+## Say it once
 
 - **A label earns its place.** If the options, the values or the icon already say what a control does (a stepped slider reading Small · Medium · Large), drop the visible label and keep it for screen readers only.
 - **Name the intent, not the measure.** "Small", "Large", not "48px", "64px"; numbers only where the number itself is the choice (a price, a limit).
@@ -88,8 +88,8 @@ The person reading an error doesn't write software and can't read it. Every erro
 - Sentence case everywhere.
 - Front-load the key word.
 - Numerals, not words, for numbers.
-- No "please", "simply", "just", "oops", "successfully".
-- No blame ("You entered an invalid…" becomes "Enter a…").
+- Write the bare instruction or result ("Enter a date", "Agent deployed"), because "please", "simply", "just", "oops" and "successfully" add length, and "simply" or "just" belittle a step someone finds hard.
+- Say what to do next ("Enter a…"), because blame ("You entered an invalid…") doesn't help anyone fix it.
 - Match the persona's expertise: domain terms for experts, plain terms for novices. The taxonomy overrides handle this.
 
 ## Review output

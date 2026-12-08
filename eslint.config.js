@@ -5,7 +5,7 @@ import globals from "globals"
 import vita from "./eslint/vita-plugin.mjs"
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "tests/fixtures", "public"] },
+  { ignores: ["dist", "node_modules", "tests/fixtures", "public", "evals"] },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

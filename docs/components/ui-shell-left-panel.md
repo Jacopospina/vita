@@ -2,7 +2,7 @@
 title: UI shell left panel
 summary: Side navigation between the product's main areas. Expanded (default) or rail; an overlay drawer on small screens.
 status: stable
-import: "import { LeftPanel, SideNavItem, SideNavMenu, SideNavSection } from \"@/components/vita/ui-shell\""
+import: "import { LeftPanel, SideNavItem, SideNavMenu, SideNavSection, useCloseNav } from \"@/components/vita/ui-shell\""
 use_when:
   - Products with 5+ top-level areas or two-level navigation
   - Settings/admin areas with many sections
@@ -17,7 +17,7 @@ related: [ui-shell-header, tree-view, breadcrumb, side-navigation]
 
 - **Expanded** (256px): the default for products used daily.
 - **Rail** (48px, expands on hover): content-heavy products where screen space matters. Icons are mandatory.
-- **Mobile:** an off-canvas drawer opened from the header's ☰, with a scrim.
+- **Mobile:** an off-canvas drawer opened from the header's ☰, with a scrim. Opening a page closes it: `SideNavItem` does it, and any other control that opens a page calls the close that `useCloseNav()` returns.
 
 ## Rules
 

@@ -13,22 +13,28 @@ This product's UI is built **only** with the Vita design system. Vita is the pro
 
 ## Hard rules
 
-- Import UI only from `@/components/vita/*`, and icons only from `@/components/vita/icons`.
-- **Never create local components, patterns or styles** that duplicate or re-skin Vita. Never use raw values: hex/rgb, arbitrary Tailwind `[...]`, palette colors, `text-sm`-style sizes, off-scale spacing, inline styles, `dark:` overrides.
-- **Never edit files in `src/components/vita/` or `src/styles/vita/`** except `theme.css`. Those are synced from the design system (`npm run vita:update`).
-- Missing something? Stop and tell the user. Propose a composition of existing Vita components, or describe a design-system request. Only a designer can approve an exception, marked with `// vita-allow <rule>: <reason>, approved by @name`.
-- **Modals and panels never get Cancel/Close/Dismiss buttons.** ×, Escape and click-outside close them.
-- **Belonging has no gaps:** related actions go in `ButtonSet` / `Group`.
-- **Left-hand shortcuts only** (`shortcut="mod+s"`); every task must also work by mouse alone.
-- **Intent over input:** prefer `Composer` + AI-prepared review over long forms.
-- **Nothing snaps:** never disable transitions; use `AnimatedNumber` / `AnimatedText` for changing values and `morph()` for reorders.
-- Done means `npm run vita:audit` reports 0 violations, with typecheck and lint passing.
+- **Import UI only from `@/components/vita/*`, and icons only from `@/components/vita/icons`,** so every screen is drawn from the one set the theme styles and `npm run vita:update` keeps current.
+- **Build with Vita's components and patterns as they ship,** because a local component, pattern or style that duplicates or re-skins Vita drifts from it and misses every fix an update brings.
+- **Style only with Vita's tokens,** because they carry the theme, dark mode and the scales, and a raw value (hex/rgb, arbitrary Tailwind `[...]`, palette colors, `text-sm`-style sizes, off-scale spacing, inline styles, `dark:` overrides) sits outside them.
+- **Of the files in `src/components/vita/` and `src/styles/vita/`, edit only `theme.css`,** because `npm run vita:update` rewrites the others from the design system and a local edit is lost.
+- **Missing something? Stop and tell the user,** then propose a composition of existing Vita components or describe a design-system request, because a quiet workaround hides the gap from the system that should fill it. Only a designer can approve an exception, marked with `// vita-allow <rule>: <reason>, approved by @name` so it stays visible for review.
+- **Modals and panels are dismissed only by ×, Escape and a click outside,** because a Cancel, Close or Dismiss button would only repeat that way out.
+- **Belonging has no gaps:** put related actions in one `ButtonSet` or `Group`, because things that touch read as one object, not many.
+- **Bind shortcuts only to left-hand keys** (`shortcut="mod+s"`) and make every task work by mouse alone, because the right hand stays on the pointer and every switch between mouse and keyboard costs people time.
+- **Intent over input:** prefer `Composer` + an AI-prepared review to a long form, because reviewing what the AI prepared asks less of people than filling in fields.
+- **Nothing snaps:** keep transitions on, and use `AnimatedNumber` / `AnimatedText` for changing values and `morph()` for reorders, because the eye follows motion and loses what snaps.
+- **Done means `npm run vita:audit` reports 0 violations,** with typecheck and lint passing, because the audit catches the raw values and local components a read-through misses.
+
+## When you finish UI work
+
+Before you hand the work back, add an entry to `vita/feedback.md` in the shape at its top: what Vita lacked, which rule was unclear or fought the task, and what you improvised, with every `vita-allow` line you added. Chat ends with the session, so a gap left out of this file never reaches Vita; when there's none, write nothing.
 
 ## Skills available
 
 | Skill | Use for |
 |---|---|
 | `vita-architect` | Building or reviewing any UI |
+| `vita-review` | Reviewing UI before it's handed back, with the questions and spot checks Vita's designer uses |
 | `vita-psychology` | Grouping, order, defaults, feedback, wording: how people see, choose and judge |
 | `vita-copywriting` | Any user-visible text |
 | `vita-personae` | Personae, end-to-end journeys, taxonomy |

@@ -42,9 +42,9 @@ avoid_when:
 
 ## Don't
 
-- Nest a Grid inside a Column more than once.
-- Use percentages or arbitrary widths.
-- Centre body text or forms in product UI.
+- **Nesting a Grid inside a Column more than once.** Nest it once at most, and lay out inside it with `Stack` and `Inline`.
+- **Percentages or arbitrary widths.** Widths come from column spans or a `Container` width.
+- **Centred body text or forms in product UI.** They align to the grid's left edge, where people start reading.
 
 > [!IMPORTANT]
 > The gutter is the same in both directions: the gap between rows always equals the gap between columns (wide 20px, narrow 12px, condensed 1px).

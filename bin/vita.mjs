@@ -7,6 +7,7 @@
  *   npx github:Jacopospina/vita update      refresh system files; never touches theme.css or vita/ (your product files)
  *   npx github:Jacopospina/vita audit       run the design-system audit
  *   npx github:Jacopospina/vita list        list components
+ *   npx github:Jacopospina/vita feedback    what agents noted Vita lacked, newest first: [dir…] [--since=YYYY-MM-DD]
  *
  * Options: --dir src/components/vita  --styles src/styles/vita  --alias @/components/vita  --no-skills  --no-hook  --yes
  */
@@ -178,7 +179,26 @@ function installProductTemplates() {
   n += writeFile(path.join(CWD, "vita/personae/_template.md"), fs.readFileSync(path.join(PKG, "templates/persona.template.md"), "utf8"), { overwrite: false }) ? 1 : 0
   n += writeFile(path.join(CWD, "vita/taxonomy.json"), fs.readFileSync(path.join(PKG, "templates/taxonomy.template.json"), "utf8"), { overwrite: false }) ? 1 : 0
   n += writeFile(path.join(CWD, "vita/ai-voice.md"), fs.readFileSync(path.join(PKG, "templates/ai-voice.template.md"), "utf8"), { overwrite: false }) ? 1 : 0
-  ok(n ? `product templates → vita/ (product.md, personae/, taxonomy.json, ai-voice.md)` : "vita/ product files already exist (kept)")
+  n += seedFeedback() ? 1 : 0
+  ok(n ? `product templates → vita/ (product.md, personae/, taxonomy.json, ai-voice.md, feedback.md)` : "vita/ product files already exist (kept)")
+}
+
+function seedFeedback() {
+  return writeFile(path.join(CWD, "vita/feedback.md"), fs.readFileSync(path.join(PKG, "templates/feedback.template.md"), "utf8"), { overwrite: false })
+}
+
+/** The shape the seed shows sits in an HTML comment, so comments are skipped and it never counts as an entry. */
+function debriefs(md) {
+  const entries = []
+  let comment = false
+  for (const line of md.split("\n")) {
+    if (comment || /<!--(?!.*-->)/.test(line)) { comment = !line.includes("-->"); continue }
+    const date = /^## (\d{4}-\d{2}-\d{2})\b/.exec(line)?.[1]
+    if (date) entries.push({ date, lines: [line] })
+    else entries.at(-1)?.lines.push(line)
+  }
+  // Entries are added at the end, so reversing first keeps the latest of one day on top.
+  return entries.reverse().sort((a, b) => b.date.localeCompare(a.date)).map((e) => ({ date: e.date, text: e.lines.join("\n").trim() }))
 }
 
 function patchPackageJson() {
@@ -232,6 +252,8 @@ Next:
   update() {
     log(`\nUpdating Vita system files (your theme.css and what you wrote in vita/ are untouched)\n`)
     migratePersonae()
+    // The refreshed rules ask agents to write here, so a product installed before them gets the file.
+    if (seedFeedback()) ok("vita/feedback.md, where agents note what Vita lacked")
     const present = allComponentIds().filter((id) => fs.existsSync(destFor(id)))
     const ids = installComponents(present.length ? present : allComponentIds())
     ok(`${ids.length} modules refreshed`)
@@ -245,6 +267,17 @@ Next:
   },
   list() {
     allComponentIds().forEach((id) => log(`  ${id.replace(/^ui\//, "")}`))
+  },
+  feedback() {
+    const since = flags.since ?? ""
+    if (since === true || (since && !/^\d{4}-\d{2}-\d{2}$/.test(since))) return log("usage: vita feedback [dir…] [--since=YYYY-MM-DD]")
+    for (const dir of positional.length ? positional : ["."]) {
+      const file = path.join(path.resolve(CWD, dir), "vita/feedback.md")
+      if (!fs.existsSync(file)) { log(`\n  ! no ${rel(file)}: run \`vita update\` there to add it`); continue }
+      const entries = debriefs(fs.readFileSync(file, "utf8")).filter((e) => e.date >= since)
+      log(`\n${rel(file)}\n`)
+      log(entries.length ? entries.map((e) => e.text).join("\n\n") : `  ✓ nothing${since ? ` since ${since}` : " yet"}`)
+    }
   },
   help() {
     log(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("*/")[0].replace("#!/usr/bin/env node\n/**", "").replace(/^ \* ?/gm, ""))

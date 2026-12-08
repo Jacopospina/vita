@@ -6,7 +6,7 @@ use_when:
   - Detail pages where viewing is more common than editing
   - Values set by the system or by someone with more permissions
 avoid_when:
-  - Using disabled fields to display data (low contrast, not selectable)
+  - Using disabled fields to display data (low contrast, not selectable) → a read view, or a read-only field in a form
 related: [disabled-states, structured-list, forms]
 ---
 

@@ -56,6 +56,6 @@ Pass `onAsk` and the capsule opens into a small panel about exactly those words.
 
 ## Don't
 
-- **Icons only.** The words are the signifier; an icon row makes people guess.
+- **Icons only.** Each action is a word, because the words are the signifier and an icon row makes people guess.
 - **More than one red action.** Only removal is red.
-- **Covering the selection.** It never sits on the words it acts on.
+- **Covering the selection.** It sits above the words it acts on, or below them when there's no room or under a finger, so they stay in view.
