@@ -114,8 +114,12 @@ function installStyles({ keepTheme }) {
 }
 
 function installAgentLayer({ skills, hook }) {
-  // docs for agents
-  const docsN = copyTree(path.join(PKG, "docs"), path.join(CWD, ".vita/docs"), { transform: (c) => c.replaceAll("@/components/vita", cfg.componentsAlias) })
+  // docs for agents; ways-of-working and briefs are about building Vita itself, so they stay out of product repos
+  const internalDocs = ["ways-of-working", "briefs"]
+  const docsN = copyTree(path.join(PKG, "docs"), path.join(CWD, ".vita/docs"), {
+    transform: (c) => c.replaceAll("@/components/vita", cfg.componentsAlias),
+    filter: (s) => !internalDocs.includes(path.relative(path.join(PKG, "docs"), s).split(path.sep)[0]),
+  })
   for (const f of ["llms.txt"]) if (fs.existsSync(path.join(PKG, f))) writeFile(path.join(CWD, ".vita", f), fs.readFileSync(path.join(PKG, f), "utf8"))
   if (fs.existsSync(path.join(PKG, "docs/index.json"))) writeFile(path.join(CWD, ".vita/docs/index.json"), fs.readFileSync(path.join(PKG, "docs/index.json"), "utf8"))
   ok(`${docsN} docs → .vita/docs`)
