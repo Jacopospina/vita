@@ -19,11 +19,6 @@ const isFilled = (want: string) => filled.some((p) => p === want || p.startsWith
 /** The published site, as opposed to a local copy of Vita running on the maker's machine. */
 export const isPublished = !import.meta.env.DEV
 
-/** A local copy with a vita/ folder, filled in or not: installing is behind the maker. */
-export const installed = !isPublished && Object.keys(files).some((p) => p.startsWith("/vita/"))
-
-export const INSTALLATION = "getting-started/installation"
-
 /** True when any of these paths isn't filled in yet (local copies only). */
 export function missing(want: string[]): boolean {
   return !isPublished && want.length > 0 && !want.every(isFilled)

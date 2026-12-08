@@ -10,7 +10,8 @@ import { VitaMark } from "@/brand/vita-mark"
 import { Toaster } from "@/registry/ui/notification"
 import { Search } from "@/registry/ui/search"
 import { manifest, sectionTitles, type Section } from "./manifest"
-import { installed, pending, INSTALLATION } from "./setup"
+import { pending } from "./setup"
+import { listed } from "./installed"
 import { globalNav, navHref, searchPages, HOME_URL, MAKE_URL } from "./nav"
 import { GlobalSearch } from "@/registry/blocks/global-search"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
@@ -39,8 +40,6 @@ const moved: Record<string, string> = {
   "identity/brand": "foundations/content",
   "getting-started/principles": "identity/principles",
 }
-
-const listed = (s: Section) => manifest[s].filter((e) => !(installed && `${s}/${e.slug}` === INSTALLATION))
 
 const navSections: SideNavigationSection[] = [
   // What the maker still has to teach Vita sits above everything, and leaves once it's all taught.

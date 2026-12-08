@@ -10,7 +10,8 @@ import { Link } from "@/registry/ui/link"
 import { StructuredList } from "@/registry/ui/structured-list"
 import { manifest } from "./manifest"
 import { InlineNotification } from "@/registry/ui/notification"
-import { installed, isPublished, INSTALLATION } from "./setup"
+import { isPublished } from "./setup"
+import { installed, INSTALLATION } from "./installed"
 
 /*
  * The documentation home (#/) and the Guidelines index (#/guidelines).

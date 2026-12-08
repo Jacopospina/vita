@@ -1,7 +1,7 @@
 import { manifest, sectionTitles, type Section } from "./manifest"
 import { getDoc } from "./docs"
 import { demos } from "./demos"
-import { installed, INSTALLATION } from "./setup"
+import { installed, INSTALLATION } from "./installed"
 import * as React from "react"
 import { Text } from "@/registry/ui/text"
 
