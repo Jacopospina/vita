@@ -125,7 +125,7 @@ function installAgentLayer({ skills, hook }) {
   if (fs.existsSync(path.join(PKG, "docs/index.json"))) writeFile(path.join(CWD, ".vita/docs/index.json"), fs.readFileSync(path.join(PKG, "docs/index.json"), "utf8"))
   ok(`${docsN} docs → .vita/docs`)
   // audit scripts
-  for (const f of ["vita-audit.mjs", "vita-rules.mjs", "deprecations.json", "claude-hook.mjs"]) writeFile(path.join(CWD, ".vita/scripts", f), fs.readFileSync(path.join(PKG, "scripts", f), "utf8"))
+  for (const f of ["vita-audit.mjs", "vita-rules.mjs", "deprecations.json", "hype.json", "claude-hook.mjs"]) writeFile(path.join(CWD, ".vita/scripts", f), fs.readFileSync(path.join(PKG, "scripts", f), "utf8"))
   writeFile(path.join(CWD, ".vita/eslint/vita-plugin.mjs"), fs.readFileSync(path.join(PKG, "eslint/vita-plugin.mjs"), "utf8").replace("../scripts/vita-rules.mjs", "../scripts/vita-rules.mjs"))
   ok("audit + eslint plugin → .vita/")
   // skills

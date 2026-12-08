@@ -3,8 +3,13 @@
  * and eslint/vita-plugin.mjs (editor feedback). One source of truth.
  */
 import deprecations from "./deprecations.json" with { type: "json" }
+import hypeList from "./hype.json" with { type: "json" }
 
 export { deprecations }
+
+/** Words and turns that describe nothing: vita-audit fails them in UI copy, tests/hype.test.ts in Vita's own text. */
+export const hype = hypeList.map((h) => ({ ...h, re: new RegExp(h.match, "i") }))
+
 export const ALLOWED_SPACING = new Set(["0", "0.5", "1", "1.5", "2", "2.5", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "40", "px", "auto", "full"])
 
 export function createRules({ alias = "@/components/vita" } = {}) {
