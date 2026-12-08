@@ -2292,6 +2292,21 @@
     },
     {
       "section": "decisions",
+      "slug": "agents-read-the-site",
+      "path": "docs/decisions/agents-read-the-site.md",
+      "title": "Agents read the site",
+      "summary": "The landing page carries a brief of the whole system in its HTML, for agents that read a page without running it. The site ships llms.txt and every doc as markdown, so they can follow every link.",
+      "status": "accepted",
+      "date": "2026-12-08",
+      "decided_by": "Jacopo",
+      "related": [
+        "vita-for-ai",
+        "the-slogan",
+        "about"
+      ]
+    },
+    {
+      "section": "decisions",
       "slug": "brand-dial",
       "path": "docs/decisions/brand-dial.md",
       "title": "Brand dial",
