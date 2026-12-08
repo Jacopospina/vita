@@ -85,7 +85,7 @@ const colorGroups: { title: string; tokens: { name: string; cls: string; fg?: st
       { name: "primary", cls: "bg-primary", fg: "text-primary-foreground" },
       { name: "primary-hover", cls: "bg-primary-hover", fg: "text-primary-foreground" },
       { name: "primary-active", cls: "bg-primary-active", fg: "text-primary-foreground" },
-      { name: "primary-subtle", cls: "bg-primary-subtle", fg: "text-selected-foreground" },
+      { name: "primary-subtle", cls: "bg-primary-subtle", fg: "text-primary-subtle-foreground" },
       { name: "secondary", cls: "bg-secondary" },
       { name: "link", cls: "bg-link", fg: "text-on-color" },
       { name: "focus", cls: "bg-focus", fg: "text-focus-inset" },

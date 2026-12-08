@@ -22,7 +22,7 @@ const tagVariants = cva(
     variants: {
       tone: {
         neutral: "bg-layer-3 text-foreground",
-        brand: "bg-primary-subtle text-selected-foreground",
+        brand: "bg-primary-subtle text-primary-subtle-foreground",
         success: "bg-success-subtle text-success-foreground",
         warning: "bg-warning-subtle text-warning-foreground",
         error: "bg-error-subtle text-error-foreground",

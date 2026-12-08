@@ -32,5 +32,6 @@ related: [icon-placeholder, list-items, contained-list, structured-list, toggle]
    - A row with `trailing` is not clickable; the control is the target.
 2. **Belonging has no gaps.** Rows in a `ListGroup` share one surface with inset separators. Separate topics use separate groups.
 3. **Tile tone is category, not status.** Use `neutral`, `brand`, `info`, `success`, `warning` or `error` to tell rows apart at a glance. Put state in `trailing` with a `StatusIndicator`.
+4. **A selected row is solid primary.** The group is grey, so the row takes the primary with its label colour, and its tile, subtitle, value and chevron follow it ([Color](#/foundations/color), rule 5).
 
 See the [List items pattern](#/patterns/list-items) for when and how to compose settings pages.
