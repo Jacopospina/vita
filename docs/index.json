@@ -152,10 +152,11 @@
         "Inventing a term that isn't in the taxonomy → add it to the taxonomy first",
         "Writing copy before knowing the persona"
       ],
-      "setup_title": "Teach Vita your users",
-      "setup": "Tell Vita about your users, analytics included, and it tailors every word to them. Until then, it writes for the average internet user (Guidelines tab).",
-      "setup_skill": "vita-copywriting",
+      "setup_title": "Teach Vita your product and users",
+      "setup": "Tell Vita what you make and who uses it, analytics included, and it tailors every word to them. Until then, it writes for the average internet user (Guidelines tab).",
+      "setup_skill": "vita-personae",
       "setup_files": [
+        "vita/product.md",
         "vita/personae"
       ]
     },
@@ -274,6 +275,12 @@
       "avoid_when": [
         "Tweaking a single component → change the knob, or propose a variant upstream",
         "Adding a one-off color → add a semantic token through a design-system change"
+      ],
+      "setup_title": "Teach Vita your brand",
+      "setup": "Tell Vita your brand's colours and type, and it sets the theme to match. Until then, it looks like Vita.",
+      "setup_skill": "vita-theming",
+      "setup_files": [
+        "src/styles/theme.css"
       ]
     },
     {
@@ -307,12 +314,6 @@
       "avoid_when": [
         "Branding or marketing flair → Sofia's water is reserved for AI provenance",
         "Plain logic that isn't AI (a sort, a calculation) → ordinary components, no AI marks"
-      ],
-      "setup_title": "Teach Vita your AI's voice",
-      "setup": "Tell Vita how your AI should speak, and it tunes that voice to your users. Until then, it's short, plain and warm (Guidelines tab).",
-      "setup_skill": "vita-copywriting",
-      "setup_files": [
-        "vita/ai-voice.md"
       ],
       "related": [
         "ai-label",
@@ -2378,6 +2379,22 @@
       "related": [
         "text-input",
         "dropdown"
+      ]
+    },
+    {
+      "section": "decisions",
+      "slug": "finish-setting-up",
+      "path": "docs/decisions/finish-setting-up.md",
+      "title": "Finish setting up Vita",
+      "summary": "A local copy of Vita gathers what the maker still has to teach it in one row at the top of the docs menu, and stops offering Installation once it's installed.",
+      "status": "accepted",
+      "date": "2026-12-08",
+      "decided_by": "Jacopo",
+      "related": [
+        "content",
+        "theming",
+        "installation",
+        "skills"
       ]
     },
     {

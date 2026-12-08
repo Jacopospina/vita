@@ -327,6 +327,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Components and patterns](docs/decisions/components-and-patterns.md): A component is one building block with one job. A pattern is made of several components, arranged to do a task. Patterns never become components.
 - [Cursors say the interaction](docs/decisions/cursors.md): The pointer changes with what is under it, so people know before they click whether a thing opens, selects, types, drags or is unavailable.
 - [Fields and options](docs/decisions/fields-and-options.md): Soft field borders at rest; dropdown options are whole-row targets with a reserved left tick slot.
+- [Finish setting up Vita](docs/decisions/finish-setting-up.md): A local copy of Vita gathers what the maker still has to teach it in one row at the top of the docs menu, and stops offering Installation once it's installed.
 - [Glass by elevation](docs/decisions/glass-by-elevation.md): Every floating surface is frosted glass, more frosted the higher it floats; the page scrolls beneath the shell so the material is visible.
 - [How Vita decides](docs/decisions/how-we-decide.md): Every system choice is a written record. Agents and people read the record before changing anything it covers; changing it means superseding it.
 - [Motion](docs/decisions/motion.md): Nothing snaps, except page load, global appearance swaps and floating-surface sizing, which never animate per element.

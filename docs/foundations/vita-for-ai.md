@@ -9,10 +9,6 @@ use_when:
 avoid_when:
   - Branding or marketing flair → Sofia's water is reserved for AI provenance
   - Plain logic that isn't AI (a sort, a calculation) → ordinary components, no AI marks
-setup_title: Teach Vita your AI's voice
-setup: Tell Vita how your AI should speak, and it tunes that voice to your users. Until then, it's short, plain and warm (Guidelines tab).
-setup_skill: vita-copywriting
-setup_files: [vita/ai-voice.md]
 related: [ai-label, thinking, intent-first, agent-conversation, voice-conversation, skills]
 ---
 

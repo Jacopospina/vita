@@ -13,8 +13,8 @@ related: [vita-for-ai, installation, content]
 - **Psychology.** Decide grouping, order, defaults, feedback and wording by how people see, choose, act and judge, and keep every principle on the person's side (`vita-psychology`).
 - **Consistency.** Make every screen look designed by one person: hierarchy, spacing rhythm, alignment and surfaces (`vita-consistency`).
 - **Motion Design.** Decide whether and how anything animates: durations, easings, choreography, reduced motion (`vita-motion-design`).
-- **Copywriting.** Write and review every word users see: labels, buttons, errors, empty states, in the product's voice. Describe your audience and it refines the personae and taxonomy, then re-tunes the copy to fit (`vita-copywriting`). <!-- setup: vita/personae, vita/ai-voice.md | Tell Vita about your users and your AI's voice. It tailors every word to them. -->
-- **Personae.** Create the product's personae, their journeys and the taxonomy of words derived from them (`vita-personae`). <!-- setup: vita/personae | Tell Vita about your users. It writes their personae and taxonomy. -->
+- **Copywriting.** Write and review every word users see: labels, buttons, errors, empty states, in the product's voice. Describe your audience and it refines the personae and taxonomy, then re-tunes the copy to fit (`vita-copywriting`). <!-- setup: vita/personae | Tell Vita about your users. It tailors every word to them. -->
+- **Personae.** Create the product's personae, their journeys and the taxonomy of words derived from them (`vita-personae`). <!-- setup: vita/product.md, vita/personae | Tell Vita what you make and who uses it. It writes their personae and taxonomy. -->
 - **Theming.** Personalise Vita for a brand by changing only the theme knobs (`vita-theming`).
 
 ## Three kinds of context

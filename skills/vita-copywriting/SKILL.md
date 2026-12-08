@@ -22,7 +22,7 @@ The taxonomy is never finished: every new thing the user shares about their audi
 
 ## Setting the AI's voice
 
-When the user describes how their product's AI should speak, write `vita/ai-voice.md` (from `.vita/templates/ai-voice.template.md` if it's missing) and delete its `vita:unset` line, so the docs stop showing "Setup".
+When the user describes how their product's AI should speak, write `vita/ai-voice.md` (from `.vita/templates/ai-voice.template.md` if it's missing) and delete its `vita:unset` line.
 
 1. **Tone.** Up to 3 words, in their words.
 2. **Length.** Succinct (the answer first, in one line), balanced or detailed (shows its reasoning). Ask if they don't say.

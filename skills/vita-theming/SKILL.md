@@ -31,4 +31,6 @@ Everything visual derives from about 10 knobs in `src/styles/vita/theme.css`. **
 
 ## Deliver
 
+Once the brand is set, delete the `vita:unset` line at the top of `theme.css`, so the docs stop showing "Setup".
+
 Show the diff to `theme.css`, the contrast results, and a screenshot of the playground (`pnpm dev` → Theme panel) or of the product.

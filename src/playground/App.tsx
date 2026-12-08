@@ -10,7 +10,7 @@ import { VitaMark } from "@/brand/vita-mark"
 import { Toaster } from "@/registry/ui/notification"
 import { Search } from "@/registry/ui/search"
 import { manifest, sectionTitles, type Section } from "./manifest"
-import { SetupTag } from "./setup-tag"
+import { installed, pending, INSTALLATION } from "./setup"
 import { globalNav, navHref, searchPages, HOME_URL, MAKE_URL } from "./nav"
 import { GlobalSearch } from "@/registry/blocks/global-search"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
@@ -40,17 +40,23 @@ const moved: Record<string, string> = {
   "getting-started/principles": "identity/principles",
 }
 
-const navSections: SideNavigationSection[] = [{
-  items: (Object.keys(manifest) as Section[]).map((s) => ({
-    id: s,
-    label: sectionTitles[s],
-    items: [
-      // Identity opens with About Vita, the overview of everything.
-      ...(s === "identity" ? [{ id: "guidelines", label: "About Vita", href: "#/guidelines" }] : []),
-      ...manifest[s].map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}`, badge: <SetupTag section={s} slug={e.slug} size="sm" /> })),
-    ],
-  })),
-}]
+const listed = (s: Section) => manifest[s].filter((e) => !(installed && `${s}/${e.slug}` === INSTALLATION))
+
+const navSections: SideNavigationSection[] = [
+  // What the maker still has to teach Vita sits above everything, and leaves once it's all taught.
+  ...(pending.length ? [{ items: [{ id: "setup", label: "Finish setting up Vita", items: pending }] }] : []),
+  {
+    items: (Object.keys(manifest) as Section[]).map((s) => ({
+      id: s,
+      label: sectionTitles[s],
+      items: [
+        // Identity opens with About Vita, the overview of everything.
+        ...(s === "identity" ? [{ id: "guidelines", label: "About Vita", href: "#/guidelines" }] : []),
+        ...listed(s).map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}` })),
+      ],
+    })),
+  },
+]
 
 const fade = (shown: boolean) => (shown ? "duration-moderate-01 ease-productive-enter" : "opacity-0 duration-fast-01 ease-productive-exit")
 
@@ -109,7 +115,7 @@ export function App() {
   const q = (filter || typed).toLowerCase()
   const matches = q
     ? (Object.keys(manifest) as Section[])
-        .map((s) => ({ s, entries: manifest[s].filter((e) => e.title.toLowerCase().includes(q)), about: s === "identity" && "about vita".includes(q) }))
+        .map((s) => ({ s, entries: listed(s).filter((e) => e.title.toLowerCase().includes(q)), about: s === "identity" && "about vita".includes(q) }))
         .filter((m) => m.about || m.entries.length)
     : []
 
@@ -156,7 +162,7 @@ export function App() {
                   <SideNavSection key={s} title={sectionTitles[s]}>
                     {about && <SideNavItem href="#/guidelines" active={section === "guidelines"}>About Vita</SideNavItem>}
                     {entries.map((e) => (
-                      <SideNavItem key={e.slug} href={`#/${s}/${e.slug}`} active={s === section && e.slug === slug} badge={<SetupTag section={s} slug={e.slug} size="sm" />}>
+                      <SideNavItem key={e.slug} href={`#/${s}/${e.slug}`} active={s === section && e.slug === slug}>
                         {e.title}
                       </SideNavItem>
                     ))}
