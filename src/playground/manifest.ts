@@ -118,6 +118,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "right-panel", title: "Right panel" },
     { slug: "search", title: "Search" },
     { slug: "selection-toolbar", title: "Selection toolbar" },
+    { slug: "side-navigation", title: "Side navigation" },
     { slug: "status-indicators", title: "Status indicators" },
     { slug: "text-toolbar", title: "Text toolbar" },
     { slug: "voice-conversation", title: "Voice conversation" },

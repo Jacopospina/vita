@@ -306,6 +306,9 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Selection toolbar](docs/patterns/selection-toolbar.md): The capsule of actions that appears over text the moment someone selects it: Ask AI about the words, Cut, Copy, Paste and Delete, plus what your product can do with them.
   - use: Text people select to act on it (notes, messages, documents, generated replies); Asking the AI about exactly the words someone selected (explain, summarise, rewrite); Offering product actions on a selection (Comment, Translate) next to the clipboard
   - avoid: Formatting an editor's text (bold, lists, links) → Text toolbar; Actions on a whole item (a row, a card, a file) → Menu
+- [Side navigation](docs/patterns/side-navigation.md): A side nav that goes one level deeper in place. A group slides in its own pages, its top row slides back, and the account menu sits at the foot.
+  - use: Areas that each hold several pages (Settings, Knowledge), more than one list can carry; The account belongs with the navigation, at the foot of the left panel
+  - avoid: Every area is one page → SideNavItem rows in LeftPanel; Two groups people use side by side all day → SideNavMenu, both open at once; The rail → SideNavMenu, since a level needs its labels
 - [Status indicators](docs/patterns/status-indicators.md): One vocabulary of states across the product, shape, color and word together, mapped in the taxonomy.
   - use: Showing the state of an object (agent, run, deployment, integration)
   - avoid: Categorising (not a state) → Tag neutral; Transient feedback about a user action → toast / InlineLoading

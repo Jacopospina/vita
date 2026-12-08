@@ -42,6 +42,90 @@ import { Form, FormActions, FluidForm } from "@/registry/ui/form"
 import { ProgressIndicator } from "@/registry/ui/progress-indicator"
 import { agents, agentColumns } from "./data"
 import { ShellDemo } from "./feedback"
+import { Activity, Dashboard, Document, Help, Search as SearchIcon, Settings, UserMultiple } from "@/registry/icons"
+import { Shell, Header, HeaderGlobalAction, ShellBody, LeftPanel, ShellMain } from "@/registry/ui/ui-shell"
+import { SideNavigation, type SideNavigationSection, type SideNavigationTheme } from "@/registry/blocks/side-navigation"
+
+const theoNav: SideNavigationSection[] = [
+  {
+    items: [
+      { id: "dashboard", label: "Dashboard", href: "#dashboard", icon: Dashboard },
+      {
+        id: "agents",
+        label: "Agents",
+        icon: Bot,
+        items: [
+          { id: "all-agents", label: "All agents", href: "#agents" },
+          { id: "templates", label: "Templates", href: "#templates" },
+          { id: "evaluations", label: "Evaluations", href: "#evaluations" },
+        ],
+      },
+      { id: "runs", label: "Runs", href: "#runs", icon: Activity },
+      {
+        id: "knowledge",
+        label: "Knowledge",
+        icon: Document,
+        items: [
+          { id: "sources", label: "Sources", href: "#sources" },
+          { id: "collections", label: "Collections", href: "#collections" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Workspace",
+    items: [
+      { id: "members", label: "Members", href: "#members", icon: UserMultiple },
+      {
+        id: "settings",
+        label: "Settings",
+        icon: Settings,
+        items: [
+          { id: "general", label: "General", href: "#general" },
+          { id: "billing", label: "Billing", href: "#billing" },
+          { id: "connections", label: "Connections", href: "#connections" },
+          { id: "security", label: "Security", href: "#security" },
+        ],
+      },
+    ],
+  },
+]
+
+const theoPages = theoNav.flatMap((s) => s.items).flatMap((e) => ("items" in e ? e.items : [e]))
+
+/** The pattern in a framed shell: links change the page beside it, and the account menu opens the Account page. */
+function SideNavigationDemo({ start = "dashboard" }: { start?: string }) {
+  const [page, setPage] = React.useState(start)
+  const [theme, setTheme] = React.useState<SideNavigationTheme>("auto")
+  return (
+    <div className="h-120 overflow-hidden rounded-lg border border-border-subtle [&>div]:h-full">
+      <Shell>
+        <Header productName="Theo" actions={<><HeaderGlobalAction icon={SearchIcon} label="Search" /><HeaderGlobalAction icon={Notification} label="Notifications" /><HeaderGlobalAction icon={Help} label="Help" /></>} />
+        <ShellBody>
+          <LeftPanel>
+            <SideNavigation
+              sections={theoNav}
+              current={page}
+              onNavigate={(l) => setPage(l.id)}
+              account={{ name: "Indie Novak", email: "indie@theo.ai" }}
+              theme={theme}
+              onThemeChange={setTheme}
+              onAccount={() => setPage("account")}
+              onLogOut={() => toast({ title: "Logged out" })}
+            />
+          </LeftPanel>
+          <ShellMain className="px-6 pb-6">
+            <Stack gap="md">
+              <Text variant="title-2">{page === "account" ? "Account" : theoPages.find((p) => p.id === page)?.label}</Text>
+              <Tile className="h-32" />
+              <Tile className="h-32" />
+            </Stack>
+          </ShellMain>
+        </ShellBody>
+      </Shell>
+    </div>
+  )
+}
 
 function FilteringDemo() {
   const [q, setQ] = React.useState("")
@@ -428,6 +512,18 @@ export const patternDemos: DemoMap = {
     },
   ],
   "patterns/text-toolbar": [{ title: "Formatting toolbar", render: () => <TextToolbarDemo /> }],
+  "patterns/side-navigation": [
+    {
+      title: "Groups go deeper in place",
+      description: "Open Agents, Knowledge or Settings: its pages slide in, and the top row takes you back. Your name at the foot opens the account menu.",
+      render: () => <SideNavigationDemo />,
+    },
+    {
+      title: "Opens where you are",
+      description: "Billing is in Settings, so the nav starts on that level. Back to the main list, Settings is marked.",
+      render: () => <SideNavigationDemo start="billing" />,
+    },
+  ],
   "patterns/selection-toolbar": [
     {
       title: "Select text to act on it",

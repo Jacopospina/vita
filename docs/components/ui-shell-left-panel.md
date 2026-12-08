@@ -10,7 +10,7 @@ avoid_when:
   - 2–4 areas → HeaderNavItem in the Header
   - Views of one object → Tabs
   - Deep hierarchies → TreeView inside the panel
-related: [ui-shell-header, tree-view, breadcrumb]
+related: [ui-shell-header, tree-view, breadcrumb, side-navigation]
 ---
 
 ## Variants
@@ -21,7 +21,7 @@ related: [ui-shell-header, tree-view, breadcrumb]
 
 ## Rules
 
-1. **Max two levels:** `SideNavMenu` groups children. A third level means the IA needs rethinking.
+1. **Max two levels:** `SideNavMenu` groups children, or a group opens a level of its own ([Side navigation](#/patterns/side-navigation)). A third level means the IA needs rethinking.
 2. **Sections** (`SideNavSection title`) group areas by purpose ("Workspace", "Admin"), with ≤ 7 items per section.
 3. **Active item:** a `selected` background plus medium weight. Exactly one active item.
 4. **Icons:** all top-level items have one, or none do. In rail mode they're required.

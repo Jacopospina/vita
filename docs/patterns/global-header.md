@@ -7,7 +7,7 @@ use_when:
   - Every authenticated product
 avoid_when:
   - Page-specific actions in the global header → PageHeader
-related: [ui-shell-header, ui-shell-right-panel, search]
+related: [ui-shell-header, ui-shell-right-panel, search, side-navigation]
 ---
 
 ## Order (left → right)
@@ -20,7 +20,7 @@ related: [ui-shell-header, ui-shell-right-panel, search]
 6. **Notifications** → `RightPanel` "Notifications", with a badge dot for unread items
 7. **Help** → `RightPanel` with docs, shortcuts and contact
 8. **App switcher** (multi-product platforms only)
-9. **User** → menu: profile · settings · theme · log out (log out goes last)
+9. **User** → menu: profile · settings · theme · log out (log out goes last). With a [Side navigation](#/patterns/side-navigation), it sits at the foot of the nav instead, never in both.
 
 ## Rules
 

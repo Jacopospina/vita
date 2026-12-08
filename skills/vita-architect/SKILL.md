@@ -65,7 +65,7 @@ Design how it feels to use, not only how it looks. The `vita-psychology` skill h
 |---|---|
 | Main action | `Button` (1 primary per view) |
 | Secondary / row actions | `Button` secondary/ghost, `OverflowMenu` |
-| Navigate | `Link`, `ClickableTile`, `LeftPanel`/`SideNavItem`, `Breadcrumb` |
+| Navigate | `Link`, `ClickableTile`, `LeftPanel`/`SideNavItem` (areas of several pages → `SideNavigation`), `Breadcrumb` |
 | On/off, instant | `Toggle` |
 | On/off, on submit | `Checkbox` |
 | 1 of 2–6 | `RadioGroup` (rich options → `SelectableTile`) |

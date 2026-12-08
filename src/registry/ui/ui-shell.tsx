@@ -247,22 +247,25 @@ export function LeftPanel({ children, rail, mobileOnly, className, label = "Side
 const railRow = "group-data-[rail]/nav:lg:px-[calc((var(--spacing)*12-1rem)/2-var(--spacing)*2-1px)]"
 const railHidden = "group-data-[rail]/nav:lg:opacity-0 group-data-[rail]/nav:lg:group-hover/nav:opacity-100"
 
+/** Every side nav row, the SideNavigation block's included, so their type, height and padding never drift apart. */
+export const sideNavRow = "flex h-control-md shrink-0 items-center gap-2 rounded-inner-2 px-2.5 text-body whitespace-nowrap text-foreground duration-fast-02 hover:bg-hover focus-ring-inset"
+
 /**
  * A long label never widens the nav: it truncates and glides to its end on hover (Truncate ticker). `badge` sits
  * at the row's end, outside the label, so it always stays visible (a "Setup" tag, a count).
  */
-export function SideNavItem({ href, icon, active, badge, children, onClick }: { href?: string; icon?: IconType; active?: boolean; badge?: React.ReactNode; children: React.ReactNode; onClick?: () => void }) {
+export function SideNavItem({ href, icon, active, badge, children, onClick }: { href?: string; icon?: IconType; active?: boolean; badge?: React.ReactNode; children: React.ReactNode; onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void }) {
   const { setNavOpen } = React.useContext(ShellCtx)
   return (
     <a
       href={href}
-      onClick={() => { onClick?.(); setNavOpen(false) }}
+      onClick={(e) => { onClick?.(e); setNavOpen(false) }}
       aria-current={active ? "page" : undefined}
       className={cn(
         // Finder row: compact, accent icon + label, soft grey highlight when selected.
-        "relative flex h-control-md shrink-0 items-center gap-2 rounded-inner-2 px-2.5 text-body-lg whitespace-nowrap text-foreground duration-fast-02 max-lg:text-body",
+        "relative",
+        sideNavRow,
         railRow,
-        "hover:bg-hover focus-ring-inset",
         active && "bg-active font-medium",
       )}
     >
@@ -279,7 +282,7 @@ export function SideNavMenu({ icon, title, defaultOpen, children }: { icon?: Ico
   return (
     <Collapsible.Root defaultOpen={defaultOpen}>
       {/* Same row as SideNavItem (height, padding, type), so a menu and a link line up, and centre in the rail. */}
-      <Collapsible.Trigger className={cn("group flex h-control-md w-full items-center gap-2 rounded-inner-2 px-2.5 text-body-lg whitespace-nowrap text-foreground duration-fast-02 hover:bg-hover focus-ring-inset", railRow)}>
+      <Collapsible.Trigger className={cn("group w-full", sideNavRow, railRow)}>
         {icon && <Icon as={icon} className="text-primary" />}
         <span className={cn("flex-1 truncate text-left", railHidden)}>{title}</span>
         <Icon as={ChevronDown} className={cn("duration-moderate-01 group-data-[state=open]:rotate-180", railHidden)} />
