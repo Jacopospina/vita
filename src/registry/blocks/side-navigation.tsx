@@ -1,0 +1,273 @@
+import * as React from "react"
+import type { IconType } from "@/registry/icons"
+import { ChevronLeft, ChevronRight, Logout, UserAvatar } from "@/registry/icons"
+import { cn } from "@/registry/lib/utils"
+import { Icon } from "@/registry/ui/icon"
+import { Truncate } from "@/registry/ui/truncate"
+import { Avatar } from "@/registry/ui/avatar"
+import { Separator } from "@/registry/ui/separator"
+import { SideNavItem, sideNavRow } from "@/registry/ui/ui-shell"
+import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@/registry/ui/popover"
+import { ContentSwitcher } from "@/registry/ui/content-switcher"
+
+/**
+ * SideNavigation, a side nav that goes one level deeper in place: a group's row slides its own pages in, and the
+ * level's top row slides back. The account sits at the foot. Goes inside LeftPanel; two levels at most.
+ * Every area is one page → SideNavItem rows. The rail, or groups used side by side → SideNavMenu.
+ */
+export interface SideNavigationLink {
+  id: string
+  label: string
+  href: string
+  icon?: IconType
+  badge?: React.ReactNode
+}
+
+export interface SideNavigationGroup {
+  id: string
+  label: string
+  icon?: IconType
+  badge?: React.ReactNode
+  /** The pages its level shows. */
+  items: SideNavigationLink[]
+}
+
+export interface SideNavigationSection {
+  /** A small header over the rows ("Workspace"). */
+  title?: string
+  items: (SideNavigationLink | SideNavigationGroup)[]
+}
+
+export interface SideNavigationAccount {
+  name: string
+  /** The first line of the menu: which account is signed in. */
+  email?: string
+  /** A photo; initials while it loads or without one. */
+  avatar?: string
+}
+
+export type SideNavigationTheme = "auto" | "light" | "dark"
+
+const themes: { value: SideNavigationTheme; label: string }[] = [
+  { value: "auto", label: "Auto" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+]
+
+const isGroup = (e: SideNavigationLink | SideNavigationGroup): e is SideNavigationGroup => "items" in e
+
+/** One page doesn't earn a level: the group shows as a link to it, under the group's own name. */
+const asEntry = (e: SideNavigationLink | SideNavigationGroup) =>
+  isGroup(e) && e.items.length === 1 ? { ...e.items[0], label: e.label, icon: e.icon ?? e.items[0].icon, badge: e.badge ?? e.items[0].badge } : e
+
+const row = cn(sideNavRow, "w-full text-left")
+
+/** A sequence is six beats at most: later rows share the sixth. */
+const beats = ["[--beat:0]", "[--beat:1]", "[--beat:2]", "[--beat:3]", "[--beat:4]", "[--beat:5]"]
+
+export function SideNavigation({ sections, current, onNavigate, account, theme = "auto", onThemeChange, onAccount, onLogOut, className }: {
+  sections: SideNavigationSection[]
+  /** The current page's id: its row is marked, and the level that holds it is the one shown. */
+  current?: string
+  /** Routes in the app instead of loading the href. Plain clicks only: ⌘-click still opens a new tab. */
+  onNavigate?: (link: SideNavigationLink) => void
+  account?: SideNavigationAccount
+  theme?: SideNavigationTheme
+  onThemeChange?: (theme: SideNavigationTheme) => void
+  onAccount?: () => void
+  onLogOut?: () => void
+  className?: string
+}) {
+  const groups = sections.flatMap((s) => s.items.map(asEntry)).filter(isGroup)
+  const levelOf = (id?: string) => groups.find((g) => g.items.some((i) => i.id === id))?.id ?? null
+  const [level, setLevel] = React.useState(() => levelOf(current))
+  // A new current page brings its level into view.
+  const [seen, setSeen] = React.useState(current)
+  if (current !== seen) {
+    setSeen(current)
+    setLevel(levelOf(current))
+  }
+  const shown = groups.some((g) => g.id === level) ? level : null
+
+  const els = React.useRef(new Map<string, HTMLElement>())
+  const keep = (key: string) => (el: HTMLElement | null) => { if (el) els.current.set(key, el); else els.current.delete(key) }
+  const focusNext = React.useRef<string | null>(null)
+  React.useEffect(() => {
+    if (!focusNext.current) return
+    els.current.get(focusNext.current)?.focus({ preventScroll: true })
+    focusNext.current = null
+  }, [shown])
+
+  const open = (id: string) => { focusNext.current = `back:${id}`; setLevel(id) }
+  const back = (id: string) => { focusNext.current = `row:${id}`; setLevel(null) }
+
+  const link = (l: SideNavigationLink) => (
+    <SideNavItem
+      href={l.href}
+      icon={l.icon}
+      badge={l.badge}
+      active={l.id === current}
+      onClick={(e) => {
+        if (!onNavigate || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        e.preventDefault()
+        onNavigate(l)
+      }}
+    >
+      {l.label}
+    </SideNavItem>
+  )
+
+  const sectionStart = sections.map((_, i) => sections.slice(0, i).reduce((n, s) => n + (s.title ? 1 : 0) + s.items.length, 0))
+
+  return (
+    <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <Level on={shown === null} from="left">
+          {sections.map((s, si) => {
+            const first = sectionStart[si] + (s.title ? 1 : 0)
+            return (
+              <div key={s.title ?? si} className="flex flex-col gap-px pt-2 first:pt-0">
+                {s.title && (
+                  <Beat i={sectionStart[si]} from="left">
+                    <p className="flex h-8 items-end px-2.5 pb-1 text-footnote font-semibold text-muted-foreground">{s.title}</p>
+                  </Beat>
+                )}
+                {s.items.map(asEntry).map((e, n) => {
+                  if (!isGroup(e)) return <Beat key={e.id} i={first + n} from="left">{link(e)}</Beat>
+                  const holds = e.items.some((p) => p.id === current)
+                  return (
+                    <Beat key={e.id} i={first + n} from="left">
+                      <button
+                        ref={keep(`row:${e.id}`)}
+                        type="button"
+                        aria-current={holds || undefined}
+                        onClick={() => open(e.id)}
+                        className={cn("group/go relative", row, holds && "bg-active font-medium")}
+                      >
+                        {e.icon && <Icon as={e.icon} className="text-primary" />}
+                        <Truncate mode="ticker" className="flex-1">{e.label}</Truncate>
+                        {e.badge && <span className="flex shrink-0">{e.badge}</span>}
+                        <Icon as={ChevronRight} className="text-muted-foreground duration-fast-02 group-hover/go:translate-x-0.5" />
+                      </button>
+                    </Beat>
+                  )
+                })}
+              </div>
+            )
+          })}
+        </Level>
+        {groups.map((g) => (
+          <Level key={g.id} on={shown === g.id} from="right">
+            <Beat i={0} from="right">
+              <button
+                ref={keep(`back:${g.id}`)}
+                type="button"
+                aria-label={`${g.label}, back to main menu`}
+                onClick={() => back(g.id)}
+                className={cn("group/back mb-1 font-semibold", row)}
+              >
+                <Icon as={ChevronLeft} className="text-muted-foreground duration-fast-02 group-hover/back:-translate-x-0.5" />
+                <Truncate mode="ticker" className="flex-1">{g.label}</Truncate>
+              </button>
+            </Beat>
+            <div className="flex flex-col gap-px">
+              {g.items.map((l, n) => <Beat key={l.id} i={n + 1} from="right">{link(l)}</Beat>)}
+            </div>
+          </Level>
+        ))}
+      </div>
+      {account && <AccountMenu account={account} theme={theme} onThemeChange={onThemeChange} onAccount={onAccount} onLogOut={onLogOut} />}
+    </div>
+  )
+}
+
+/** Inert, not hidden: a hidden level can't take focus on the frame it appears, and focus moves to its back row at once. */
+function Level({ on, from, children }: { on: boolean; from: "left" | "right"; children: React.ReactNode }) {
+  return (
+    <div
+      inert={!on || undefined}
+      data-shown={on || undefined}
+      className={cn(
+        "group/level absolute inset-0 flex flex-col duration-moderate-02",
+        on ? "translate-x-0 overflow-y-auto ease-expressive" : "overflow-hidden ease-productive-exit",
+        !on && (from === "left" ? "motion-safe:-translate-x-1/4" : "motion-safe:translate-x-1/4"),
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+/** Leaving rows finish before arriving rows start, so two lists never mix. Reduced motion: no travel, no stagger. */
+function Beat({ i, from, children }: { i: number; from: "left" | "right"; children: React.ReactNode }) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col opacity-0 duration-fast-01 ease-productive-exit motion-reduce:[--beat:0]",
+        beats[Math.min(i, beats.length - 1)],
+        from === "left" ? "motion-safe:-translate-x-2" : "motion-safe:translate-x-2",
+        "[transition-delay:calc(var(--beat)*10ms*var(--vita-motion-scale))]",
+        "group-data-[shown]/level:translate-x-0 group-data-[shown]/level:opacity-100 group-data-[shown]/level:duration-moderate-01 group-data-[shown]/level:ease-expressive",
+        "group-data-[shown]/level:[transition-delay:calc(var(--vita-duration-fast-02)+var(--beat)*30ms*var(--vita-motion-scale))]",
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+const item = "flex h-control-md w-full shrink-0 items-center gap-2 rounded-inner-1.5 px-2.5 text-left text-body text-foreground duration-fast-02 hover:bg-hover focus-ring-inset"
+
+/**
+ * A popover, not a menu: the theme switcher needs Tab and the arrow keys, which a menu takes over. Log out doesn't
+ * confirm: logging back in restores everything saved.
+ */
+function AccountMenu({ account, theme, onThemeChange, onAccount, onLogOut }: {
+  account: SideNavigationAccount
+  theme: SideNavigationTheme
+  onThemeChange?: (theme: SideNavigationTheme) => void
+  onAccount?: () => void
+  onLogOut?: () => void
+}) {
+  return (
+    <div className="mt-2 shrink-0 border-t border-divider pt-2">
+      <Popover>
+        <PopoverTrigger asChild>
+          <button type="button" className={cn(row, "h-control-lg data-[state=open]:bg-active")}>
+            {/* Centred on the icon column above, with the rows' own gap before the name. */}
+            <span aria-hidden className="-ml-1 flex">
+              <Avatar name={account.name} src={account.avatar} size="sm" />
+            </span>
+            <span className="min-w-0 flex-1 truncate">{account.name}</span>
+          </button>
+        </PopoverTrigger>
+        <PopoverContent side="top" sideOffset={4} aria-label="Account" className="flex w-(--radix-popover-trigger-width) flex-col p-1.5">
+          {account.email && <p className="truncate px-2.5 pt-2 pb-1 text-caption font-medium text-helper">{account.email}</p>}
+          {onAccount && (
+            <PopoverClose asChild>
+              <button type="button" onClick={onAccount} className={item}>
+                <Icon as={UserAvatar} />
+                Account
+              </button>
+            </PopoverClose>
+          )}
+          {/* The theme changes at once and the menu stays open, so people can compare. */}
+          {onThemeChange && (
+            <ContentSwitcher label="Theme" items={themes} value={theme} onValueChange={(v) => { const t = themes.find((x) => x.value === v); if (t) onThemeChange(t.value) }} className="my-1 w-full" />
+          )}
+          {onLogOut && (
+            <>
+              <Separator className="mx-2.5 my-1.5 w-auto bg-divider" />
+              <PopoverClose asChild>
+                <button type="button" onClick={onLogOut} className={cn(item, "text-error-foreground [--vita-ring:var(--vita-error)] hover:bg-error hover:text-primary-foreground")}>
+                  <Icon as={Logout} />
+                  Log out
+                </button>
+              </PopoverClose>
+            </>
+          )}
+        </PopoverContent>
+      </Popover>
+    </div>
+  )
+}

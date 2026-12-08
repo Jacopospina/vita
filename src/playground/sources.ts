@@ -43,6 +43,7 @@ const map: Record<string, string[]> = {
   "patterns/email-message": ["registry/blocks/email-message.tsx", "registry/ui/avatar.tsx"],
   "patterns/global-search": ["registry/blocks/global-search.tsx"],
   "patterns/selection-toolbar": ["registry/blocks/selection-toolbar.tsx"],
+  "patterns/side-navigation": ["registry/blocks/side-navigation.tsx"],
   "patterns/notifications": ["registry/ui/notification.tsx"],
   "patterns/overflow-content": ["registry/ui/truncate.tsx"],
   "patterns/read-only-states": ["registry/ui/structured-list.tsx"],

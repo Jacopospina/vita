@@ -1,0 +1,101 @@
+import { describe, it, expect, afterEach, vi } from "vitest"
+import { render, cleanup, fireEvent, screen, within } from "@testing-library/react"
+import { Dashboard, Settings } from "@/registry/icons"
+import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
+
+afterEach(cleanup)
+
+const sections: SideNavigationSection[] = [
+  {
+    items: [
+      { id: "dashboard", label: "Dashboard", href: "#dashboard", icon: Dashboard },
+      {
+        id: "settings",
+        label: "Settings",
+        icon: Settings,
+        items: [
+          { id: "general", label: "General", href: "#general" },
+          { id: "billing", label: "Billing", href: "#billing" },
+        ],
+      },
+      { id: "help", label: "Help", items: [{ id: "docs", label: "Docs", href: "#docs" }] },
+    ],
+  },
+]
+
+const backRow = () => screen.getByRole("button", { name: "Settings, back to main menu" })
+const groupRow = () => screen.getByRole("button", { name: "Settings" })
+const isShown = (el: HTMLElement) => el.closest("[inert]") === null
+
+describe("SideNavigation", () => {
+  it("opens on the level that holds the current page", () => {
+    render(<SideNavigation sections={sections} current="billing" />)
+    expect(isShown(backRow())).toBe(true)
+    expect(isShown(screen.getByRole("link", { name: "Dashboard" }))).toBe(false)
+    expect(screen.getByRole("link", { name: "Billing" }).getAttribute("aria-current")).toBe("page")
+  })
+
+  it("opens a group in place and moves focus there and back", () => {
+    render(<SideNavigation sections={sections} current="dashboard" />)
+    expect(isShown(backRow())).toBe(false)
+    fireEvent.click(groupRow())
+    expect(isShown(backRow())).toBe(true)
+    expect(isShown(groupRow())).toBe(false)
+    expect(document.activeElement).toBe(backRow())
+    fireEvent.click(backRow())
+    expect(isShown(groupRow())).toBe(true)
+    expect(document.activeElement).toBe(groupRow())
+  })
+
+  it("marks the group that holds the current page", () => {
+    render(<SideNavigation sections={sections} current="general" />)
+    fireEvent.click(backRow())
+    expect(groupRow().getAttribute("aria-current")).toBe("true")
+  })
+
+  it("follows the current page", () => {
+    const { rerender } = render(<SideNavigation sections={sections} current="dashboard" />)
+    rerender(<SideNavigation sections={sections} current="general" />)
+    expect(isShown(backRow())).toBe(true)
+  })
+
+  it("shows a group of one page as a link under the group's name", () => {
+    render(<SideNavigation sections={sections} />)
+    expect(screen.getByRole("link", { name: "Help" }).getAttribute("href")).toBe("#docs")
+    expect(screen.queryByRole("button", { name: "Help" })).toBeNull()
+  })
+
+  it("routes plain clicks and leaves modified clicks to the browser", () => {
+    const onNavigate = vi.fn()
+    render(<SideNavigation sections={sections} onNavigate={onNavigate} />)
+    const link = screen.getByRole("link", { name: "Dashboard" })
+    expect(fireEvent.click(link)).toBe(false)
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: "dashboard" }))
+    expect(fireEvent.click(link, { metaKey: true })).toBe(true)
+    expect(onNavigate).toHaveBeenCalledTimes(1)
+  })
+
+  it("keeps the account menu open on a theme change and puts Log out last", () => {
+    const onThemeChange = vi.fn()
+    const onLogOut = vi.fn()
+    render(
+      <SideNavigation
+        sections={sections}
+        account={{ name: "Indie Novak", email: "indie@theo.ai" }}
+        onThemeChange={onThemeChange}
+        onAccount={() => {}}
+        onLogOut={onLogOut}
+      />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Indie Novak" }))
+    const menu = screen.getByRole("dialog", { name: "Account" })
+    fireEvent.click(within(menu).getByRole("radio", { name: "Dark" }))
+    expect(onThemeChange).toHaveBeenCalledWith("dark")
+    expect(screen.getByRole("dialog", { name: "Account" })).toBeTruthy()
+    const buttons = within(menu).getAllByRole("button")
+    expect(buttons.at(-1)?.textContent).toBe("Log out")
+    fireEvent.click(buttons.at(-1)!)
+    expect(onLogOut).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole("dialog", { name: "Account" })).toBeNull()
+  })
+})
