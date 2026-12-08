@@ -29,6 +29,12 @@ describe("vita visual", () => {
     expect(r.stdout).toContain("nothing answers at http://127.0.0.1:9")
   })
 
+  it("asks for the whole address when vita.config.json leaves out http://", () => {
+    const r = visual({ "vita.config.json": { visual: { url: "localhost:5173" } } })
+    expect(r.status).toBe(1)
+    expect(r.stdout).toContain("localhost:5173 isn't a full web address: write it like http://localhost:5173")
+  })
+
   it("says so when the dev script it starts prints no address", () => {
     const r = visual({ "package.json": { scripts: { dev: "node -e 0" } } })
     expect(r.status).toBe(1)

@@ -304,6 +304,7 @@ Next:
     const { chromium, axe, missing } = tools([CWD, PKG])
     if (missing.length) fail(`vita visual needs ${missing.join(" and ")} to open your pages: run \`${pm()} -D ${missing.join(" ")}\``)
     let url = address ?? cfg.visual?.url
+    if (url && !(isUrl(url) && URL.canParse(url))) fail(`${url} isn't a full web address: write it like http://localhost:5173`)
     if (!url) {
       const pkgFile = path.join(CWD, "package.json")
       if (!(fs.existsSync(pkgFile) && JSON.parse(fs.readFileSync(pkgFile, "utf8")).scripts?.dev)) fail(`usage: vita visual <dev server url> [page…]\n    or set "visual": { "url": "…", "pages": ["/", …] } in vita.config.json`)
