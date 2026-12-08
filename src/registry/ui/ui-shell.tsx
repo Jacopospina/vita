@@ -232,7 +232,8 @@ export function LeftPanel({ children, rail, mobileOnly, className, label = "Side
           className,
         )}
       >
-        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 glass glass-1 border-0! bg-transparent! shadow-none" />
+        {/* A backdrop blur ignores its parent's rounded clip, so the frost carries the panel's radius itself. */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] glass glass-1 border-0! bg-transparent! shadow-none" />
         <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-2">{children}</div>
       </nav>
     </>
