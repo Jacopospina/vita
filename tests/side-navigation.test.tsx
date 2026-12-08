@@ -110,6 +110,11 @@ describe("SideNavigation", () => {
     expect(screen.queryByRole("button", { name: "Help" })).toBeNull()
   })
 
+  it("leaves out a group with no pages", () => {
+    render(<SideNavigation sections={[{ items: [...sections[0].items, { id: "empty", label: "Empty", items: [] }] }]} />)
+    expect(screen.queryByText("Empty")).toBeNull()
+  })
+
   it("routes plain clicks and leaves modified clicks to the browser", () => {
     const onNavigate = vi.fn()
     render(<SideNavigation sections={sections} onNavigate={onNavigate} />)

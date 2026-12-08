@@ -60,6 +60,9 @@ const isGroup = (e: SideNavigationLink | SideNavigationGroup): e is SideNavigati
 const asEntry = (e: SideNavigationLink | SideNavigationGroup) =>
   isGroup(e) && e.items.length === 1 ? { ...e.items[0], label: e.label, icon: e.icon ?? e.items[0].icon, badge: e.badge ?? e.items[0].badge } : e
 
+/** A section's rows. A group with no pages has no first page to open, so it gets no row. */
+const rowsOf = (s: SideNavigationSection) => s.items.filter((e) => !isGroup(e) || e.items.length > 0).map(asEntry)
+
 const row = cn(sideNavRow, "w-full text-left")
 
 /** ⌘-, Ctrl-, Shift- and Alt-clicks keep the browser's own meaning, like opening a new tab. */
@@ -81,7 +84,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
   onLogOut?: () => void
   className?: string
 }) {
-  const groups = sections.flatMap((s) => s.items.map(asEntry)).filter(isGroup)
+  const groups = sections.flatMap(rowsOf).filter(isGroup)
   const levelOf = (id?: string) => groups.find((g) => g.items.some((i) => i.id === id))?.id ?? null
   const [level, setLevel] = React.useState(() => levelOf(current))
   // A new current page brings its level into view.
@@ -121,7 +124,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
     </SideNavItem>
   )
 
-  const sectionStart = sections.map((_, i) => sections.slice(0, i).reduce((n, s) => n + (s.title ? 1 : 0) + s.items.length, 0))
+  const sectionStart = sections.map((_, i) => sections.slice(0, i).reduce((n, s) => n + (s.title ? 1 : 0) + rowsOf(s).length, 0))
 
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
@@ -136,7 +139,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                     <p className="flex h-8 items-end px-2.5 pb-1 text-footnote font-semibold text-muted-foreground">{s.title}</p>
                   </Beat>
                 )}
-                {s.items.map(asEntry).map((e, n) => {
+                {rowsOf(s).map((e, n) => {
                   if (!isGroup(e)) return <Beat key={e.id} i={first + n} from="left">{link(e)}</Beat>
                   // A group isn't a page: it opens its first one, so its row is never marked.
                   const page = e.items[0]
