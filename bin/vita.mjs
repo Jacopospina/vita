@@ -295,11 +295,15 @@ Next:
     const say = (m) => { if (!json) process.stdout.write(m) }
     const fail = (m) => { log(json ? JSON.stringify({ error: m }) : `\n  ✗ ${m}\n`); process.exit(1) }
     const isUrl = (a) => /^https?:\/\//.test(a)
-    const listed = positional.filter((a) => !isUrl(a))
+    const pageOf = (u) => { const { pathname, search, hash } = new URL(u); return pathname + search + hash }
+    const address = positional.find(isUrl)
+    // A pasted page address names its page, or the check would quietly run on / instead.
+    const own = address && URL.canParse(address) && pageOf(address) !== "/" ? [pageOf(address)] : []
+    const listed = [...own, ...positional.filter((a) => !isUrl(a))]
     const pages = [...new Set(listed.length ? listed : cfg.visual?.pages?.length ? cfg.visual.pages : ["/"])]
     const { chromium, axe, missing } = tools([CWD, PKG])
     if (missing.length) fail(`vita visual needs ${missing.join(" and ")} to open your pages: run \`${pm()} -D ${missing.join(" ")}\``)
-    let url = positional.find(isUrl) ?? cfg.visual?.url
+    let url = address ?? cfg.visual?.url
     if (!url) {
       const pkgFile = path.join(CWD, "package.json")
       if (!(fs.existsSync(pkgFile) && JSON.parse(fs.readFileSync(pkgFile, "utf8")).scripts?.dev)) fail(`usage: vita visual <dev server url> [page…]\n    or set "visual": { "url": "…", "pages": ["/", …] } in vita.config.json`)
