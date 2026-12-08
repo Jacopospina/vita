@@ -102,6 +102,7 @@ Are items uniform records with the same attributes?
 | Static guidance in content | `Callout` |
 | A one-line hint or requirement under a field or a block | `HelperText` |
 | State of an object | `StatusIndicator` (or `Tag` in dense rows) |
+| How many are waiting behind a row or a tab (left to do, unread) | `Counter` |
 | Name or explain an icon/term on hover | `Tooltip` / `DefinitionTooltip` |
 | Explanation with a link or rich content | `Toggletip` / `Popover` |
 | Content made by AI | `AILabel` + `AISurface` |
