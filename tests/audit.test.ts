@@ -18,16 +18,18 @@ describe("vita-audit", () => {
     expect(out.violations.some((v) => v.rule === "raw-element" && v.line === 9)).toBe(false)
     expect(out.violations.some((v) => v.rule === "hype" && v.line === 20)).toBe(false)
   })
-  it("reads hype in JSX text and in text props, entities included", () => {
+  it("reads hype in JSX text and in text props, apostrophes and entities included", () => {
     const matches = out.violations.filter((v) => v.rule === "hype").map((v) => v.match)
     expect(matches.sort()).toEqual(["Powerful", "not just a dashboard, it's", "seamlessly"])
   })
-  it("lets a product switch hype off", () => {
+  it("lets a product switch hype off, and only hype", () => {
     const product = mkdtempSync(path.join(tmpdir(), "vita-audit-"))
     writeFileSync(path.join(product, "vita.config.json"), JSON.stringify({ audit: { hype: false } }))
     const off = spawnSync(process.execPath, [path.resolve("scripts/vita-audit.mjs"), path.resolve("tests/fixtures"), "--json"], { cwd: product, encoding: "utf8" })
     rmSync(product, { recursive: true })
-    expect((JSON.parse(off.stdout) as { violations: Violation[] }).violations.some((v) => v.rule === "hype")).toBe(false)
+    const offRules = new Set((JSON.parse(off.stdout) as { violations: Violation[] }).violations.map((v) => v.rule))
+    expect(offRules.has("hype")).toBe(false)
+    expect(offRules.has("raw-color")).toBe(true)
   })
   it("passes the playground (dogfooding)", () => {
     expect(spawnSync(process.execPath, ["scripts/vita-audit.mjs"], { encoding: "utf8" }).status).toBe(0)
