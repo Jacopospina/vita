@@ -247,6 +247,8 @@ export function LeftPanel({ children, rail, mobileOnly, className, label = "Side
  * on hover, so the icons never jump.
  */
 const railRow = "group-data-[rail]/nav:lg:px-[calc((var(--spacing)*12-1rem)/2-var(--spacing)*2-1px)]"
+/** The same centring for a 24px tile: (48 − 24) / 2 − 8 − 1 = 3px. */
+const railTileRow = "group-data-[rail]/nav:lg:px-[calc(var(--spacing)-1px)]"
 const railHidden = "group-data-[rail]/nav:lg:opacity-0 group-data-[rail]/nav:lg:group-hover/nav:opacity-100"
 
 /** Every side nav row, the SideNavigation block's included, so their type, height and padding never drift apart. */
@@ -280,7 +282,7 @@ export function SideNavItem({ href, icon, tile, active, badge, children, onClick
         "relative",
         sideNavRow,
         tile && icon && sideNavTileInset,
-        railRow,
+        tile && icon ? railTileRow : railRow,
         active && "bg-active font-medium",
       )}
     >

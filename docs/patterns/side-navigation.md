@@ -26,7 +26,7 @@ related: [ui-shell-left-panel, global-header, popover, content-switcher, avatar,
 2. **Opens where you are.** The level that holds the current page is the one shown, on load and whenever the page changes. Only that page is marked: a row that opens a level never is, even the one holding it.
 3. **Focus follows.** Opening a group moves focus to its back row; back returns it to the group row. A level out of view is inert.
 4. **A group of one is a link.** One page doesn't earn a level: it shows as a link, under the group's name.
-5. **A checklist counts what's left.** A group of things to do, like finishing setup, shows how many remain in a red `Counter` just before its ›. Each page leaves once it's done, and the group leaves with the last.
+5. **A checklist counts what's left.** A group of things to do, like finishing setup, shows how many remain in a red `Counter` at the end of its row. Each page leaves once it's done, and the group leaves with the last.
 6. **The account menu.** The email, Account, the theme switcher (Auto, Light, Dark), then Log out after a separator. A theme applies at once and the menu stays open, so people can compare.
 7. **A popover, not a Menu.** It holds a page, a setting and an action, and the switcher needs Tab and the arrow keys, which a Menu takes over.
 8. **Log out is destructive.** The session ends, so it is red and last. It doesn't confirm: logging back in restores everything saved, and unsaved work keeps its "Discard changes?" check.
