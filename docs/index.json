@@ -2292,6 +2292,21 @@
     },
     {
       "section": "decisions",
+      "slug": "agent-debriefs",
+      "path": "docs/decisions/agent-debriefs.md",
+      "title": "Agents debrief",
+      "summary": "Before an agent hands back UI work in a product, it writes down what Vita lacked, in a file the product keeps. Vita reads those notes, so it learns from every build.",
+      "status": "accepted",
+      "date": "2026-12-08",
+      "decided_by": "Jacopo",
+      "related": [
+        "how-we-decide",
+        "cli",
+        "release-stages"
+      ]
+    },
+    {
+      "section": "decisions",
       "slug": "agents-read-the-site",
       "path": "docs/decisions/agents-read-the-site.md",
       "title": "Agents read the site",

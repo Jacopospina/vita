@@ -25,6 +25,10 @@ This product's UI is built **only** with the Vita design system. Vita is the pro
 - **Nothing snaps:** keep transitions on, and use `AnimatedNumber` / `AnimatedText` for changing values and `morph()` for reorders, because the eye follows motion and loses what snaps.
 - **Done means `npm run vita:audit` reports 0 violations,** with typecheck and lint passing, because the audit catches the raw values and local components a read-through misses.
 
+## When you finish UI work
+
+Before you hand the work back, add an entry to `vita/feedback.md` in the shape at its top: what Vita lacked, which rule was unclear or fought the task, and what you improvised, with every `vita-allow` line you added. Chat ends with the session, so a gap left out of this file never reaches Vita; when there's none, write nothing.
+
 ## Skills available
 
 | Skill | Use for |
