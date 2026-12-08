@@ -22,6 +22,7 @@ Read these before any work:
 - `pnpm check`: types, lint, design-system audit, context and tests. Green before every PR.
 - `pnpm llms`: rebuilds `docs/index.json` and `llms.txt` after a docs change.
 - `pnpm visual`: every page in real Chrome (step 10 below); `--only <section/slug>` checks one.
+- `pnpm eval`: agents build fixed Theo tasks with Vita's skills, then they're scored. Run it before and after any skill change; it spends tokens.
 
 ### Component or pattern?
 
