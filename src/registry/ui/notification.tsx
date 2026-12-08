@@ -173,7 +173,7 @@ export interface ToastOptions {
   eyebrow?: string
   title: string
   subtitle?: string
-  action?: { label: string; onClick: () => void }
+  action?: NotificationAction
   /** ms. Default 5000; 0 = persistent (only for actionable toasts). Min 4000 for readability. */
   duration?: number
 }
