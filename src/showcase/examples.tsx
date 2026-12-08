@@ -341,7 +341,7 @@ function OpenConversation({ conversation: c, sent, onSend }: { conversation: (ty
         <ChatThread messages={messages} launchedId={launchedId} />
       </div>
       <div ref={composer}>
-        <Composer size="md" voice={false} placeholder={`Reply to ${first}`} onSubmit={(text: string) => text.trim() && send(text)} />
+        <Composer size="md" voice={false} attachments={false} placeholder={`Reply to ${first}`} onSubmit={send} />
       </div>
     </Stack>
   )
