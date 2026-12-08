@@ -10,10 +10,17 @@ const OnPrimaryCtx = React.createContext(false)
 
 /**
  * OnPrimary, wrap the content of a container painted in the primary colour (bg-primary) so every AILabel inside it
- * takes the white tone by itself. ChatBubble (the person's side) and the DataTable's selection bar already do.
+ * takes the white tone by itself. ChatBubble (the person's side), the DataTable's selection bar and a selected
+ * ListItem already do.
  */
-export function OnPrimary({ children }: { children: React.ReactNode }) {
-  return <OnPrimaryCtx.Provider value={true}>{children}</OnPrimaryCtx.Provider>
+export function OnPrimary({ on = true, children }: {
+  /** For a container that is primary only while selected. Adding and removing the wrapper instead would remount its
+   *  content, which then jumps to its new colours rather than easing with the fill. */
+  on?: boolean
+  children: React.ReactNode
+}) {
+  const outer = React.useContext(OnPrimaryCtx)
+  return <OnPrimaryCtx.Provider value={on || outer}>{children}</OnPrimaryCtx.Provider>
 }
 
 /**

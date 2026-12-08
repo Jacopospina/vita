@@ -22,7 +22,7 @@ related: [tooltip, popover, notification]
 
 - **Alone → the water edge, primary letters.** A standalone label wears Sofia's water as its outline, and its letters are primary so people see it can be clicked.
 - **In context → muted.** Inside a field, notification, tile or AI surface it turns white at low opacity with a quiet outline, so it doesn't compete. Automatic; force with `tone="water" | "muted"` (`spectrum` is the old name of `water`).
-- **On primary → white.** On a primary-coloured container (a person's chat bubble, a selection bar) the hairline and the letters take the primary's foreground: grey sinks into the blue. Automatic inside `ChatBubble` and the table's selection bar; wrap your own primary container in `OnPrimary`, or force `tone="on-primary"`.
+- **On primary → white.** On a primary-coloured container (a person's chat bubble, a selection bar, a selected row in a list group) the hairline and the letters take the primary's foreground: grey sinks into the blue. Automatic inside `ChatBubble`, the table's selection bar and a selected `ListItem`; wrap your own primary container in `OnPrimary` (with `on` when it's primary only while selected), or force `tone="on-primary"`.
 
 ## States
 

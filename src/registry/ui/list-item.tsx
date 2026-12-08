@@ -57,7 +57,7 @@ export function ListItem({ icon, tone = "neutral", media, title, subtitle, value
       {navigable && <Icon as={ChevronRight} size="sm" className={cn("shrink-0 duration-fast-02 group-hover/row:translate-x-0.5", quiet)} />}
     </>
   )
-  const body = selected ? <OnPrimary>{parts}</OnPrimary> : parts
+  const body = <OnPrimary on={!!selected}>{parts}</OnPrimary>
   const row = cn(
     "group/row relative flex w-full min-h-control-xl items-center gap-2.5 rounded-inner-1 py-1.5 pr-2.5 pl-1.5 text-left text-foreground",
     // inset separator between rows; it fades when either neighbour is hovered/selected
