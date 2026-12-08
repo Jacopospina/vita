@@ -46,6 +46,6 @@ Capsule motion has the same character as the toast banner, entering from the top
 
 1. **Enter, compact:** the capsule falls in from above the viewport: it fades in, scales up from 0.96, goes from blurred to sharp, and settles with gravity. It shows only the story (progress ring, status), or only the icon when there is no story.
 2. **Read:** it stays compact for about 400ms, long enough to read the story at a glance.
-3. **Expand:** it widens. The icon slides in on the left, the title opens, and the story travels to the right. The story stays mounted, so live progress keeps counting.
-4. **Exit:** the same film rewound. It narrows back, then slides up out of the viewport, scaling down, blurring and fading like a banner.
+3. **Expand:** it widens from its centre, both ends at once, so the capsule itself never shifts. The icon slides in on the left, the title opens, and the story travels to the right. The story stays mounted, so live progress keeps counting.
+4. **Exit:** the same film rewound. It narrows back to its centre, then slides up out of the viewport, scaling down, blurring and fading like a banner.
 5. **Mount `<Toaster />` once.** It hosts both banners and capsules.
