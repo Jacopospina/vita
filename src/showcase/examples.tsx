@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Add, Filter, Download, TrashCan, Edit, UserAvatar, Bot, Plug, Notification, Security, Information, Chat, Send, Activity, UserMultiple, Queued, SettingsAdjust, Time } from "@/registry/icons"
+import { Add, Filter, Download, TrashCan, Edit, UserAvatar, Bot, Plug, Notification, Security, Information, Send, Activity, UserMultiple, Queued, SettingsAdjust, Time } from "@/registry/icons"
 import { Stack, Inline, Grid, Column } from "@/registry/ui/layout"
 import { Text } from "@/registry/ui/text"
 import { Tile } from "@/registry/ui/tile"
@@ -12,7 +12,8 @@ import { ListGroup, ListItem, ListSection } from "@/registry/ui/list-item"
 import { Toggle } from "@/registry/ui/toggle"
 import { Calendar } from "@/registry/ui/date-picker"
 import { AISurface, AILabel } from "@/registry/ui/ai-label"
-import { ChatThread, type ChatMessage } from "@/registry/ui/chat"
+import { ChatThread, useSendFlight, type ChatMessage } from "@/registry/ui/chat"
+import { Avatar } from "@/registry/ui/avatar"
 import { Tag, SelectableTag } from "@/registry/ui/tag"
 import { DataTable, type DataTableColumn } from "@/registry/ui/data-table"
 import { Search } from "@/registry/ui/search"
@@ -280,9 +281,36 @@ const conversations = [
 export function ConversationsExample() {
   const [open, setOpen] = React.useState("c1")
   const c = conversations.find((x) => x.id === open) ?? conversations[0]
+  const [sent, setSent] = React.useState<Record<string, ChatMessage[]>>({})
+  return (
+    <Grid>
+      <Column md={8} lg={6}>
+        <ContainedList label="Conversations">
+          {conversations.map((x) => (
+            <ContainedListItem key={x.id} icon={<Avatar name={x.who} />} subtitle={x.topic} selected={x.id === open} onClick={() => setOpen(x.id)}>
+              {x.who}
+            </ContainedListItem>
+          ))}
+        </ContainedList>
+      </Column>
+      <Column md={8} lg={10}>
+        <OpenConversation
+          key={c.id}
+          conversation={c}
+          sent={sent[c.id] ?? []}
+          onSend={(text) => {
+            setSent((all) => ({ ...all, [c.id]: [...(all[c.id] ?? []), { id: `${c.id}-r${(all[c.id]?.length ?? 0) + 1}`, role: "user", author: "You", text, time: "now" }] }))
+            capsule({ icon: <Icon as={Send} size="md" />, title: "Reply sent", subtitle: c.who, story: { status: "success" } })
+          }}
+        />
+      </Column>
+    </Grid>
+  )
+}
+
+function OpenConversation({ conversation: c, sent, onSend }: { conversation: (typeof conversations)[number]; sent: ChatMessage[]; onSend: (text: string) => void }) {
   const first = c.who.split(" ")[0]
   // Operator's view: the customer on the left; your side (the Theo agent, then you) on the right.
-  const [sent, setSent] = React.useState<Record<string, ChatMessage[]>>({})
   const messages: ChatMessage[] = [
     { id: `${c.id}-1`, role: "agent", author: c.who, text: "Hi, I'm waiting on this, can you help?", time: "09:12" },
     {
@@ -297,39 +325,24 @@ export function ConversationsExample() {
         </Stack>
       ),
     },
-    ...(sent[c.id] ?? []),
+    ...sent,
   ]
+  const thread = React.useRef<HTMLDivElement>(null)
+  const composer = React.useRef<HTMLDivElement>(null)
+  const { launchedId, send } = useSendFlight(messages, { thread, composer, onSend })
   return (
-    <Grid>
-      <Column md={8} lg={6}>
-        <ContainedList label="Conversations">
-          {conversations.map((x) => (
-            <ContainedListItem key={x.id} icon={Chat} tone={x.id === open ? "brand" : "neutral"} subtitle={x.topic} selected={x.id === open} onClick={() => setOpen(x.id)}>
-              {x.who}
-            </ContainedListItem>
-          ))}
-        </ContainedList>
-      </Column>
-      <Column md={8} lg={10}>
-        <Stack gap="md" key={c.id} className="stagger">
-          <Stack gap="2xs">
-            <Text variant="title-3">{c.topic}</Text>
-            <Text variant="footnote" tone="muted">{c.who} · handled by {c.agent}</Text>
-          </Stack>
-          <ChatThread messages={messages} />
-          <Composer
-            size="md"
-            voice={false}
-            placeholder={`Reply to ${first}`}
-            onSubmit={(text: string) => {
-              if (!text.trim()) return
-              setSent((all) => ({ ...all, [c.id]: [...(all[c.id] ?? []), { id: `${c.id}-r${(all[c.id]?.length ?? 0) + 1}`, role: "user", author: "You", text, time: "now" }] }))
-              capsule({ icon: <Icon as={Send} size="md" />, title: "Reply sent", subtitle: c.who, story: { status: "success" } })
-            }}
-          />
-        </Stack>
-      </Column>
-    </Grid>
+    <Stack gap="md" className="stagger">
+      <Stack gap="2xs">
+        <Text variant="title-3">{c.topic}</Text>
+        <Text variant="footnote" tone="muted">{c.who} · handled by {c.agent}</Text>
+      </Stack>
+      <div ref={thread}>
+        <ChatThread messages={messages} launchedId={launchedId} />
+      </div>
+      <div ref={composer}>
+        <Composer size="md" voice={false} placeholder={`Reply to ${first}`} onSubmit={(text: string) => text.trim() && send(text)} />
+      </div>
+    </Stack>
   )
 }
 

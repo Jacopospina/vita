@@ -21,6 +21,7 @@ import { nextMakingWord } from "@/registry/lib/making-words"
  *   ChatThread   the column of bubbles; new messages enter from their author's side and the rest glide (FLIP).
  *   ChatTyping   the agent is thinking, Sofia and what it's doing, as a plain line (never a bubble, never bouncing dots).
  *   MiniChat     a compact agent panel: header (agent + status), thread, composer.
+ *   useSendFlight  sending as one motion (the typed text flies to its bubble) for any thread and composer.
  * A long-form AI answer inside a page → AISurface. A system notice → InlineNotification.
  */
 
@@ -53,7 +54,7 @@ export interface ChatBubbleProps {
   /** Delivery state for the person's messages. Failed offers a retry. */
   status?: "sending" | "sent" | "failed"
   onRetry?: () => void
-  /** Arrives by flight from the composer (MiniChat animates it) instead of springing in. */
+  /** Arrives by flight from the composer (useSendFlight animates it) instead of springing in. */
   launched?: boolean
   className?: string
 }
@@ -193,44 +194,50 @@ export function ChatThread({ messages, typing, launchedId, className }: { messag
   )
 }
 
-/** MiniChat, a compact agent conversation panel. Close with ×, Esc or by clicking away; never a Cancel button. */
-export function MiniChat({ agent, status = "Online", messages, typing, onSend, onClose, suggestions, className }: {
-  agent: string
-  status?: string
-  messages: ChatMessage[]
-  typing?: boolean | string
+/**
+ * useSendFlight, the send flight for any thread and composer: the typed text becomes its bubble right where it was typed,
+ * then travels to its place in the thread. MiniChat uses it, and so does any screen that lays out its own ChatThread and
+ * Composer, so the motion is built once.
+ *
+ *   const { launchedId, send } = useSendFlight(messages, { thread, composer, onSend })
+ *   <div ref={thread}><ChatThread messages={messages} launchedId={launchedId} /></div>
+ *   <div ref={composer}><Composer onSubmit={send} /></div>
+ *
+ * onSend must add the person's message to `messages` straight away: the flight lands on it.
+ */
+export function useSendFlight(messages: ChatMessage[], { thread, composer, onSend }: {
+  /** Holds the ChatThread: the new bubble is found inside it. */
+  thread: React.RefObject<HTMLElement | null>
+  /** Holds the Composer: the flight starts at its text. */
+  composer: React.RefObject<HTMLElement | null>
+  /** Adds the person's message to the thread. */
   onSend: (text: string) => void
-  onClose?: () => void
-  suggestions?: string[]
-  className?: string
 }) {
-  // SEND FLIGHT: the typed text becomes its bubble. 1) at the moment of sending, the bubble forms around the text right
-  // where it was typed (fill fades in, text turns to the bubble's colour); 2) the bubble travels from the composer to its
-  // place in the thread (productive). Implemented as FLIP: remember the text's origin, render, animate the difference.
-  const scroller = React.useRef<HTMLDivElement>(null)
-  const composerBox = React.useRef<HTMLDivElement>(null)
-  const launch = React.useRef<{ rect: DOMRect; padL: number; padT: number; count: number } | null>(null)
+  // 1) at the moment of sending, the bubble forms around the text right where it was typed (fill fades in, text turns to
+  // the bubble's colour); 2) the bubble travels from the composer to its place in the thread (productive). Implemented as
+  // FLIP: remember the text's origin, render, animate the difference.
+  const launch = React.useRef<{ rect: DOMRect; padL: number; padT: number; count: number; tail?: string } | null>(null)
   const [launchedId, setLaunchedId] = React.useState<string>()
   const flightRef = React.useRef<(() => void) | null>(null)
   React.useEffect(() => () => flightRef.current?.(), [])
   const send = (text: string) => {
-    const ta = composerBox.current?.querySelector("textarea")
+    const ta = composer.current?.querySelector("textarea")
     if (ta && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       const cs = getComputedStyle(ta)
-      launch.current = { rect: ta.getBoundingClientRect(), padL: parseFloat(cs.paddingLeft), padT: parseFloat(cs.paddingTop), count: messages.length }
+      launch.current = { rect: ta.getBoundingClientRect(), padL: parseFloat(cs.paddingLeft), padT: parseFloat(cs.paddingTop), count: messages.length, tail: messages[messages.length - 1]?.id }
     }
     onSend(text)
   }
   React.useLayoutEffect(() => {
     const l = launch.current
     const last = messages[messages.length - 1]
-    if (!l || messages.length <= l.count || last?.role !== "user") return
+    if (!l || messages.length <= l.count) return
     launch.current = null
+    // Only the message just sent flies: the thread grew at its end, the person's message last. A thread that was
+    // swapped for another (a different conversation) never flies.
+    if (messages[l.count - 1]?.id !== l.tail || last?.role !== "user") return
     setLaunchedId(last.id)
-    const sc = scroller.current
-    // Land where it will be seen, the earlier messages glide up with the scroll instead of snapping.
-    if (sc) scrollToEnd(sc)
-    const bubble = sc?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(last.id)}"] [data-bubble]`)
+    const bubble = thread.current?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(last.id)}"] [data-bubble]`)
     if (!bubble || typeof bubble.animate !== "function") return
     // It arrives by flight, not by spring: stop the spring-in BEFORE measuring (its first frame is scaled to 60%),
     // so the flying bubble is exactly the real one, same size, same shape.
@@ -290,13 +297,38 @@ export function MiniChat({ agent, status = "Online", messages, typing, onSend, o
       bubble.style.transition = ""
       ghost.remove()
     }
-  }, [messages])
+  }, [messages, thread])
+  return { launchedId, send }
+}
+
+/** MiniChat, a compact agent conversation panel. Close with ×, Esc or by clicking away; never a Cancel button. */
+export function MiniChat({ agent, status = "Online", messages, typing, onSend, onClose, suggestions, className }: {
+  agent: string
+  status?: string
+  messages: ChatMessage[]
+  typing?: boolean | string
+  onSend: (text: string) => void
+  onClose?: () => void
+  suggestions?: string[]
+  className?: string
+}) {
+  const scroller = React.useRef<HTMLDivElement>(null)
+  const threadRef = React.useRef<HTMLDivElement>(null)
+  const composerBox = React.useRef<HTMLDivElement>(null)
   // The conversation stays pinned to the latest message: anything that grows the thread (new message, thinking,
-  // a reply landing) keeps it at the bottom, unless the person scrolled up to read history.
+  // a reply landing) keeps it at the bottom, unless the person scrolled up to read history. Sending pins it again,
+  // so the bubble lands where it will be seen.
+  const pinned = React.useRef(true)
+  const { launchedId, send } = useSendFlight(messages, {
+    thread: threadRef,
+    composer: composerBox,
+    onSend: (text) => {
+      pinned.current = true
+      onSend(text)
+    },
+  })
   const word = useMakingWord(!!typing && typeof typing !== "string")
   const working = typing ? (typeof typing === "string" ? typing : word) : false
-  const pinned = React.useRef(true)
-  const threadRef = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
     const sc = scroller.current
     const th = threadRef.current

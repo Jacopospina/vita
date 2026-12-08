@@ -2,7 +2,7 @@
 title: Chat bubble
 summary: One message in a conversation between a person and an agent. Agent on the left, the person on the right; runs from the same author join.
 status: stable
-import: "import { ChatThread, ChatBubble, ChatTyping, MiniChat } from \"@/components/vita/chat\"\n\n<ChatThread messages={messages} typing />"
+import: "import { ChatThread, ChatBubble, ChatTyping, MiniChat, useSendFlight } from \"@/components/vita/chat\"\n\n<ChatThread messages={messages} typing />"
 use_when:
   - A conversation between a person and an agent, or between people
   - Showing what an agent said and when, in order
@@ -21,6 +21,7 @@ related: [agent-conversation, ai-label, composer, thinking]
 | `ChatThread` | The column of messages. Runs from the same author join automatically |
 | `ChatTyping` | The agent is working: Sofia and a rotating making word ("Sketching…"), as a plain line on the agent's side, not a bubble |
 | `MiniChat` | A compact agent panel: header with status, thread, composer |
+| `useSendFlight` | Rule 6 for a thread and composer you lay out yourself: wrap each in a ref, give `launchedId` to the thread and `send` to the composer. `MiniChat` already uses it |
 
 ## Rules
 
