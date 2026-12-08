@@ -549,6 +549,37 @@
   mix-blend-mode: multiply;
   background-color: var(--vita-white-point, white);
 }
+/* Weather: the day's light outside (useWeatherTint, setWeatherLight). Its whites join the white point above, and two
+   more layers carry the rest, each present only while it has work to do. Mute: a cold day's dim light quiets every
+   colour a little. Air: the screen reflects the day, which only shows in the dark, so dark mode only (blue-black on a
+   cold day, brown-black on a warm one); light mode's text keeps its contrast. Paint order: mute, air, white point. */
+:root[data-vita-weather-mute]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  transition: none;
+  mix-blend-mode: saturation;
+  background-color: rgb(128 128 128 / var(--vita-weather-mute, 0));
+}
+:root:is(.dark, [data-theme="dark"])[data-vita-weather] body::before,
+:root[data-vita-weather] body:is(.dark, [data-theme="dark"])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  transition: none;
+  mix-blend-mode: screen;
+  background-color: var(--vita-weather-air, black);
+}
+/* Forced colours paint every layer in the system's own background, which would black out or wash out the page. */
+@media (forced-colors: active) {
+  :root[data-vita-warmth] body::after,
+  :root[data-vita-weather-mute]::before,
+  :root[data-vita-weather] body::before { display: none; }
+}
 
 /* A backdrop blur is re-rendered under every scrolled frame, and its cost grows with the radius squared. On touch
    devices the tiers keep their order at six tenths of the radius: frost still rises with the layer, the scroll stays smooth. */

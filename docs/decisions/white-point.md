@@ -5,7 +5,7 @@ status: accepted
 date: 2026-10-05
 decided_by: Jacopo
 supersedes: weather-tint
-related: [theming, material, weather-tint]
+related: [theming, material, weather-tint, weather-light]
 ---
 
 ## Decision
@@ -28,3 +28,7 @@ related: [theming, material, weather-tint]
 ## Revisit when
 
 - **A phone shows scroll cost** from the full-screen blend while the screen leans.
+
+## Revision, 2026-12-08: the weather is light
+
+- **The weather no longer adds a lean to the dial.** It brings the day's light instead (see *Weather light*): a fifth of it reaches the white point, the rest shows in the darks (dark mode) and, on cold days, in quieter colours. The dial's warmth is unchanged.
