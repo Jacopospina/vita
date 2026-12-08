@@ -19,7 +19,7 @@
       "slug": "cli",
       "path": "docs/getting-started/cli.md",
       "title": "CLI",
-      "summary": "One command line to install Vita, add components, stay up to date and audit any repo.",
+      "summary": "One command line to install Vita, add components, stay up to date, audit any repo and see its pages.",
       "status": "stable",
       "related": [
         "installation",

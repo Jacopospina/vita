@@ -7,7 +7,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 ## Getting started
 
 - [Changelog](docs/getting-started/changelog.md): Every change to Vita, newest first, on one timeline. Breaking changes are marked and say how to migrate.
-- [CLI](docs/getting-started/cli.md): One command line to install Vita, add components, stay up to date and audit any repo.
+- [CLI](docs/getting-started/cli.md): One command line to install Vita, add components, stay up to date, audit any repo and see its pages.
 - [Designing for desktop](docs/getting-started/desktop.md): A big screen, a precise pointer and a keyboard: on desktop Vita shows more at once, nests less, puts every command in reach and lets people shape their workspace.
   - use: Designing any screen people use at a desk, with a mouse, trackpad and keyboard; Deciding how much to show at once, and where commands live
   - avoid: Phones and tablets → Touch adapts by itself (decision)

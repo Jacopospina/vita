@@ -44,7 +44,7 @@ Read these before any work:
 7. **Touch check** (`docs/decisions/touch.md`): anything hover reveals also shows under `pointer-coarse:`; a small *standalone* control gets `tap` (never rows, tabs or grouped buttons); a continuous animation must stop off-screen and cost nothing per frame on a phone (no per-frame filters, no `will-change` on many elements); a control a thumb can hold answers the hold (drag, slide, pick on lift) with `touch-pan-y`, never `touch-none`; a button a phone must fit has an icon (it goes icon-only on touch, except the primary); nothing is `fullWidth` outside an `ActionBar`; the page never scrolls sideways (check at 390px).
 8. **Interaction check** (`docs/decisions/cursors.md`): every interactive element has all its states (hover, pressed, focus, open or selected, disabled), each eased with motion tokens and listed in the doc's States section; its cursor matches the interaction (hand, text, grab, not-allowed).
 9. Run `pnpm llms`, then `pnpm check`.
-10. For visual changes, run `pnpm visual`: no phantom scroll, nothing gliding after load, axe (WCAG A/AA) clean, and a screenshot diff against your local baseline (`--update` accepts).
+10. For visual changes, run `pnpm visual`: no uncaught errors, no phantom or sideways scroll, nothing gliding after load, axe (WCAG A/AA) clean, and a screenshot diff against your local baseline (`--update` accepts).
 
 ### Rules
 
