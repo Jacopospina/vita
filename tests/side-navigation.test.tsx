@@ -24,7 +24,7 @@ const sections: SideNavigationSection[] = [
 ]
 
 const backRow = () => screen.getByRole("button", { name: "Settings, back to main menu" })
-const groupRow = () => screen.getByRole("button", { name: "Settings" })
+const groupRow = () => screen.getByRole("link", { name: "Settings" })
 const isShown = (el: HTMLElement) => el.closest("[inert]") === null
 
 describe("SideNavigation", () => {
@@ -47,10 +47,22 @@ describe("SideNavigation", () => {
     expect(document.activeElement).toBe(groupRow())
   })
 
-  it("marks the group that holds the current page", () => {
+  it("never marks a group, even the one that holds the current page", () => {
     render(<SideNavigation sections={sections} current="general" />)
     fireEvent.click(backRow())
-    expect(groupRow().getAttribute("aria-current")).toBe("true")
+    expect(groupRow().getAttribute("aria-current")).toBeNull()
+  })
+
+  it("opens a group's first page with its level, and leaves modified clicks to the browser", () => {
+    const onNavigate = vi.fn()
+    render(<SideNavigation sections={sections} current="dashboard" onNavigate={onNavigate} />)
+    expect(groupRow().getAttribute("href")).toBe("#general")
+    expect(fireEvent.click(groupRow(), { metaKey: true })).toBe(true)
+    expect(onNavigate).not.toHaveBeenCalled()
+    expect(isShown(backRow())).toBe(false)
+    expect(fireEvent.click(groupRow())).toBe(false)
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: "general" }))
+    expect(isShown(backRow())).toBe(true)
   })
 
   it("follows the current page", () => {

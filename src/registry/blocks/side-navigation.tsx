@@ -6,13 +6,13 @@ import { Icon } from "@/registry/ui/icon"
 import { Truncate } from "@/registry/ui/truncate"
 import { Avatar } from "@/registry/ui/avatar"
 import { Separator } from "@/registry/ui/separator"
-import { SideNavItem, sideNavRow } from "@/registry/ui/ui-shell"
+import { SideNavItem, sideNavRow, useCloseNav } from "@/registry/ui/ui-shell"
 import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@/registry/ui/popover"
 import { ContentSwitcher } from "@/registry/ui/content-switcher"
 
 /**
- * SideNavigation, a side nav that goes one level deeper in place: a group's row slides its own pages in, and the
- * level's top row slides back. The account sits at the foot. Goes inside LeftPanel; two levels at most.
+ * SideNavigation, a side nav that goes one level deeper in place: a group's row opens its first page and slides its
+ * own pages in, and the level's top row slides back. The account sits at the foot. Goes inside LeftPanel; two levels at most.
  * Every area is one page → SideNavItem rows. The rail, or groups used side by side → SideNavMenu.
  */
 export interface SideNavigationLink {
@@ -62,6 +62,9 @@ const asEntry = (e: SideNavigationLink | SideNavigationGroup) =>
 
 const row = cn(sideNavRow, "w-full text-left")
 
+/** ⌘-, Ctrl-, Shift- and Alt-clicks keep the browser's own meaning, like opening a new tab. */
+const plain = (e: React.MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
+
 /** A sequence is six beats at most: later rows share the sixth. */
 const beats = ["[--beat:0]", "[--beat:1]", "[--beat:2]", "[--beat:3]", "[--beat:4]", "[--beat:5]"]
 
@@ -100,6 +103,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
 
   const open = (id: string) => { focusNext.current = `back:${id}`; setLevel(id) }
   const back = (id: string) => { focusNext.current = `row:${id}`; setLevel(null) }
+  const closeNav = useCloseNav()
 
   const link = (l: SideNavigationLink) => (
     <SideNavItem
@@ -108,7 +112,7 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
       badge={l.badge}
       active={l.id === current}
       onClick={(e) => {
-        if (!onNavigate || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        if (!onNavigate || !plain(e)) return
         e.preventDefault()
         onNavigate(l)
       }}
@@ -134,21 +138,28 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                 )}
                 {s.items.map(asEntry).map((e, n) => {
                   if (!isGroup(e)) return <Beat key={e.id} i={first + n} from="left">{link(e)}</Beat>
-                  const holds = e.items.some((p) => p.id === current)
+                  // A group isn't a page: it opens its first one, so its row is never marked.
+                  const page = e.items[0]
                   return (
                     <Beat key={e.id} i={first + n} from="left">
-                      <button
+                      <a
                         ref={keep(`row:${e.id}`)}
-                        type="button"
-                        aria-current={holds || undefined}
-                        onClick={() => open(e.id)}
-                        className={cn("group/go relative", row, holds && "bg-active font-medium")}
+                        href={page.href}
+                        onClick={(ev) => {
+                          if (!plain(ev)) return
+                          open(e.id)
+                          closeNav()
+                          if (!onNavigate) return
+                          ev.preventDefault()
+                          onNavigate(page)
+                        }}
+                        className={cn("group/go relative", row)}
                       >
                         {e.icon && <Icon as={e.icon} className="text-primary" />}
                         <Truncate mode="ticker" className="flex-1">{e.label}</Truncate>
                         {e.badge && <span className="flex shrink-0">{e.badge}</span>}
                         <Icon as={ChevronRight} className="text-muted-foreground duration-fast-02 group-hover/go:translate-x-0.5" />
-                      </button>
+                      </a>
                     </Beat>
                   )
                 })}
