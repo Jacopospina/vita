@@ -286,8 +286,9 @@ export function ConversationsExample() {
     <Grid>
       <Column md={8} lg={6}>
         <ContainedList label="Conversations">
+          {/* The row's title already names the person, so the avatar stays silent and a screen reader hears the name once. */}
           {conversations.map((x) => (
-            <ContainedListItem key={x.id} icon={<Avatar name={x.who} />} subtitle={x.topic} selected={x.id === open} onClick={() => setOpen(x.id)}>
+            <ContainedListItem key={x.id} icon={<span aria-hidden className="flex"><Avatar name={x.who} /></span>} subtitle={x.topic} selected={x.id === open} onClick={() => setOpen(x.id)}>
               {x.who}
             </ContainedListItem>
           ))}
