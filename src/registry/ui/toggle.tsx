@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Switch as SwitchPrimitive } from "radix-ui"
 import { cn } from "@/registry/lib/utils"
+import { OnPrimaryContext } from "@/registry/lib/on-primary"
 import { Label } from "@/registry/ui/form"
 import { AnimatedText } from "@/registry/ui/animated"
 
@@ -29,6 +30,7 @@ export function Toggle({ label, hideLabel, helperText, stateText, size = "md", l
   const [on, setOn] = React.useState(props.checked ?? props.defaultChecked ?? false)
   const checked = props.checked ?? on
   const texts = typeof stateText === "object" ? stateText : { on: "On", off: "Off" }
+  const onPrimary = React.useContext(OnPrimaryContext)
   const commit = (v: boolean) => {
     setOn(v)
     props.onCheckedChange?.(v)
@@ -94,7 +96,15 @@ export function Toggle({ label, hideLabel, helperText, stateText, size = "md", l
     </div>
   )
   return (
-    <div className={cn("flex items-center gap-3", labelPosition === "start" && "justify-between", className)}>
+    <div
+      className={cn(
+        "flex items-center gap-3",
+        labelPosition === "start" && "justify-between",
+        // On a primary container its words turn white, and the track gets a white edge: green and grey sink into blue.
+        onPrimary && "on-primary",
+        className,
+      )}
+    >
       {labelPosition === "start" && labelEl}
       <div className="flex items-center gap-2">
         <SwitchPrimitive.Root
@@ -121,6 +131,7 @@ export function Toggle({ label, hideLabel, helperText, stateText, size = "md", l
             "enabled:hover:bg-[color-mix(in_oklab,var(--vita-border-strong)_80%,var(--vita-foreground))]",
             "enabled:data-[state=checked]:hover:bg-[color-mix(in_oklab,var(--vita-success)_85%,var(--vita-foreground))]",
             size === "md" ? "h-6 w-10" : "h-4 w-7",
+            onPrimary && "ring-1 ring-primary-foreground",
           )}
         >
           <SwitchPrimitive.Thumb

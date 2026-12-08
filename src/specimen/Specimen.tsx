@@ -213,7 +213,7 @@ const families: { title: string; cols: string; cells: Cell[] }[] = [
       fill("primary", "bg-primary", onPrimary, 4.5),
       fill("primary-hover", "bg-primary-hover", onPrimary, 4.5),
       fill("primary-active", "bg-primary-active", onPrimary, 4.5),
-      fill("primary-subtle", "bg-primary-subtle", ["selected-foreground", "text-selected-foreground"], 4.5),
+      fill("primary-subtle", "bg-primary-subtle", ["primary-subtle-foreground", "text-primary-subtle-foreground"], 4.5),
       fill("secondary", "bg-secondary", ["secondary-foreground", "text-secondary-foreground"], 4.5),
       text("link", "text-link", 4.5),
     ],

@@ -172,7 +172,7 @@ export function DataTable<T extends { id: string }>({
                 <span className="inline-flex items-baseline gap-1 pl-2 text-body" aria-live="polite">
                   <AnimatedNumber value={selected.length} /> <AnimatedText>{selected.length === 1 ? "item selected" : "items selected"}</AnimatedText>
                 </span>
-                <div className="ml-auto flex items-center gap-1 [&_button]:bg-transparent [&_button]:text-primary-foreground [&_button:hover]:bg-primary-hover">
+                <div className="ml-auto flex items-center gap-1 [&_button]:bg-transparent [&_button]:text-primary-foreground [&_button]:ring-0 [&_button:hover]:bg-primary-hover">
                   <OnPrimary>{batchActions(selected)}</OnPrimary>
                   {/* Fitts: the actions (Delete among them) never sit where a hurried tap meant for × lands. */}
                   <IconButton icon={Close} label="Clear selection" shortcut="escape" variant="primary" className="ml-3" onClick={() => setSelected([])} />

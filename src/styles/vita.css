@@ -60,6 +60,7 @@
   --color-primary-foreground: var(--vita-primary-foreground);
   --color-on-color: var(--vita-on-color);
   --color-primary-subtle: var(--vita-primary-subtle);
+  --color-primary-subtle-foreground: var(--vita-primary-subtle-foreground);
   --color-secondary: var(--vita-secondary);
   --color-secondary-hover: var(--vita-secondary-hover);
   --color-secondary-foreground: var(--vita-secondary-foreground);
@@ -311,6 +312,20 @@
 }
 @utility rounded-inner2-* {
   border-radius: max(0px, calc(var(--vita-scope-r2, var(--vita-radius-sm)) - --value(number) * var(--spacing)));
+}
+
+/* A grey container (layer-2 and up) selects in the solid primary, the brand's 500 step, with its label colour. The wash
+   is mixed for the page, so on grey it reads brighter than the card in light mode and darker than it in dark mode. */
+@utility selection-solid {
+  --vita-selected: var(--vita-primary);
+  --vita-selected-foreground: var(--vita-primary-foreground);
+}
+/* Bare words on a primary-coloured fill: the greys sink into the blue, so text, labels and quiet glyphs take the
+   primary's foreground. Only for content without a light surface of its own (a field or a tag keeps its colours). */
+@utility on-primary {
+  --vita-foreground: var(--vita-primary-foreground);
+  --vita-muted-foreground: var(--vita-primary-foreground);
+  --vita-helper: var(--vita-primary-foreground);
 }
 
 /* A scroller without a visible bar: a tab list or a chip row that runs past its edge still scrolls, the content

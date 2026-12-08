@@ -88,6 +88,8 @@
   --vita-primary-foreground: oklch(var(--_bw) 0 0);
   --vita-on-color: oklch(1 0 0); /* text on a fill that isn't the brand: error, success, info, avatars */
   --vita-primary-subtle: color-mix(in oklab, var(--vita-primary) 12%, var(--vita-background));
+  /* Primary text on that wash: the brand darkened until it reads (brand tags, a selected row on the page). */
+  --vita-primary-subtle-foreground: oklch(min(var(--_bl), 0.464) calc(var(--_bc) * 1.1) calc(var(--_bh) + 6));
   /* Secondary button: the primary colour at its lowest strength, a faint primary wash with primary text
      (the link tone of the primary hue: the same blue, tuned to pass AA on the wash). */
   --vita-secondary: color-mix(in oklab, var(--vita-primary) 10%, transparent);
@@ -103,8 +105,9 @@
   /* state washes, work on any layer */
   --vita-hover: color-mix(in oklab, oklch(0.55 0.02 var(--_nh)) 10%, transparent);
   --vita-active: color-mix(in oklab, oklch(0.55 0.02 var(--_nh)) 18%, transparent);
+  /* Selection is the wash on the page and on white cards. A grey container swaps in the solid primary (selection-solid). */
   --vita-selected: var(--vita-primary-subtle);
-  --vita-selected-foreground: oklch(min(var(--_bl), 0.464) calc(var(--_bc) * 1.1) calc(var(--_bh) + 6));
+  --vita-selected-foreground: var(--vita-primary-subtle-foreground);
   --vita-skeleton: oklch(0.923 var(--_nc) var(--_nh));
   /* icon placeholder tile, translucent, so it reads on any layer */
   --vita-icon-surface: color-mix(in oklab, oklch(0 0 0) 5%, transparent); /* tint: a faint dark wash, super-light grey on white */
@@ -182,6 +185,7 @@
   --vita-primary-active: oklch(calc(var(--_bld) + 0.122 - 0.186 * var(--_bwd)) var(--_bc) var(--_bh));
   --vita-primary-foreground: oklch(var(--_bwd) 0 0);
   --vita-primary-subtle: color-mix(in oklab, var(--vita-primary) 22%, var(--vita-background));
+  --vita-primary-subtle-foreground: oklch(max(calc(var(--_bld) + 0.061), 0.685) calc(var(--_bc) * 0.78) calc(var(--_bh) - 4));
   --vita-secondary: color-mix(in oklab, var(--vita-primary) 16%, transparent);
   --vita-secondary-hover: color-mix(in oklab, var(--vita-primary) 22%, transparent);
   --vita-link: oklch(max(calc(var(--_bld) + 0.045), 0.669) calc(var(--_bc) * 0.83) calc(var(--_bh) - 6));
@@ -191,7 +195,7 @@
 
   --vita-hover: color-mix(in oklab, oklch(0.75 0.02 var(--_nh)) 14%, transparent);
   --vita-active: color-mix(in oklab, oklch(0.75 0.02 var(--_nh)) 22%, transparent);
-  --vita-selected-foreground: oklch(max(calc(var(--_bld) + 0.061), 0.685) calc(var(--_bc) * 0.78) calc(var(--_bh) - 4));
+  --vita-selected-foreground: var(--vita-primary-subtle-foreground);
   --vita-skeleton: oklch(0.294 var(--_nc) var(--_nh));
   --vita-icon-surface: color-mix(in oklab, oklch(1 0 0) 10%, transparent);
   --vita-icon-surface-solid: color-mix(in oklab, oklch(1 0 0) 14%, transparent);

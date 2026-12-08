@@ -2,6 +2,7 @@ import * as React from "react"
 import { WarningFilled, Misuse, UndefinedFilled, UnknownFilled } from "@/registry/icons"
 import { cn } from "@/registry/lib/utils"
 import { status } from "@/registry/lib/status"
+import { OnPrimaryContext } from "@/registry/lib/on-primary"
 import { SwapIcon, ProgressGlyph } from "@/registry/ui/icon"
 import { AnimatedText } from "@/registry/ui/animated"
 
@@ -106,12 +107,16 @@ export function StatusIndicator({ kind, children, size = "md", variant = "icon",
   className?: string
 }) {
   const k = kinds[kind]
+  // On a primary container the glyph turns white with the words: no status colour holds 3:1 against the blue, and the
+  // glyph's shape still tells the kinds apart.
+  const onPrimary = React.useContext(OnPrimaryContext)
+  const tint = onPrimary ? undefined : k.color
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-foreground", size === "sm" ? "text-footnote" : "text-body", className)}>
+    <span className={cn("inline-flex items-center gap-1.5", onPrimary ? "text-primary-foreground" : "text-foreground", size === "sm" ? "text-footnote" : "text-body", className)}>
       {variant === "icon" ? (
-        k.icon ? <SwapIcon as={k.icon} size="sm" className={k.color} /> : <StatusGlyph key={kind} kind={kind as Parameters<typeof StatusGlyph>[0]["kind"]} className={cn(k.color, "animate-enter-fade")} />
+        k.icon ? <SwapIcon as={k.icon} size="sm" className={tint} /> : <StatusGlyph key={kind} kind={kind as Parameters<typeof StatusGlyph>[0]["kind"]} className={cn(tint, "animate-enter-fade")} />
       ) : (
-        <span aria-hidden className={cn("size-2 rounded-full bg-current", k.color, k.live && "motion-safe:animate-status-fill")} />
+        <span aria-hidden className={cn("size-2 rounded-full bg-current", tint, k.live && "motion-safe:animate-status-fill")} />
       )}
       {typeof children === "string" ? <AnimatedText>{children}</AnimatedText> : children}
     </span>

@@ -579,6 +579,21 @@ function ControlRows() {
   )
 }
 
+const agentRows = [
+  { id: "triage", title: "Support triage", subtitle: "Support inbox · Live", tone: "brand" },
+  { id: "refunds", title: "Refund assistant", subtitle: "Help center · Awaiting approval", tone: "brand" },
+  { id: "notes", title: "Sales call notes", subtitle: "CRM · Draft", tone: "neutral" },
+] as const
+
+function SelectedRows() {
+  const [open, setOpen] = React.useState<string>("triage")
+  return (
+    <ListGroup className="max-w-xl">
+      {agentRows.map((a) => <ListItem key={a.id} icon={Bot} tone={a.tone} title={a.title} subtitle={a.subtitle} selected={a.id === open} onClick={() => setOpen(a.id)} />)}
+    </ListGroup>
+  )
+}
+
 patternDemos["components/icon-placeholder"] = [
   {
     title: "Sizes, small, medium, large",
@@ -623,8 +638,8 @@ patternDemos["components/icon-placeholder"] = [
   },
 ]
 
-// The List item component page shows the same live rows as the pattern.
-patternDemos["components/list-item"] = patternDemos["patterns/list-items"]
+// The List item component page shows the pattern's live rows, then selection, which a settings page never uses.
+patternDemos["components/list-item"] = [...patternDemos["patterns/list-items"], { title: "A selected row", render: () => <SelectedRows /> }]
 
 export { IconButton }
 
