@@ -106,6 +106,17 @@ export function DataTable<T extends { id: string }>({
   const selecting = selected.length > 0
   const allSel = rows.length > 0 && selected.length === rows.length
   const someSel = selected.length > 0 && !allSel
+  const selSet = React.useMemo(() => new Set(selected), [selected])
+  // Neighbouring selected rows read as ONE selection, so a run rounds only its outer corners. On the desktop an open
+  // row's expansion sits between it and the next row, which ends the run.
+  const joins = (idx: number, breakOnOpen: boolean) => {
+    const id = sorted[idx].id, prev = sorted[idx - 1], next = sorted[idx + 1]
+    const sel = selSet.has(id)
+    return {
+      prev: sel && !!prev && selSet.has(prev.id) && !(breakOnOpen && open.has(prev.id)),
+      next: sel && !!next && selSet.has(next.id) && !(breakOnOpen && open.has(id)),
+    }
+  }
   // Re-sorting MORPHS: each row glides to its new position.
   const cycleSort = (key: string) =>
     morph(() => setSort((s) => (s?.key !== key ? { key, dir: "asc" } : s.dir === "asc" ? { key, dir: "desc" } : null)))
@@ -218,8 +229,9 @@ export function DataTable<T extends { id: string }>({
             {!loading && rows.length === 0 && <li className="p-0">{emptyState}</li>}
             {!loading &&
               sorted.map((row, idx) => {
-                const isSel = selected.includes(row.id)
+                const isSel = selSet.has(row.id)
                 const isOpen = open.has(row.id)
+                const join = joins(idx, false)
                 const [first, ...rest] = columns
                 return (
                   <li
@@ -227,7 +239,9 @@ export function DataTable<T extends { id: string }>({
                     style={{ viewTransitionName: `${mid}-${row.id.replace(/[^a-zA-Z0-9_-]/g, "")}` }}
                     data-selected={isSel || undefined}
                     className={cn(
-                      "flex animate-enter-fade flex-col gap-2 rounded-(--vita-inset-r) px-3 py-3 divider-b duration-fast-02",
+                      "flex animate-enter-fade flex-col gap-2 px-3 py-3 divider-b duration-fast-02",
+                      !join.prev && "rounded-t-(--vita-inset-r)",
+                      !join.next && "rounded-b-(--vita-inset-r)",
                       zebra && idx % 2 === 1 && "bg-layer-2",
                       isSel && "bg-selected",
                     )}
@@ -309,8 +323,9 @@ export function DataTable<T extends { id: string }>({
             )}
             {!loading &&
               sorted.map((row, idx) => {
-                const isSel = selected.includes(row.id)
+                const isSel = selSet.has(row.id)
                 const isOpen = open.has(row.id)
+                const join = joins(idx, !!renderExpanded)
                 return (
                   <React.Fragment key={row.id}>
                     <tr
@@ -319,7 +334,9 @@ export function DataTable<T extends { id: string }>({
                       className={cn(
                         rowH[size],
                         // Rows are rounded bands like the header: the fill lives on the cells so the end cells can carry the inset radius.
-                        "animate-enter-fade [&>td]:divider-b [&>td]:duration-fast-02 hover:[&>td]:bg-hover [&>td:first-child]:rounded-l-(--vita-inset-r) [&>td:last-child]:rounded-r-(--vita-inset-r)",
+                        "animate-enter-fade [&>td]:divider-b [&>td]:duration-fast-02 hover:[&>td]:bg-hover",
+                        !join.prev && "[&>td:first-child]:rounded-tl-(--vita-inset-r) [&>td:last-child]:rounded-tr-(--vita-inset-r)",
+                        !join.next && "[&>td:first-child]:rounded-bl-(--vita-inset-r) [&>td:last-child]:rounded-br-(--vita-inset-r)",
                         zebra && idx % 2 === 1 && "[&>td]:bg-layer-2",
                         isSel && "[&>td]:bg-selected hover:[&>td]:bg-selected",
                       )}
