@@ -7,6 +7,7 @@ import { Truncate } from "@/registry/ui/truncate"
 import { Button, IconButton, ActionBar } from "@/registry/ui/button"
 import { Tooltip } from "@/registry/ui/tooltip"
 import { Icon } from "@/registry/ui/icon"
+import { IconPlaceholder } from "@/registry/ui/icon-placeholder"
 import { useIndicator } from "@/registry/hooks/use-morph"
 
 /**
@@ -246,16 +247,30 @@ export function LeftPanel({ children, rail, mobileOnly, className, label = "Side
  * on hover, so the icons never jump.
  */
 const railRow = "group-data-[rail]/nav:lg:px-[calc((var(--spacing)*12-1rem)/2-var(--spacing)*2-1px)]"
+/** The same centring for a 24px tile: (48 − 24) / 2 − 8 − 1 = 3px. */
+const railTileRow = "group-data-[rail]/nav:lg:px-[calc(var(--spacing)-1px)]"
 const railHidden = "group-data-[rail]/nav:lg:opacity-0 group-data-[rail]/nav:lg:group-hover/nav:opacity-100"
 
 /** Every side nav row, the SideNavigation block's included, so their type, height and padding never drift apart. */
 export const sideNavRow = "flex h-control-md shrink-0 items-center gap-2 rounded-inner-2 px-2.5 text-body whitespace-nowrap text-foreground duration-fast-02 hover:bg-hover focus-ring-inset"
 
+/** A row led by a tile: the tile sits as far from the row's side as from its top and bottom. */
+export const sideNavTileInset = "pl-[calc((var(--spacing-control-md)-var(--spacing)*6)/2)]"
+
 /**
  * A long label never widens the nav: it truncates and glides to its end on hover (Truncate ticker). `badge` sits
  * at the row's end, outside the label, so it always stays visible (a "Setup" tag, a count).
  */
-export function SideNavItem({ href, icon, active, badge, children, onClick }: { href?: string; icon?: IconType; active?: boolean; badge?: React.ReactNode; children: React.ReactNode; onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void }) {
+export function SideNavItem({ href, icon, tile, active, badge, children, onClick }: {
+  href?: string
+  icon?: IconType
+  /** The icon in a small tile, as on SideNavigation's main list. */
+  tile?: boolean
+  active?: boolean
+  badge?: React.ReactNode
+  children: React.ReactNode
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
+}) {
   const { setNavOpen } = React.useContext(ShellCtx)
   return (
     <a
@@ -266,11 +281,12 @@ export function SideNavItem({ href, icon, active, badge, children, onClick }: { 
         // Finder row: compact, accent icon + label, soft grey highlight when selected.
         "relative",
         sideNavRow,
-        railRow,
+        tile && icon && sideNavTileInset,
+        tile && icon ? railTileRow : railRow,
         active && "bg-active font-medium",
       )}
     >
-      {icon && <Icon as={icon} className="text-primary" />}
+      {icon && (tile ? <IconPlaceholder icon={icon} tone="brand" size="sm" /> : <Icon as={icon} className="text-primary" />)}
       {typeof children === "string"
         ? <Truncate mode="ticker" className={cn("flex-1", railHidden)}>{children}</Truncate>
         : <span className={cn("min-w-0 flex-1 truncate", railHidden)}>{children}</span>}

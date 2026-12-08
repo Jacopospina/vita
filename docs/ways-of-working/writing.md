@@ -38,7 +38,7 @@ The docs renderer turns markdown into Vita components, so write for it:
 - **Alerts instead of paragraphs.** Use `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` or `> [!CAUTION]` for the one thing to remember, at most 2 per page.
 - **Comparisons are tables.** Tables become structured lists.
 - **Negative lists** under a heading containing "Don't", "Never" or "Avoid" render as red ✕ cards.
-- **Setup is marked, not explained.** A page that needs the maker's input gets `setup`, `setup_title`, `setup_skill` and `setup_files` in its frontmatter; a single card gets `<!-- setup: vita/<file> | hint -->`. Locally they show a "Setup" pill until those files exist in `vita/`.
+- **Setup is marked, not explained.** A page that needs the maker's input gets `setup`, `setup_title`, `setup_skill`, `setup_prompt` and `setup_files` in its frontmatter; a single card gets `<!-- setup: vita/<file> | hint -->`. Locally they show "Setup" until those files are filled in with no `vita:unset` left, and the page's note copies `setup_prompt` for an agent.
 
 ## Comments and commits
 

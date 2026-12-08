@@ -40,7 +40,7 @@ One map from meaning to colour and glyph, used by every status surface (`registr
 |---|---|---|---|---|
 | Success | Green `success` | CheckmarkFilled | `success` | Live, Healthy, Passed, Saved |
 | Warning | Orange `warning` | WarningAltFilled | `warning`, `caution` | Rate limited, Expires soon, Flaky |
-| Error | Red `error` | ErrorFilled | `error`, `critical`, `paused` | Failed, Down, Degraded, Paused, destructive actions |
+| Error | Red `error` | ErrorFilled | `error`, `critical`, `paused` | Failed, Down, Degraded, Paused, destructive actions, a count of what's left to do |
 | Info | Blue `info` | InformationFilled | `info`, `in-progress`, `queued`, `incomplete` | Deploying, Queued, Evaluation finished |
 | Neutral | `muted-foreground` |, | `draft`, `pending`, `not-started`, `undefined`, `unknown` | Draft, Awaiting approval |
 
@@ -53,7 +53,7 @@ One map from meaning to colour and glyph, used by every status surface (`registr
 
 1. **Neutral first.** About 90% of a screen is greys. More than one brand-colored element per region means hierarchy has collapsed.
 2. **One accent.** No secondary brand colors. Charts use the palette; everything else uses semantic tokens.
-3. **Status colors are reserved.** Green is success, red is error or destructive, orange is warning. A red "Sale" badge is a bug.
+3. **Status colors are reserved.** Green is success, red is error, destructive or left to do (a `Counter`), orange is warning. A red "Sale" badge is a bug.
 4. **Dark mode is its own palette.** Surfaces get lighter as they rise; system colors brighten. Never write `dark:` overrides.
 
 ## Contrast

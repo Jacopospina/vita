@@ -8,10 +8,11 @@ use_when:
 avoid_when:
   - Inventing a term that isn't in the taxonomy → add it to the taxonomy first
   - Writing copy before knowing the persona
-setup_title: Teach Vita your users
-setup: Tell Vita about your users, analytics included, and it tailors every word to them. Until then, it writes for the average internet user (Guidelines tab).
-setup_skill: vita-copywriting
-setup_files: [vita/personae]
+setup_title: Teach Vita your product and users
+setup: Tell Vita what you make and who uses it, analytics included, and it tailors every word to them. Until then, it writes for the average internet user (Guidelines tab).
+setup_skill: vita-personae
+setup_prompt: Use the vita-personae skill to teach Vita our product and users. Ask me what you need to know.
+setup_files: [vita/product.md, vita/personae]
 ---
 
 ## The chain

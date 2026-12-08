@@ -1,5 +1,7 @@
 # Product
 
+<!-- vita:unset (the vita-personae skill removes this line once the product is described) -->
+
 > Fill this in first. The `vita-personae` skill reads it to create personae, journeys and the taxonomy.
 
 ## In one sentence

@@ -6,10 +6,11 @@ This product's UI is built **only** with the Vita design system. Vita is the pro
 
 ## Before writing any UI
 
-1. Load the `vita-architect` skill (`.claude/skills/vita-architect/SKILL.md`).
-2. Read `.vita/docs/index.json` to find the right pattern and components. Choose components with `.vita/docs/components/choosing-components.md`.
-3. Write every string with the `vita-copywriting` skill, using `vita/taxonomy.json` and `vita/personae/`.
-4. Add motion only as the `vita-motion-design` skill allows.
+1. Tell the user once which parts Vita doesn't know yet, then carry on: the product while `vita/product.md` holds `vita:unset`, the users while `vita/personae/` holds only `_template.md`, the brand while `theme.css` holds `vita:unset`. `vita-personae` teaches the first two, `vita-theming` the brand.
+2. Load the `vita-architect` skill (`.claude/skills/vita-architect/SKILL.md`).
+3. Read `.vita/docs/index.json` to find the right pattern and components. Choose components with `.vita/docs/components/choosing-components.md`.
+4. Write every string with the `vita-copywriting` skill, using `vita/taxonomy.json` and `vita/personae/`.
+5. Add motion only as the `vita-motion-design` skill allows.
 
 ## Hard rules
 

@@ -279,6 +279,18 @@ export const feedbackDemos: DemoMap = {
       ),
     },
     {
+      title: "An action that answers in its button",
+      description: "Copy prompt copies the words to ask an agent, and the button says Copied.",
+      render: () => (
+        <InlineNotification
+          kind="info"
+          title="Teach Theo your brand"
+          subtitle="Ask your agent to set Theo's colours and type."
+          action={{ label: "Copy prompt", onAction: () => navigator.clipboard.writeText("Set Theo's theme to our brand's colours and type."), feedback: { success: "Copied", error: "Couldn't copy" } }}
+        />
+      ),
+    },
+    {
       title: "Toast banners",
       description: "Top-right, frosted glass. With an icon tile, without one, or time-sensitive.",
       render: () => (

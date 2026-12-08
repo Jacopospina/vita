@@ -9,7 +9,7 @@ This is the soul (Anima) shaping the body (Vita). Personae decide who we design 
 
 ## Inputs to gather first
 
-1. `vita/product.md`: what the product does, for whom, and the core job. If it's empty, interview the user with up to 6 questions: product, users, their job, context of use, frequency, what they fear going wrong.
+1. `vita/product.md`: what the product does, for whom, and the core job. If it's missing or still blank, interview the user with up to 6 questions (product, users, their job, context of use, frequency, what they fear going wrong) and write the answers into it. Once it describes the product, delete its `vita:unset` line, so the docs stop showing "Setup".
 2. **Real vocabulary sources**, if available: support tickets, sales-call notes, user interviews, existing UI copy, domain documents. Words must come from users, not from the team.
 
 ## Until then: the defaults

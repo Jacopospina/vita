@@ -15,6 +15,7 @@ import { DataTable, type DataTableColumn } from "@/registry/ui/data-table"
 import { Pagination } from "@/registry/ui/pagination"
 import { Search } from "@/registry/ui/search"
 import { Tag, SelectableTag, OperationalTag } from "@/registry/ui/tag"
+import { Counter } from "@/registry/ui/counter"
 import { OverflowMenu } from "@/registry/ui/menu-button"
 import { MenuItem, MenuSeparator } from "@/registry/ui/menu"
 import { StructuredList } from "@/registry/ui/structured-list"
@@ -136,6 +137,22 @@ function TagDemo() {
       <Inline wrap gap="xs"><Text tone="muted">Applied:</Text>{filters.map((f) => <Tag key={f} tone="outline" onDismiss={() => setFilters((x) => x.filter((y) => y !== f))}>{f}</Tag>)}<Tag tone="outline" disabled onDismiss={() => {}}>Locked by admin</Tag></Inline>
       <Inline wrap gap="xs" role="group" aria-label="Region">{["EU", "UK", "US", "APAC"].map((r) => <SelectableTag key={r} selected={sel.includes(r)} onSelectedChange={(s) => setSel((x) => (s ? [...x, r] : x.filter((y) => y !== r)))}>{r}</SelectableTag>)}</Inline>
       <Inline gap="xs"><Tag>Slack</Tag><Popover><PopoverTrigger asChild><OperationalTag>+3</OperationalTag></PopoverTrigger><PopoverContent className="w-48"><Stack gap="2xs"><Tag>Gmail</Tag><Tag>Notion</Tag><Tag>Salesforce</Tag></Stack></PopoverContent></Popover></Inline>
+    </Stack>
+  )
+}
+
+function CounterDemo() {
+  const [left, setLeft] = React.useState(3)
+  return (
+    <Stack gap="lg">
+      <Inline gap="sm">{(["neutral", "brand", "error"] as const).map((t) => <Counter key={t} tone={t} value={4} label={t === "error" ? "left" : t === "brand" ? "new" : "items"} />)}</Inline>
+      <Inline gap="sm"><Counter size="sm" tone="error" value={2} label="left" /><Counter tone="error" value={12} label="left" /><Counter size="lg" tone="error" value={120} label="left" /></Inline>
+      <Inline gap="sm">
+        <Text>Finish setting up</Text>
+        <Counter size="sm" tone="error" value={left} label="left" />
+        <Button variant="secondary" size="sm" onClick={() => setLeft((n) => Math.max(0, n - 1))} disabled={!left}>Do one</Button>
+        <Button variant="tertiary" size="sm" onClick={() => setLeft(3)}>Start again</Button>
+      </Inline>
     </Stack>
   )
 }
@@ -303,6 +320,7 @@ export const dataDemos: DemoMap = {
   ],
   "components/tile": [{ title: "Tile variants", render: () => <TileDemo /> }],
   "components/tag": [{ title: "Tones, sizes, dismissible, selectable, operational", render: () => <TagDemo /> }],
+  "components/counter": [{ title: "Tones, sizes, and folding away at zero", description: "Do one until nothing's left: the number rolls down, then the counter folds away.", render: () => <CounterDemo /> }],
   "components/accordion": [
     {
       title: "Default, start-aligned, sizes",

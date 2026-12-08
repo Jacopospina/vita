@@ -4,6 +4,7 @@ import { StageBadge } from "@/playground/stage-badge"
 import { Moon, Sun, LogoGithub, ColorPalette } from "@/registry/icons"
 import { Shell, ShellMain, Header, HeaderNavItem, HeaderGlobalAction, HeaderSeparator, LeftPanel, SideNavItem } from "@/registry/ui/ui-shell"
 import { globalNav, navHref, searchPages, HOME_URL, DOCS_URL, MAKE_URL } from "@/playground/nav"
+import { installed, INSTALLATION } from "@/playground/installed"
 import { GlobalSearch } from "@/registry/blocks/global-search"
 import { GithubAction } from "@/playground/github"
 import { ThemePanel } from "@/playground/theme-panel"
@@ -31,6 +32,8 @@ import { CardsExample, AgentsExample, RunsExample, ConversationsExample, Setting
  */
 
 const DOCS = DOCS_URL
+// Start making installs Vita; once it's installed, it opens the docs.
+const START = `${DOCS}${installed ? "guidelines" : INSTALLATION}`
 const examples = [
   { value: "cards", label: "Cards", render: () => <CardsExample /> },
   { value: "agents", label: "Agents", render: () => <AgentsExample /> },
@@ -109,7 +112,7 @@ function HomePage() {
           </Text>
           {/* Side by side where they fit, one under the other on a phone, each at its own width: page buttons are never full bleed. */}
           <Inline gap="md" justify="center" wrap>
-            <Button size="xl" onClick={() => (window.location.href = `${DOCS}getting-started/installation`)}>Start making</Button>
+            <Button size="xl" onClick={() => (window.location.href = START)}>Start making</Button>
             <Button size="xl" variant="secondary" onClick={() => (window.location.href = MAKE_URL)}>See what you can make</Button>
           </Inline>
         </Stack>
@@ -133,7 +136,7 @@ function MakePage({ onPersonalise }: { onPersonalise: () => void }) {
           <Text variant="body-lg" tone="muted" className="max-w-2xl">Whole screens, built only from Vita. Everything here is live: click, type, switch.</Text>
           {/* Start making leads, as on the homepage; the theme panel restyles every example live. */}
           <Inline gap="md" justify="center" wrap className="pt-2">
-            <Button size="xl" onClick={() => (window.location.href = `${DOCS}getting-started/installation`)}>Start making</Button>
+            <Button size="xl" onClick={() => (window.location.href = START)}>Start making</Button>
             <Button size="xl" variant="secondary" onClick={onPersonalise}>Personalise theme</Button>
           </Inline>
         </Stack>

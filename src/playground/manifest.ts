@@ -1,3 +1,5 @@
+import { Cube, DecisionTree, FingerprintRecognition, Layers, Rocket, Template, type IconType } from "@/registry/icons"
+
 export type Section = "getting-started" | "identity" | "foundations" | "components" | "patterns" | "decisions"
 
 export interface NavEntry {
@@ -47,6 +49,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "composer", title: "Composer" },
     { slug: "contained-list", title: "Contained list" },
     { slug: "content-switcher", title: "Content switcher" },
+    { slug: "counter", title: "Counter" },
     { slug: "data-table", title: "Data table" },
     { slug: "date-picker", title: "Date picker" },
     { slug: "dropdown", title: "Dropdown" },
@@ -150,4 +153,13 @@ export const sectionTitles: Record<Section, string> = {
   components: "Components",
   patterns: "Patterns",
   decisions: "Decisions",
+}
+
+export const sectionIcons: Record<Section, IconType> = {
+  "getting-started": Rocket,
+  identity: FingerprintRecognition,
+  foundations: Layers,
+  components: Cube,
+  patterns: Template,
+  decisions: DecisionTree,
 }

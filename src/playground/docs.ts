@@ -38,7 +38,8 @@ export function parseFrontmatter(src: string): Doc {
       meta[k] = v.slice(1, -1).split(",").map((s) => unquote(s.trim())).filter(Boolean)
       listKey = null
     } else {
-      meta[k] = unquote(v)
+      // As in YAML, an unquoted value ends where a comment starts: `density: 1  # per persona`.
+      meta[k] = unquote(/^["']/.test(v) ? v : v.replace(/\s+#.*$/, ""))
       listKey = null
     }
   }

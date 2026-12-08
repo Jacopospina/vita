@@ -24,7 +24,7 @@ related: [ui-shell-header, tree-view, breadcrumb, side-navigation]
 1. **Max two levels:** `SideNavMenu` groups children, or a group opens a level of its own ([Side navigation](#/patterns/side-navigation)). A third level means the IA needs rethinking.
 2. **Sections** (`SideNavSection title`) group areas by purpose ("Workspace", "Admin"), with ≤ 7 items per section.
 3. **Active item:** a `selected` background plus medium weight. Exactly one active item.
-4. **Icons:** all top-level items have one, or none do. In rail mode they're required.
+4. **Icons:** all items in a section have one, or none do. In rail mode they're required.
 5. **Labels match page titles exactly** (taxonomy).
 6. **Order by frequency of use,** not alphabetically. Settings go last.
 
@@ -34,3 +34,4 @@ related: [ui-shell-header, tree-view, breadcrumb, side-navigation]
 - **Sections like a file browser.** A `SideNavSection` shows a small muted header over its rows. With `collapsible`, a chevron is always shown (pointing down when closed, up when open) and the rows fold away.
 - **One section open at a time.** Pass `open` and `onOpenChange` to make the sections an accordion: the current page's section opens, opening another closes it. While filtering, every match shows.
 - **Rows.** Compact, with an accent icon and the label. The current page gets a soft grey highlight, not a coloured fill.
+- **Tiles.** With `tile`, a row's icon sits in a small tile, as far from the row's side as from its top, as on the main list of [Side navigation](#/patterns/side-navigation).

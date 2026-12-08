@@ -89,7 +89,7 @@ function Block({ token: t, context }: { token: Token; context: string }) {
       return null
     case "heading": {
       const h = t as Tokens.Heading
-      return <Text variant={h.depth === 3 ? "title-3" : "headline"} as={h.depth === 3 ? "h3" : "h4"} className="pt-2">{inline(h.text)}</Text>
+      return <Text variant={h.depth === 3 ? "title-3" : "headline"} as={(["h3", "h4", "h5", "h6"] as const)[Math.min(h.depth, 6) - 3]} className="pt-2">{inline(h.text)}</Text>
     }
     case "paragraph":
       return <Text variant="body-lg" className="max-w-prose">{inline((t as Tokens.Paragraph).text)}</Text>

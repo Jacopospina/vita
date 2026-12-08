@@ -9,7 +9,10 @@ import { IconPlaceholder } from "@/registry/ui/icon-placeholder"
 import { Link } from "@/registry/ui/link"
 import { StructuredList } from "@/registry/ui/structured-list"
 import { manifest } from "./manifest"
+import { getDoc } from "./docs"
 import { InlineNotification } from "@/registry/ui/notification"
+import { copyPrompt, isPublished } from "./setup"
+import { installed, INSTALLATION } from "./installed"
 
 /*
  * The documentation home (#/) and the Guidelines index (#/guidelines).
@@ -86,15 +89,19 @@ export function GuidelinesPage() {
           <Text variant="body-lg" tone="muted" className="max-w-3xl">
             Vita is the first agentic design system, made for AI products and the agents that build them. It gives every product one living experience, where the backend's logic (animus) and the AI's intelligence (anima) come alive for the people who use them.
           </Text>
-          <Inline gap="sm" className="pt-1"><Link href="#/identity/about">Animus, anima, vita</Link><Link href="#/getting-started/installation">Install Vita</Link></Inline>
+          <Inline gap="sm" className="pt-1"><Link href="#/identity/about">Animus, anima, vita</Link>{!installed && <Link href={`#/${INSTALLATION}`}>Install Vita</Link>}</Inline>
         </Stack>
 
-        <InlineNotification
-          kind="info"
-          className="max-w-3xl"
-          title="Teach Vita your users"
-          subtitle={<>Tell Vita about your users and it tailors every word to them. Until then, it writes for the average internet user: see <Link inline href="#/foundations/content">Content, personae & taxonomy</Link>.</>}
-        />
+        {/* A local copy lists what's left in the docs menu instead. */}
+        {isPublished && (
+          <InlineNotification
+            kind="info"
+            className="max-w-3xl"
+            title="Teach Vita your users"
+            subtitle={<>Tell Vita about your users and it tailors every word to them. Until then, it writes for the average internet user: see <Link inline href="#/foundations/content">Content, personae & taxonomy</Link>.</>}
+            action={copyPrompt(getDoc("foundations", "content")?.meta.setup_prompt)}
+          />
+        )}
 
         <Stack gap="lg">
           <SectionHead name="Our guiding principles">What Vita commits to, as a system. The principles every screen follows are in <Link inline href="#/identity/principles">Design principles</Link>.</SectionHead>
@@ -139,7 +146,11 @@ export function GuidelinesPage() {
           <SectionHead name="Get started" />
           <TileSet columns={3}>
             <Resource icon={ColorPalette} name="Designing" href="#/identity/principles" action="Read the principles">Start with the design principles, then the foundations: color, type, layout and motion.</Resource>
-            <Resource icon={Code} name="Developing" href="#/getting-started/installation" action="Install Vita">Install with the CLI, add components, and run the audit in your build.</Resource>
+            {installed ? (
+              <Resource icon={Code} name="Developing" href="#/getting-started/cli" action="See the commands">Add components, update Vita and run the audit in your build.</Resource>
+            ) : (
+              <Resource icon={Code} name="Developing" href={`#/${INSTALLATION}`} action="Install Vita">Install with the CLI, add components, and run the audit in your build.</Resource>
+            )}
             <Resource icon={Bot} name="Building with agents" href="#/getting-started/skills" action="Meet the skills">Give your coding agent the skills and rules, so it designs and builds like your team.</Resource>
           </TileSet>
         </Stack>

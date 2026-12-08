@@ -9,6 +9,11 @@ use_when:
 avoid_when:
   - Tweaking a single component → change the knob, or propose a variant upstream
   - Adding a one-off color → add a semantic token through a design-system change
+setup_title: Teach Vita your brand
+setup: Tell Vita your brand's colours and type, and it sets the theme to match. Until then, it looks like Vita.
+setup_skill: vita-theming
+setup_prompt: Use the vita-theming skill to teach Vita our brand. Ask me what you need to know.
+setup_files: [src/styles/theme.css]
 ---
 
 > [!TIP] Open the palette icon in the header to tune every knob live, then copy the generated `theme.css`.

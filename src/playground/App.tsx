@@ -8,9 +8,11 @@ import { useWeatherTint } from "@/registry/hooks/use-weather-tint"
 import { swapAppearance } from "@/registry/lib/appearance"
 import { VitaMark } from "@/brand/vita-mark"
 import { Toaster } from "@/registry/ui/notification"
+import { Counter } from "@/registry/ui/counter"
 import { Search } from "@/registry/ui/search"
-import { manifest, sectionTitles, type Section } from "./manifest"
-import { SetupTag } from "./setup-tag"
+import { manifest, sectionIcons, sectionTitles, type Section } from "./manifest"
+import { isPublished, parts, pending } from "./setup"
+import { listed } from "./installed"
 import { globalNav, navHref, searchPages, HOME_URL, MAKE_URL } from "./nav"
 import { GlobalSearch } from "@/registry/blocks/global-search"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
@@ -22,9 +24,10 @@ import { GithubAction } from "./github"
 import { DocPage } from "./doc-page"
 import { ThemePanel } from "./theme-panel"
 import { GuidelinesPage } from "./home"
+import { SetupPage } from "./setup-page"
 
-/** Pseudo-sections for the two index pages. */
-type Route = Section | "guidelines"
+/** Pseudo-sections: About Vita, and the parts a local copy still has to learn. */
+type Route = Section | "guidelines" | "setup"
 
 /** Renamed pages: old links keep working. */
 const moved: Record<string, string> = {
@@ -40,17 +43,22 @@ const moved: Record<string, string> = {
   "getting-started/principles": "identity/principles",
 }
 
-const navSections: SideNavigationSection[] = [{
-  items: (Object.keys(manifest) as Section[]).map((s) => ({
-    id: s,
-    label: sectionTitles[s],
-    items: [
-      // Identity opens with About Vita, the overview of everything.
-      ...(s === "identity" ? [{ id: "guidelines", label: "About Vita", href: "#/guidelines" }] : []),
-      ...manifest[s].map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}`, badge: <SetupTag section={s} slug={e.slug} size="sm" /> })),
-    ],
-  })),
-}]
+const navSections: SideNavigationSection[] = [
+  // What the maker still has to teach Vita sits above everything, and leaves once it's all taught.
+  ...(pending.length ? [{ items: [{ id: "setup", label: "Finish setting up Vita", badge: <Counter value={pending.length} label="left" tone="error" size="sm" />, items: pending }] }] : []),
+  {
+    items: (Object.keys(manifest) as Section[]).map((s) => ({
+      id: s,
+      label: sectionTitles[s],
+      icon: sectionIcons[s],
+      items: [
+        // Identity opens with About Vita, the overview of everything.
+        ...(s === "identity" ? [{ id: "guidelines", label: "About Vita", href: "#/guidelines" }] : []),
+        ...listed(s).map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}` })),
+      ],
+    })),
+  },
+]
 
 const fade = (shown: boolean) => (shown ? "duration-moderate-01 ease-productive-enter" : "opacity-0 duration-fast-01 ease-productive-exit")
 
@@ -59,6 +67,7 @@ function useRoute() {
     const path = window.location.hash.replace(/^#\/?/, "")
     const [section, slug] = (moved[path] ?? path).split("/")
     if (section === "guidelines") return ["guidelines", ""]
+    if (section === "setup" && !isPublished && parts.some((p) => p.id === slug)) return ["setup", slug]
     if (section && slug && section in manifest) return [section as Section, slug]
     return ["guidelines", ""] // unknown or empty → About Vita
   }
@@ -109,7 +118,7 @@ export function App() {
   const q = (filter || typed).toLowerCase()
   const matches = q
     ? (Object.keys(manifest) as Section[])
-        .map((s) => ({ s, entries: manifest[s].filter((e) => e.title.toLowerCase().includes(q)), about: s === "identity" && "about vita".includes(q) }))
+        .map((s) => ({ s, entries: listed(s).filter((e) => e.title.toLowerCase().includes(q)), about: s === "identity" && "about vita".includes(q) }))
         .filter((m) => m.about || m.entries.length)
     : []
 
@@ -156,7 +165,7 @@ export function App() {
                   <SideNavSection key={s} title={sectionTitles[s]}>
                     {about && <SideNavItem href="#/guidelines" active={section === "guidelines"}>About Vita</SideNavItem>}
                     {entries.map((e) => (
-                      <SideNavItem key={e.slug} href={`#/${s}/${e.slug}`} active={s === section && e.slug === slug} badge={<SetupTag section={s} slug={e.slug} size="sm" />}>
+                      <SideNavItem key={e.slug} href={`#/${s}/${e.slug}`} active={s === section && e.slug === slug}>
                         {e.title}
                       </SideNavItem>
                     ))}
@@ -170,15 +179,15 @@ export function App() {
             </div>
             {/* Phone menu only: what the header shows on larger screens. */}
             <div className="mt-auto flex flex-col gap-px border-t border-divider pt-2 lg:hidden">
-              <SideNavItem href={MAKE_URL} icon={Application}>See what you can make</SideNavItem>
-              <SideNavItem icon={ColorPalette} onClick={() => setThemeOpen(true)}>Theme</SideNavItem>
-              <SideNavItem href="https://github.com/Jacopospina/vita" icon={LogoGithub}>GitHub</SideNavItem>
+              <SideNavItem href={MAKE_URL} icon={Application} tile>See what you can make</SideNavItem>
+              <SideNavItem icon={ColorPalette} tile onClick={() => setThemeOpen(true)}>Theme</SideNavItem>
+              <SideNavItem href="https://github.com/Jacopospina/vita" icon={LogoGithub} tile>GitHub</SideNavItem>
             </div>
           </LeftPanel>
           )}
           {/* Pages with nothing to tab to still scroll by keyboard: the page itself takes focus. */}
           <ShellMain tabIndex={0} data-leaving={leaving || undefined} className="focus-ring-inset">
-            {section === "guidelines" ? <GuidelinesPage /> : <DocPage key={`${section}/${slug}`} section={section} slug={slug} />}
+            {section === "guidelines" ? <GuidelinesPage /> : section === "setup" ? <SetupPage key={slug} id={slug} /> : <DocPage key={`${section}/${slug}`} section={section} slug={slug} />}
           </ShellMain>
           <ThemePanel open={themeOpen} onOpenChange={setThemeOpen} weather={weather} dark={dark} onDarkChange={(d) => setDark(d)} />
         </ShellBody>

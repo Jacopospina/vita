@@ -1,6 +1,7 @@
 import { manifest, sectionTitles, type Section } from "./manifest"
 import { getDoc } from "./docs"
 import { demos } from "./demos"
+import { installed, INSTALLATION } from "./installed"
 import * as React from "react"
 import { Text } from "@/registry/ui/text"
 
@@ -48,12 +49,12 @@ export const DOCS_URL = import.meta.env.PROD ? "/docs#/" : "./index.html#/"
 export const MAKE_URL = import.meta.env.PROD ? "/make" : "./make.html"
 
 /** The global nav, ONE list, used by the docs header and the showcase header so they never drift apart. */
-export const globalNav = [
+export const globalNav = ([
   // Two ways in: install it, or look at what it's made of (Components). Everything else is in the side navigation and search.
-  // Browse opens the first page of the components list, so it follows the list.
-  { label: "Install", path: "getting-started/installation", sections: ["getting-started"] },
+  // Browse opens the first page of the components list, so it follows the list. Once Vita is installed, Install goes.
+  { label: "Install", path: INSTALLATION, sections: ["getting-started"] },
   { label: "Components", path: `components/${manifest.components[0].slug}`, sections: ["components", "patterns"] },
-] as const
+] as const).filter((n) => !(installed && n.path === INSTALLATION))
 
 /** Where a global nav item links: its own page, or a docs route (prefixed with the docs URL of the current page). */
 export const navHref = (n: (typeof globalNav)[number], docs: string) => `${docs}${n.path}`
