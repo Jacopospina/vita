@@ -48,4 +48,5 @@ A few minutes of these catch most of what slips past.
 ## Growing the questions
 
 - **A miss becomes a question.** When a correction lands on something this review passed, add the question that would have caught it, pointing at the rule it checks.
-- **No rule, no question.** A correction with no rule yet goes to Jacopo as a proposed rule first; in a product, propose both upstream, since `vita update` replaces this file.
+- **No rule, no question.** A correction with no rule yet goes to Jacopo as a proposed rule first.
+- **In a product, propose it upstream.** `vita update` replaces this file, so a new question, and any rule it needs, goes to Vita instead.
