@@ -91,14 +91,14 @@ export function TreeView({ nodes, label, selected, onSelect, defaultExpanded = [
               "hover:bg-hover",
               // The selection mark sits inside the row, a short pill clear of its rounded corners (never a flat edge).
               "before:absolute before:inset-y-2 before:left-1 before:w-0.5 before:rounded-full before:bg-transparent before:duration-moderate-01",
-              isSel && "bg-selected font-medium text-selected-foreground before:inset-y-1.5 before:bg-primary",
+              isSel && "bg-selected font-medium text-selected-foreground before:inset-y-1.5 before:bg-primary hover:bg-selected [--vita-ring:var(--vita-selected-foreground)]",
               n.disabled && "pointer-events-none text-disabled-foreground",
             )}
           >
             <span className="flex size-4 items-center justify-center">
               {has && <Icon as={CaretDown} className={cn(" duration-moderate-01 ease-productive", open && "rotate-180")} />}
             </span>
-            {n.icon && <Icon as={n.icon} className="text-muted-foreground" />}
+            {n.icon && <Icon as={n.icon} className={isSel ? undefined : "text-muted-foreground"} />}
             <span className="truncate">{n.label}</span>
           </div>
           {has && (
