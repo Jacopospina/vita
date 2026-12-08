@@ -12,7 +12,7 @@ import { ListGroup, ListItem, ListSection } from "@/registry/ui/list-item"
 import { Toggle } from "@/registry/ui/toggle"
 import { Calendar } from "@/registry/ui/date-picker"
 import { AISurface, AILabel } from "@/registry/ui/ai-label"
-import { ChatThread, useSendFlight, type ChatMessage } from "@/registry/ui/chat"
+import { ChatThread, usePinnedThread, useSendFlight, type ChatMessage } from "@/registry/ui/chat"
 import { Avatar } from "@/registry/ui/avatar"
 import { Tag, SelectableTag } from "@/registry/ui/tag"
 import { DataTable, type DataTableColumn } from "@/registry/ui/data-table"
@@ -325,17 +325,29 @@ function OpenConversation({ conversation: c, sent, onSend }: { conversation: (ty
     },
     ...sent,
   ]
+  const scroller = React.useRef<HTMLDivElement>(null)
   const thread = React.useRef<HTMLDivElement>(null)
   const composer = React.useRef<HTMLDivElement>(null)
-  const { launchedId, send } = useSendFlight(messages, { thread, composer, onSend })
+  const { pin } = usePinnedThread(messages, { scroller, thread })
+  const { launchedId, send } = useSendFlight(messages, {
+    thread,
+    composer,
+    onSend: (text) => {
+      pin()
+      onSend(text)
+    },
+  })
+  // A fixed height, like the mini chat: the thread scrolls inside it, so a reply never pushes the composer down.
   return (
-    <Stack gap="md" className="stagger">
+    <Stack gap="md" className="stagger h-120">
       <Stack gap="2xs">
         <Text variant="title-3">{c.topic}</Text>
         <Text variant="footnote" tone="muted">{c.who} · handled by {c.agent}</Text>
       </Stack>
-      <div ref={thread}>
-        <ChatThread messages={messages} launchedId={launchedId} />
+      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div ref={thread} className="mt-auto">
+          <ChatThread messages={messages} launchedId={launchedId} />
+        </div>
       </div>
       <div ref={composer}>
         <Composer size="md" voice={false} attachments={false} placeholder={`Reply to ${first}`} onSubmit={send} />
