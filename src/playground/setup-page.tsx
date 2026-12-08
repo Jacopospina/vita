@@ -37,7 +37,7 @@ export function SetupPage({ id }: { id: string }) {
         ) : (
           <>
             <InlineNotification kind="info" title={`Teach Vita ${what}`} subtitle={`Ask your agent: use ${meta?.setup_skill}.`} action={copyPrompt(meta?.setup_prompt)} />
-            <Markdown source={`Your agent asks what it needs, then fills in \`${part.files[0]}\`. Once it's done, this page leaves the menu.\n\n${part.byHand} ${learn}`} />
+            <Markdown source={`Your agent asks what it needs, then fills in \`${part.files[0]}\`. Once it's done, this page leaves the menu.\n\n${part.byHand}\n\n${learn}`} />
           </>
         )}
       </Stack>
@@ -56,8 +56,8 @@ function sections(md: string, demote = false) {
     .split(/^(?=## )/m)
     .filter((s) => s.replace(/^## .*$/m, "").trim())
     .join("")
-  // Inside an accordion, a section is a smaller heading: the persona's name is the title.
-  return demote ? kept.replace(/^(#{2,3}) /gm, "#$1 ") : kept
+  // Inside an accordion the persona's name is the h3, so its sections start at h4.
+  return demote ? kept.replace(/^(#{2,4}) /gm, "##$1 ") : kept
 }
 
 /** What the maker taught, as Vita reads it: the product's sections, each persona, the brand's knobs. */
@@ -94,19 +94,23 @@ const family = (v = "") => (v.startsWith("var(") ? "Same as text" : v.split(",")
 
 /** The knobs vita-theming sets, as written in theme.css, each beside a live sample of what it changed. */
 function BrandSheet({ css }: { css: string }) {
-  const k = Object.fromEntries([...css.matchAll(/--vita-([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]))
+  // One knob a line, comments out, so a value missing its `;` can't run into the next one.
+  const k: Record<string, string> = Object.fromEntries([...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/--vita-([\w-]+)\s*:\s*([^;\n]+)/g)].map(([, name, value]) => [name, value.trim()]))
+  // A knob theme.css leaves out keeps Vita's default.
+  const set = (...parts: [string, string?][]) => parts.filter(([name]) => k[name]).map(([name, label]) => (label ? `${label} ${k[name]}` : k[name])).join(" · ") || "Vita's default"
+  const face = (name: string) => (k[name] ? family(k[name]) : "Vita's default")
   const swatch = (cls: string) => <span aria-hidden className={cn("block size-4 rounded-full", cls)} />
   const sample = (cls: string) => <span aria-hidden className={cn("text-body leading-none", cls)}>Aa</span>
   const rows: { id: string; look?: React.ReactNode; knob: string; value: string }[] = [
-    { id: "brand", look: swatch("bg-primary"), knob: "Brand colour", value: `hue ${k["brand-hue"]} · chroma ${k["brand-chroma"]}` },
-    { id: "greys", look: swatch("bg-muted-foreground"), knob: "Greys", value: `hue ${k["neutral-hue"]} · chroma ${k["neutral-chroma"]} · warmth ${k.warmth}` },
-    { id: "radius", look: <span aria-hidden className="block size-4 rounded-sm border-2 border-primary bg-primary-subtle" />, knob: "Corners", value: k.radius },
-    { id: "density", knob: "Density", value: k.density },
-    { id: "sans", look: sample("font-sans"), knob: "Text typeface", value: family(k["font-sans"]) },
-    { id: "display", look: sample("font-display font-semibold"), knob: "Heading typeface", value: family(k["font-display"]) },
-    { id: "mono", look: sample("font-mono"), knob: "Code typeface", value: family(k["font-mono"]) },
-    { id: "type", knob: "Text size", value: `${k["type-base"]} · scale ${k["type-ratio"]}` },
-    { id: "motion", knob: "Motion", value: k["motion-scale"] },
+    { id: "brand", look: swatch("bg-primary"), knob: "Brand colour", value: set(["brand-hue", "hue"], ["brand-chroma", "chroma"], ["brand-lightness", "lightness"]) },
+    { id: "greys", look: swatch("bg-muted-foreground"), knob: "Greys", value: set(["neutral-hue", "hue"], ["neutral-chroma", "chroma"], ["warmth", "warmth"]) },
+    { id: "radius", look: <span aria-hidden className="block size-4 rounded-sm border-2 border-primary bg-primary-subtle" />, knob: "Corners", value: set(["radius"]) },
+    { id: "density", knob: "Density", value: set(["density"]) },
+    { id: "sans", look: sample("font-sans"), knob: "Text typeface", value: face("font-sans") },
+    { id: "display", look: sample("font-display font-semibold"), knob: "Heading typeface", value: face("font-display") },
+    { id: "mono", look: sample("font-mono"), knob: "Code typeface", value: face("font-mono") },
+    { id: "type", knob: "Text size", value: set(["type-base"], ["type-ratio", "scale"]) },
+    { id: "motion", knob: "Motion", value: set(["motion-scale"]) },
   ]
   return (
     <div className="max-w-full overflow-x-auto rounded-lg bg-layer-1 px-2">

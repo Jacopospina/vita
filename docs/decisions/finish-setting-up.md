@@ -10,7 +10,7 @@ related: [content, theming, installation, skills]
 ## Decision
 
 - **Three parts count.** Your product, your users and your brand, taught in `vita/product.md`, `vita/personae/` and `theme.css`. A part counts as taught once it's filled in, with no `vita:unset` line left.
-- **One row gathers them.** "Finish setting up Vita" sits alone at the top of the docs menu, with no icon and a red count of what's left before its ›, as in a phone's settings. It opens those parts in place, and leaves once all three are taught.
+- **One row gathers them.** "Finish setting up Vita" sits alone at the top of the docs menu, with no icon and a red count of what's left at its end, as in a phone's settings. It opens those parts in place, and leaves once all three are taught.
 - **Each part has its own page.** It says what Vita learns and how, so the menu stays on what's left. Once taught, it shows what Vita learned: the product, each persona, the brand's knobs.
 - **Notes hand over the words.** Every setup note has Copy prompt, which copies what to ask an agent and says "Copied" in its button.
 - **Agents say it too.** Before writing UI, an agent tells the maker which parts it doesn't know yet, and the skill that teaches each.
