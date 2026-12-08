@@ -24,11 +24,11 @@ avoid_when:
 |---|---|---|
 | Surfaces | `background` · `layer-1..3` · `raised` · `field` · `inverse` · `overlay` | Each nesting steps one layer. Floating things use `raised`. Fields are white at low opacity (55% light, 6% dark), so the surface beneath shows through. |
 | Text | `foreground` · `muted-foreground` · `helper` · `placeholder` · `disabled-foreground` | Two text levels per region at most. |
-| Interactive | `primary` (+ `-hover` `-active` `-foreground` `-subtle`) · `secondary` (a faint primary wash with primary text) · `link` · `focus` | Brand color means "you can act here". |
+| Interactive | `primary` (+ `-hover` `-active` `-foreground` `-subtle`) · `secondary` (a faint primary wash with primary text) · `link` · `focus` | Brand color means "you can act here". Its label, `primary-foreground`, is white, or black on a light brand. |
 | State | `hover` · `active` · `selected` · `selected-foreground` | Translucent washes that work on any layer. |
 | Divider | `divider` | The alt border for lines inside a container (row separators, inner dividers). Softer than `border`, translucent so it works on any layer; firmer in increased contrast. |
 | Icon surface | `icon-surface` · `icon-surface-solid` | The IconPlaceholder tile. `icon-surface` (tint) is a faint dark wash (5% black) for white surfaces; `icon-surface-solid` is a white tile for grey list groups. Both are faint lifts in dark mode. |
-| Support | `success` · `warning` · `error` · `info` (+ `-subtle`, `-foreground`) | Status only. Text on tints uses `-foreground`. |
+| Support | `success` · `warning` · `error` · `info` (+ `-subtle`, `-foreground`) · `on-color` | Status only. Text on tints uses `-foreground`; text on a solid fill uses `on-color`, white whatever the brand. |
 | Lines | `border-subtle` · `border` · `border-field` · `border-strong` | Fields use `border-field`: soft at rest, `border-strong` on hover, the focus ring on focus. Increased contrast restores a ≥ 3:1 field border. |
 | AI | `ai-foam` · `ai-shallow` · `ai-water` · `ai-deep` · `ai-foreground` · `ai-spectrum` · `ai-subtle` · `text-ai` | Sofia's water, one lagoon read by depth (`docs/decisions/sofia-is-water.md`): the edge over white sand, a hand's depth, the turquoise, the blue where the floor drops. `ai-spectrum` is the ring (edge to deep and back) for the AI outline; `text-ai` paints the words that say AI made something ("Drafted by …") in `ai-foreground`, the deep water dark enough to read. Only for AI provenance. |
 
@@ -63,6 +63,7 @@ One map from meaning to colour and glyph, used by every status surface (`registr
 - **Increased contrast is automatic.** When the OS asks for more contrast, Vita switches to the high-contrast variants (blue 7.6:1).
 - **Force it per product.** Set `data-vita-contrast="high"` on `<html>` for regulated or accessibility-critical products.
 - **Text on tints always passes.** Every `-foreground` token uses the high-contrast variant.
+- **Labels follow the brand.** `primary-foreground` stays white until white drops under APCA Lc 45, then turns black. APCA, because WCAG 2's ratio would turn Vita's blue and most oranges black, though white reads better on them.
 
 ## Material
 

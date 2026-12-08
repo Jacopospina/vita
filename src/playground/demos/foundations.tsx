@@ -44,7 +44,7 @@ function PaletteGrid() {
                   className="relative flex h-12 items-end justify-center pb-1"
                   style={{ ["--p" as string]: `var(--vita-palette-${name}-${st})`, background: "var(--p)" }}
                 >
-                  {st === 500 && <span className={cn("text-caption font-semibold", name === "yellow" || name === "mint" ? "text-foreground" : "text-primary-foreground")}>●</span>}
+                  {st === 500 && <span className={cn("text-caption font-semibold", name === "yellow" || name === "mint" ? "text-foreground" : "text-on-color")}>●</span>}
                 </div>
               )),
             )}
@@ -87,20 +87,20 @@ const colorGroups: { title: string; tokens: { name: string; cls: string; fg?: st
       { name: "primary-active", cls: "bg-primary-active", fg: "text-primary-foreground" },
       { name: "primary-subtle", cls: "bg-primary-subtle", fg: "text-selected-foreground" },
       { name: "secondary", cls: "bg-secondary" },
-      { name: "link", cls: "bg-link", fg: "text-primary-foreground" },
+      { name: "link", cls: "bg-link", fg: "text-on-color" },
       { name: "focus", cls: "bg-focus", fg: "text-focus-inset" },
     ],
   },
   {
     title: "Support",
     tokens: [
-      { name: "success", cls: "bg-success", fg: "text-primary-foreground" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
+      { name: "success", cls: "bg-success", fg: "text-on-color" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
       { name: "success-subtle", cls: "bg-success-subtle", fg: "text-success-foreground" },
       { name: "warning", cls: "bg-warning", fg: "text-foreground" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
       { name: "warning-subtle", cls: "bg-warning-subtle", fg: "text-warning-foreground" },
-      { name: "error", cls: "bg-error", fg: "text-primary-foreground" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
+      { name: "error", cls: "bg-error", fg: "text-on-color" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
       { name: "error-subtle", cls: "bg-error-subtle", fg: "text-error-foreground" },
-      { name: "info", cls: "bg-info", fg: "text-primary-foreground" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
+      { name: "info", cls: "bg-info", fg: "text-on-color" }, // vita-allow status-decoration: swatch documenting the token itself, approved by @jacopo
       { name: "info-subtle", cls: "bg-info-subtle", fg: "text-info-foreground" },
     ],
   },

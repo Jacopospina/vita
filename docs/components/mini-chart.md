@@ -45,10 +45,12 @@ related: [kpi, progress-bar, status-indicator]
 
 ## MiniColor as a control
 
-Give `MiniColor` handlers and it becomes the control it draws. The theme panel uses it: the middle switches light and dark, the wheel sets the brand hue, the outer ring how warm or cool the greys are.
+Give `MiniColor` handlers and it becomes the control it draws. The theme panel uses it: the middle switches light and dark, the wheel sets the brand hue, and the outer ring's halves its saturation and lightness.
 
 - **Press the middle.** `onPress`, with `pressLabel` and `pressed`; `center` takes a `SwapIcon` that changes with the state.
 - **Turn a ring.** Drag or click the wheel (`onHueChange`) or the outer arc (`onBrightnessChange`); a knob follows the pointer at once.
+- **Split the ring.** `split` turns the outer arc into two halves, `left` and `right`, each rising from the bottom with its own colours and knob. The knobs read in HSL order: hue, left, right.
+- **Flag the gap.** `flag` puts an icon in the gap below the halves, for a choice that needs a look.
 - **From the keyboard.** Each knob is a slider: arrows move a step, Shift or Page keys ten, Home and End jump to the ends; the hue wraps.
 - **Words for values.** `describe` names a value for screen readers ("Tide", "Warm").
 - **A thumb can still scroll.** Vertical drags scroll the page; sideways drags and taps turn the rings.

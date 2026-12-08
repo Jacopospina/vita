@@ -58,6 +58,7 @@
   --color-primary-hover: var(--vita-primary-hover);
   --color-primary-active: var(--vita-primary-active);
   --color-primary-foreground: var(--vita-primary-foreground);
+  --color-on-color: var(--vita-on-color);
   --color-primary-subtle: var(--vita-primary-subtle);
   --color-secondary: var(--vita-secondary);
   --color-secondary-hover: var(--vita-secondary-hover);

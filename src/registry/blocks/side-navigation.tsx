@@ -259,7 +259,7 @@ function AccountMenu({ account, theme, onThemeChange, onAccount, onLogOut }: {
             <>
               <Separator className="mx-2.5 my-1.5 w-auto bg-divider" />
               <PopoverClose asChild>
-                <button type="button" onClick={onLogOut} className={cn(item, "text-error-foreground [--vita-ring:var(--vita-error)] hover:bg-error hover:text-primary-foreground")}>
+                <button type="button" onClick={onLogOut} className={cn(item, "text-error-foreground [--vita-ring:var(--vita-error)] hover:bg-error hover:text-on-color")}>
                   <Icon as={Logout} />
                   Log out
                 </button>

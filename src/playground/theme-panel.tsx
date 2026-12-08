@@ -9,15 +9,19 @@ import { Separator } from "@/registry/ui/separator"
 import { swapAppearance, syncWarmth, withoutTransitions } from "@/registry/lib/appearance"
 import type { useWeatherTint } from "@/registry/hooks/use-weather-tint"
 import { RightPanel } from "@/registry/ui/ui-shell"
-import { MiniColor, MiniGlow, temperatureStops } from "@/registry/ui/mini-chart"
+import { MiniColor, MiniGlow } from "@/registry/ui/mini-chart"
 import { Label } from "@/registry/ui/form"
-import { SwapIcon } from "@/registry/ui/icon"
-import { Moon, Sun, PartlyCloudy } from "@/registry/icons"
+import { Icon, SwapIcon } from "@/registry/ui/icon"
+import { Tooltip } from "@/registry/ui/tooltip"
+import { cn } from "@/registry/lib/utils"
+import { Moon, Sun, PartlyCloudy, AccessibilityColorFilled } from "@/registry/icons"
+import { brandContrast, LIGHTNESS, maxChroma } from "./brand-colour"
 
 /** Live editor for the theme.css knobs. Writes CSS custom properties on <html>. */
 const knobs = [
   { key: "--vita-brand-hue", label: "Brand hue", min: 0, max: 360, step: 0.1, def: 257.4, unit: "" },
   { key: "--vita-brand-chroma", label: "Brand chroma", min: 0, max: 0.3, step: 0.001, def: 0.218, unit: "" },
+  { key: "--vita-brand-lightness", label: "Brand lightness", min: LIGHTNESS.min, max: LIGHTNESS.max, step: 0.001, def: 0.603, unit: "" },
   { key: "--vita-neutral-hue", label: "Neutral hue", min: 0, max: 360, step: 1, def: 286, unit: "" },
   { key: "--vita-neutral-chroma", label: "Neutral tint", min: 0, max: 0.03, step: 0.001, def: 0, unit: "" },
   { key: "--vita-warmth", label: "Warmth", min: -1, max: 1, step: 0.01, def: 0, unit: "" },
@@ -46,7 +50,7 @@ const brandColors = [
   { value: "gray", label: "Charcoal", hue: 286.2, chroma: 0.02 },
 ]
 
-/** Grey tints by name: which grey the interface is made of. How warm the screen is, is the dial's outer ring. */
+/** Grey tints by name: which grey the interface is made of. */
 const greyTints = [
   { value: "neutral", label: "Stone", hue: 286, chroma: 0 },
   { value: "cool", label: "Mist", hue: 250, chroma: 0.012 },
@@ -57,6 +61,9 @@ const greyTints = [
 
 /** The brand colour a hue is closest to, by name ("Tide"), for screen readers. */
 const hueName = (deg: number) => brandColors.filter((c) => c.value !== "gray" && c.value !== "brown").reduce((a, b) => (Math.abs(((b.hue - deg + 540) % 360) - 180) < Math.abs(((a.hue - deg + 540) % 360) - 180) ? b : a)).label
+
+// vita-allow raw-color: the dial previews brand colours the tokens don't hold yet
+const swatch = (l: number, c: number, h: number) => `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`
 
 /* Form follows function: every option shows what it does. */
 const radii = [
@@ -169,14 +176,48 @@ export function ThemePanel({ open, onOpenChange, weather, dark, onDarkChange }: 
     window.setTimeout(() => setCopied(false), 1500)
   }
 
-  // Which grey (a swatch); how warm the screen is (the dial's outer ring, 0 cool to 1 warm). Stone, neutral, by default.
+  // Which grey (a swatch). Stone, neutral, by default.
   const [grey, setGrey] = React.useState("neutral")
-  const temperature = (values["--vita-warmth"] + 1) / 2
   const pickGrey = (g: string) => {
     setGrey(g)
     const c = greyTints.find((x) => x.value === g) ?? greyTints[0]
     setValues((s) => ({ ...s, "--vita-neutral-hue": c.hue, "--vita-neutral-chroma": c.chroma }))
   }
+
+  // The brand colour as HSL: hue on the wheel, saturation and lightness on the outer ring's halves. Saturation is a
+  // share of the most vivid colour at that hue and lightness, so it holds while either moves; the knobs keep chroma.
+  const brandH = values["--vita-brand-hue"]
+  const brandL = values["--vita-brand-lightness"]
+  const brandC = values["--vita-brand-chroma"]
+  // The saturation the dial last set, kept with the chroma it gave: read back from the chroma alone, it would drift
+  // with rounding as the hue or lightness moves. Any other change to the chroma (a reset, an undo) reads it afresh.
+  const [held, setHeld] = React.useState<{ c: number; s: number } | null>(null)
+  const saturation = held?.c === brandC ? held.s : Math.min(brandC / maxChroma(brandL, brandH), 1)
+  // Whether the low-contrast tooltip is open. It closes with the icon, even with the pointer resting where it was.
+  const [tip, setTip] = React.useState(false)
+  const setBrand = (next: { h?: number; s?: number; l?: number }) => {
+    const h = Math.round((next.h ?? brandH) * 10) / 10
+    const l = Math.round((next.l ?? brandL) * 1000) / 1000
+    const s = next.s ?? saturation
+    const c = Math.round(s * maxChroma(l, h) * 10000) / 10000
+    const reads = brandContrast(l, c, h)
+    if (reads.page >= 30) setTip(false)
+    setHeld({ c, s })
+    setValues((v) => ({ ...v, "--vita-brand-hue": h, "--vita-brand-lightness": l, "--vita-brand-chroma": c }))
+  }
+  const span = LIGHTNESS.max - LIGHTNESS.min
+  // Each half shows what it would pick: grey to vivid at this lightness, dark to light at this saturation.
+  const vividness = [0, 0.5, 1].map((s) => swatch(brandL, s * maxChroma(brandL, brandH), brandH))
+  const lightness = Array.from({ length: 8 }, (_, i) => LIGHTNESS.min + (i / 7) * span).map((l) => swatch(l, saturation * maxChroma(l, brandH), brandH))
+
+  // Labels on the brand stay white while they read and turn black past that, so they always read. What can still fail
+  // is a light brand on the light page, where icons, borders and fills sit: under APCA Lc 30, the gap shows the icon.
+  // Rounded down, so 29.7 never reads as a passing 30. Dark mode lifts a dark brand until it shows on black.
+  const page = brandContrast(brandL, brandC, brandH).page
+  const faint = page < 30
+  const warning = faint ? `Low contrast with the page in light mode: APCA Lc ${Math.floor(page)}, under 30` : null
+  const flagged = faint ? ", low contrast" : ""
+  const percent = (v: number) => `${Math.round(v * 100)}%${flagged}`
 
   return (
     // The reset lives in the panel's footer, so it stays in reach however far the knobs scroll.
@@ -189,26 +230,41 @@ export function ThemePanel({ open, onOpenChange, weather, dark, onDarkChange }: 
       </>
     }>
     <Stack gap="md">
-      {/* The theme at a glance, and in one hand: the middle switches light and dark, the wheel sets the brand hue,
-          the outer ring how warm or cool the greys are. */}
+      {/* The theme at a glance, and in one hand: the middle switches light and dark, and the brand colour is HSL,
+          the hue on the wheel, saturation on the left half of the outer ring and lightness on the right. */}
       <Stack gap="xs" align="center">
         <MiniColor
           size="lg"
           label="Theme"
-          hue={values["--vita-brand-hue"] / 360}
-          brightness={temperature}
-          outer={temperatureStops}
+          hue={brandH / 360}
           center={<SwapIcon as={dark ? Moon : Sun} />}
           onPress={() => onDarkChange(!dark)}
           pressLabel="Dark theme"
           pressed={dark}
           hueLabel="Brand colour"
-          brightnessLabel="Warmth"
-          describe={{ hue: (h) => hueName(h * 360), brightness: (v) => (v < 0.45 ? "Cool" : v > 0.55 ? "Warm" : "Neutral") }}
-          onHueChange={(h) => setValues((s) => ({ ...s, "--vita-brand-hue": Math.round(h * 3600) / 10, "--vita-brand-chroma": s["--vita-brand-chroma"] < 0.05 ? 0.2 : s["--vita-brand-chroma"] }))}
-          onBrightnessChange={(v) => setValues((s) => ({ ...s, "--vita-warmth": Math.round((v * 2 - 1) * 100) / 100 }))}
+          describe={{ hue: (h) => hueName(h * 360) }}
+          onHueChange={(h) => setBrand({ h: h * 360 })}
+          split={{
+            left: { label: "Saturation", value: saturation, stops: vividness, describe: percent, onChange: (s) => setBrand({ s }) },
+            // Read as the colour's own lightness (53%), not the knob's place on the arc.
+            right: { label: "Lightness", value: (brandL - LIGHTNESS.min) / span, stops: lightness, describe: (v) => percent(LIGHTNESS.min + v * span), onChange: (v) => setBrand({ l: LIGHTNESS.min + v * span }) },
+          }}
+          flag={
+            // Icon only, and only while it fails; it fades in and out with the choice.
+            <Tooltip content={warning ?? "Low contrast"} open={tip && !!warning} onOpenChange={setTip}>
+              <span
+                role="img"
+                aria-label="Low contrast"
+                aria-hidden={faint ? undefined : true}
+                tabIndex={faint ? 0 : -1}
+                className={cn("flex size-full items-center justify-center rounded-full text-warning-foreground focus-ring duration-moderate-02 ease-productive", !faint && "pointer-events-none scale-50 opacity-0")}
+              >
+                <Icon as={AccessibilityColorFilled} className="size-full" />
+              </span>
+            </Tooltip>
+          }
         />
-        <Text variant="caption" tone="muted" className="text-center">Middle: light or dark. Colour ring: brand. Outer ring: the screen's colour temperature, cooler to warmer.</Text>
+        <Text variant="caption" tone="muted" className="text-center">Middle: light or dark. Ring: brand hue. Left arc: saturation. Right arc: lightness.</Text>
       </Stack>
       {/* Whether the screen follows the weather: a toggle, centred under the dial. */}
       <Stack gap="2xs" align="center">

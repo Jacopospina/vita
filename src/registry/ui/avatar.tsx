@@ -43,7 +43,7 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
       role="img"
       aria-label={name}
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold text-primary-foreground select-none",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold text-on-color select-none",
         // The fallback: a soft, muted blue gradient, mixed only from Vita palette tokens (no raw colour):
         // a pale mist at the top (20% blue-600 in gray-100), a dusk lavender at the bottom (45% indigo-700 in gray-200).
         "bg-linear-to-b from-[color-mix(in_oklab,var(--vita-palette-blue-600)_20%,var(--vita-palette-gray-100))] to-[color-mix(in_oklab,var(--vita-palette-indigo-700)_45%,var(--vita-palette-gray-200))]",

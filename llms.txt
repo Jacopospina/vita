@@ -321,6 +321,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 
 ## Decisions
 
+- [Brand dial](docs/decisions/brand-dial.md): The theme panel's dial picks the brand colour as HSL. The wheel sets the hue, the outer ring's halves its saturation and lightness; labels on the brand stay white until white stops reading, and an icon says when the brand is too faint on the page.
 - [Buttons](docs/decisions/buttons.md): One primary per page, dialog or side panel; the secondary is a faint primary wash with primary text; xl is rounder.
 - [Components and patterns](docs/decisions/components-and-patterns.md): A component is one building block with one job. A pattern is made of several components, arranged to do a task. Patterns never become components.
 - [Cursors say the interaction](docs/decisions/cursors.md): The pointer changes with what is under it, so people know before they click whether a thing opens, selects, types, drags or is unavailable.
@@ -337,4 +338,4 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Touch adapts by itself](docs/decisions/touch.md): When a finger is the pointer, Vita grows its targets and hit areas, keeps its type proportionate, lightens its glass and switches the thinking orb to a filter-free renderer, without a knob and without a product doing anything.
 - [Weather light](docs/decisions/weather-light.md): The weather is the light of the day outside, not a tint. The eye adapts to most of it, so whites only lean, colours keep their hue and the darks carry the day.
 - [Weather tint](docs/decisions/weather-tint.md): Floating layers lean cold or warm with the weather outside, Dynamic by default, or fixed Neutral, Cold or Warm.
-- [White point](docs/decisions/white-point.md): Warmth is the screen's white point, one tint multiplied over everything, so colours keep their hue. The dial and the weather both set it.
+- [White point](docs/decisions/white-point.md): Warmth is the screen's white point, one tint multiplied over everything, so colours keep their hue. The theme and the weather both set it.

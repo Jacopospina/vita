@@ -1,6 +1,6 @@
 ---
 title: White point
-summary: Warmth is the screen's white point, one tint multiplied over everything, so colours keep their hue. The dial and the weather both set it.
+summary: Warmth is the screen's white point, one tint multiplied over everything, so colours keep their hue. The theme and the weather both set it.
 status: accepted
 date: 2026-10-05
 decided_by: Jacopo
@@ -32,3 +32,7 @@ related: [theming, material, weather-tint, weather-light]
 ## Revision, 2026-12-08: the weather is light
 
 - **The weather no longer adds a lean to the dial.** It brings the day's light instead (see *Weather light*): a fifth of it reaches the white point, the rest shows in the darks (dark mode) and, on cold days, in quieter colours. The dial's warmth is unchanged.
+
+## Revision, 2026-12-08: warmth leaves the dial
+
+- **The dial no longer sets warmth.** Its outer ring holds the brand's saturation and lightness now (see *Brand dial*). `--vita-warmth` stays a theme.css knob.

@@ -44,10 +44,10 @@ export interface MenuItemProps extends React.ComponentProps<typeof MenuPrimitive
 
 export function MenuItem({ icon, shortcut, danger, className, children, ...props }: MenuItemProps) {
   return (
-    <MenuPrimitive.Item className={cn(itemClasses, danger && "text-error-foreground data-[highlighted]:bg-error data-[highlighted]:text-primary-foreground", className)} {...props}>
+    <MenuPrimitive.Item className={cn(itemClasses, danger && "text-error-foreground data-[highlighted]:bg-error data-[highlighted]:text-on-color", className)} {...props}>
       {icon && <Icon as={icon} />}
       <span className="flex-1 truncate">{children}</span>
-      {shortcut && <kbd className="font-sans text-caption text-helper group-data-[highlighted]/mi:text-primary-foreground/80">{shortcut}</kbd>}
+      {shortcut && <kbd className={cn("font-sans text-caption text-helper", danger ? "group-data-[highlighted]/mi:text-on-color/80" : "group-data-[highlighted]/mi:text-primary-foreground/80")}>{shortcut}</kbd>}
     </MenuPrimitive.Item>
   )
 }
@@ -107,7 +107,7 @@ export function ContextMenuContent({ className, ...props }: React.ComponentProps
 }
 export function ContextMenuItem({ icon, danger, className, children, ...props }: React.ComponentProps<typeof ContextPrimitive.Item> & { icon?: IconType; danger?: boolean }) {
   return (
-    <ContextPrimitive.Item className={cn(itemClasses, danger && "text-error-foreground data-[highlighted]:bg-error data-[highlighted]:text-primary-foreground", className)} {...props}>
+    <ContextPrimitive.Item className={cn(itemClasses, danger && "text-error-foreground data-[highlighted]:bg-error data-[highlighted]:text-on-color", className)} {...props}>
       {icon && <Icon as={icon} />}
       {children}
     </ContextPrimitive.Item>

@@ -368,7 +368,7 @@ export function MiniMedia({ label, size, cover, progress, badge, badgeTone = "su
     >
       <span className="absolute inset-[12cqw] overflow-hidden rounded-full [&>*]:size-full [&>*]:object-cover">{cover}</span>
       {badge && (
-        <span className={cn("absolute bottom-[14cqw] flex size-[24cqw] items-center justify-center rounded-full border-[2cqw] border-layer-2 text-primary-foreground")} style={{ backgroundColor: toneVar[badgeTone] }}>
+        <span className={cn("absolute bottom-[14cqw] flex size-[24cqw] items-center justify-center rounded-full border-[2cqw] border-layer-2", badgeTone === "primary" ? "text-primary-foreground" : "text-on-color")} style={{ backgroundColor: toneVar[badgeTone] }}>
           <Icon as={badge} className="size-[13cqw]" />
         </span>
       )}
@@ -452,7 +452,26 @@ export const temperatureStops = ["var(--vita-palette-cyan-500)", "var(--vita-pal
 
 const OUTER = { r: 46, a0: -160, a1: 160 }
 const INNER = { r: 34 }
+/** The outer ring split in two: each half rises from its foot, 160° either side of 12 o'clock, to its head at 8°. */
+const SPLIT = { r: 46, foot: 160, head: 8 }
+const SPAN = SPLIT.foot - SPLIT.head
+/** The rings a pointer or a key can turn. */
+type Ring = "hue" | "outer" | "left" | "right"
 const turn = (a: number) => ((a % 360) + 360) % 360
+/** Where a split half's knob sits: the left half rises clockwise, the right one counter-clockwise. */
+const rise = (side: "left" | "right", v: number) => (side === "left" ? -1 : 1) * (SPLIT.foot - clamp01(v) * SPAN)
+
+/** One half of a split outer ring: a level that rises from the bottom, with its own knob. */
+export interface DialArc {
+  /** 0 at the bottom, 1 at the top. */
+  value: number
+  /** Its colours, bottom to top. */
+  stops: string[]
+  label: string
+  onChange?: (value: number) => void
+  /** Words for a value, read by screen readers ("62%"). */
+  describe?: (value: number) => string
+}
 
 /** A knob as an element: a full-size layer turned to the value, the dot at its top. Focusable when it's a slider. */
 function DialKnob({ r, angle, radius, dragging, slider }: {
@@ -495,16 +514,21 @@ function DialKnob({ r, angle, radius, dragging, slider }: {
 /**
  * Colour: a hue on the inner wheel and a level on the outer arc (a light's brightness), the icon in the middle.
  * Give it handlers and it becomes the control: drag or click either ring, use the arrow keys on its knobs, and
- * press the middle (`onPress`). The theme panel uses it: the middle switches light and dark, the wheel sets the
- * brand hue, the outer arc the temperature of the greys.
+ * press the middle (`onPress`). `split` turns the outer arc into two levels, left and right, and `flag` puts an icon
+ * in the gap below them. The theme panel uses it: the middle switches light and dark, the wheel sets the brand hue,
+ * the halves its saturation and lightness, and the flag says when white text on it is hard to read.
  */
-export function MiniColor({ label, size, hue, brightness, icon, center, outer = brightnessStops, onHueChange, onBrightnessChange, onPress, pressLabel, pressed, hueLabel = "Hue", brightnessLabel = "Brightness", describe }: {
+export function MiniColor({ label, size, hue, brightness = 0, icon, center, outer = brightnessStops, split, flag, onHueChange, onBrightnessChange, onPress, pressLabel, pressed, hueLabel = "Hue", brightnessLabel = "Brightness", describe }: {
   label: string
   size?: Size
   /** 0 to 1 around the wheel (0 and 1 are the same red). */
   hue: number
   /** 0 to 1 along the outer arc. */
-  brightness: number
+  brightness?: number
+  /** The outer ring as two halves, each rising from the bottom, instead of one arc. */
+  split?: { left: DialArc; right: DialArc }
+  /** What the gap at the bottom shows: an icon when the choice needs a look. */
+  flag?: React.ReactNode
   icon?: IconType
   /** Instead of an icon: what the middle shows (a SwapIcon that changes with the state). */
   center?: React.ReactNode
@@ -521,9 +545,9 @@ export function MiniColor({ label, size, hue, brightness, icon, center, outer = 
   /** Words for a value, read by screen readers ("Warm", "Blue"). */
   describe?: { hue?: (h: number) => string; brightness?: (v: number) => string }
 }) {
-  const live = !!(onHueChange || onBrightnessChange || onPress)
+  const live = !!(onHueChange || onBrightnessChange || onPress || split?.left.onChange || split?.right.onChange)
   const ref = React.useRef<HTMLDivElement>(null)
-  const [drag, setDrag] = React.useState<"hue" | "outer" | null>(null)
+  const [drag, setDrag] = React.useState<Ring | null>(null)
   const h = turn(hue * 360) / 360
   const b = clamp01(brightness)
 
@@ -534,14 +558,20 @@ export function MiniColor({ label, size, hue, brightness, icon, center, outer = 
     const y = ((e.clientY - box.top) / box.height) * 100 - 50
     return { r: Math.hypot(x, y), a: (Math.atan2(x, -y) * 180) / Math.PI }
   }
-  const apply = (ring: "hue" | "outer", a: number) => {
+  const apply = (ring: Ring, a: number) => {
     if (ring === "hue") onHueChange?.(turn(a) / 360)
-    else onBrightnessChange?.(clamp01((a - OUTER.a0) / (OUTER.a1 - OUTER.a0)))
+    else if (ring === "outer") onBrightnessChange?.(clamp01((a - OUTER.a0) / (OUTER.a1 - OUTER.a0)))
+    // A half reads only its own side: past the bottom is its foot, past the top its head.
+    else if (ring === "left") split?.left.onChange?.(clamp01((SPLIT.foot + (a > 90 ? a - 360 : a)) / SPAN))
+    else split?.right.onChange?.(clamp01((SPLIT.foot - (a < -90 ? a + 360 : a)) / SPAN))
   }
   const down = (e: React.PointerEvent) => {
     const { r, a } = read(e)
     // The middle is its own button; the rest of the face belongs to the ring under the pointer.
-    const ring = r >= 40.5 && onBrightnessChange ? "outer" : r >= 29 && r < 40.5 && onHueChange ? "hue" : null
+    const half = a < 0 ? "left" : "right"
+    const ring: Ring | null =
+      r >= 40.5 ? (split ? (split[half].onChange ? half : null) : onBrightnessChange ? "outer" : null)
+      : r >= 29 && onHueChange ? "hue" : null
     if (!ring) return
     e.currentTarget.setPointerCapture(e.pointerId)
     setDrag(ring)
@@ -550,8 +580,8 @@ export function MiniColor({ label, size, hue, brightness, icon, center, outer = 
   const move = (e: React.PointerEvent) => { if (drag) apply(drag, read(e).a) }
   const up = () => setDrag(null)
 
-  const keys = (ring: "hue" | "outer") => (e: React.KeyboardEvent) => {
-    const now = ring === "hue" ? h : b
+  const keys = (ring: Ring) => (e: React.KeyboardEvent) => {
+    const now = ring === "hue" ? h : ring === "outer" ? b : clamp01(split?.[ring].value ?? 0)
     const step = e.shiftKey || e.key.startsWith("Page") ? 0.1 : 1 / 72
     const next =
       e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "PageUp" ? now + step
@@ -560,36 +590,76 @@ export function MiniColor({ label, size, hue, brightness, icon, center, outer = 
     if (next === null) return
     e.preventDefault()
     if (ring === "hue") onHueChange?.(((next % 1) + 1) % 1)
-    else onBrightnessChange?.(clamp01(next))
+    else if (ring === "outer") onBrightnessChange?.(clamp01(next))
+    else split?.[ring].onChange?.(clamp01(next))
   }
 
+  // The right half is drawn top to bottom (arcs run clockwise), so its stops are read backwards. A hairline under
+  // each half keeps an end that nears the page's own colour (white in light mode, black in dark) in view.
+  const rim = split ? (
+    <>
+      <g fill="none" stroke="var(--vita-border)" strokeWidth={6.5} strokeLinecap="round">
+        <path d={arc(SPLIT.r, -SPLIT.foot, -SPLIT.head)} />
+        <path d={arc(SPLIT.r, SPLIT.head, SPLIT.foot)} />
+      </g>
+      <GradientArc r={SPLIT.r} a0={-SPLIT.foot} a1={-SPLIT.head} stops={split.left.stops} width={5} />
+      <GradientArc r={SPLIT.r} a0={SPLIT.head} a1={SPLIT.foot} stops={[...split.right.stops].reverse()} width={5} />
+    </>
+  ) : (
+    <GradientArc r={OUTER.r} a0={OUTER.a0} a1={OUTER.a1} stops={outer} width={5} />
+  )
   const art = (
     <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-      <GradientArc r={OUTER.r} a0={OUTER.a0} a1={OUTER.a1} stops={outer} width={5} />
+      {rim}
       <GradientArc r={INNER.r} a0={0} a1={360} stops={wheel} width={8} />
       <circle cx={50} cy={50} r={29} fill="var(--vita-layer-2)" />
     </svg>
   )
   const middle = center ?? (icon && <SwapIcon as={icon} className={cn(FILL, "size-[20cqw]")} />)
-  const knobs = (
+  // Below the halves, in the gap they leave: clear of both arcs and the wheel, inside the tile.
+  const flagged = flag && (
+    <span onPointerDown={(e) => e.stopPropagation()} className="absolute top-[94%] left-1/2 flex size-[11cqw] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+      {flag}
+    </span>
+  )
+  const hueKnob = (
+    <DialKnob r={INNER.r} angle={h * 360} radius={4} dragging={drag === "hue"}
+      slider={onHueChange && { label: hueLabel, value: h, text: describe?.hue?.(h) ?? `${Math.round(h * 360)} degrees`, onKey: keys("hue") }} />
+  )
+  // Split, the knobs read in HSL order: the hue, then the left and right halves.
+  const knobs = split ? (
+    <>
+      {hueKnob}
+      {(["left", "right"] as const).map((side) => {
+        const half = split[side]
+        const v = clamp01(half.value)
+        return (
+          <DialKnob key={side} r={SPLIT.r} angle={rise(side, v)} radius={3.6} dragging={drag === side}
+            slider={half.onChange && { label: half.label, value: v, text: half.describe?.(v) ?? `${Math.round(v * 100)}%`, onKey: keys(side) }} />
+        )
+      })}
+    </>
+  ) : (
     <>
       <DialKnob r={OUTER.r} angle={OUTER.a0 + b * (OUTER.a1 - OUTER.a0)} radius={3.6} dragging={drag === "outer"}
         slider={onBrightnessChange && { label: brightnessLabel, value: b, text: describe?.brightness?.(b) ?? `${Math.round(b * 100)}%`, onKey: keys("outer") }} />
-      <DialKnob r={INNER.r} angle={h * 360} radius={4} dragging={drag === "hue"}
-        slider={onHueChange && { label: hueLabel, value: h, text: describe?.hue?.(h) ?? `${Math.round(h * 360)} degrees`, onKey: keys("hue") }} />
+      {hueKnob}
     </>
   )
 
   if (!live) {
     return (
       <Frame label={label} size={size} art={<>
-        <GradientArc r={OUTER.r} a0={OUTER.a0} a1={OUTER.a1} stops={outer} width={5} />
-        <Knob r={OUTER.r} angle={OUTER.a0 + b * (OUTER.a1 - OUTER.a0)} radius={3.6} />
+        {rim}
+        {split
+          ? (["left", "right"] as const).map((side) => <Knob key={side} r={SPLIT.r} angle={rise(side, split[side].value)} radius={3.6} />)
+          : <Knob r={OUTER.r} angle={OUTER.a0 + b * (OUTER.a1 - OUTER.a0)} radius={3.6} />}
         <GradientArc r={INNER.r} a0={0} a1={360} stops={wheel} width={8} />
         <circle cx={50} cy={50} r={29} fill="var(--vita-layer-2)" />
         <Knob r={INNER.r} angle={h * 360} radius={4} />
       </>}>
         {middle}
+        {flagged}
       </Frame>
     )
   }
@@ -622,6 +692,7 @@ export function MiniColor({ label, size, hue, brightness, icon, center, outer = 
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">{middle}</span>
       )}
       {knobs}
+      {flagged}
     </div>
   )
 }

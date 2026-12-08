@@ -18,6 +18,7 @@ avoid_when:
 | Knob | Default | Changes |
 |---|---|---|
 | `--vita-brand-hue` / `-chroma` | `257.4` / `0.218` | Primary, links, focus, selection, AI gradient |
+| `--vita-brand-lightness` | `0.603` | The primary's lightness in light mode. Hover, labels, links, focus, selection and dark mode follow it, as far as reading allows |
 | `--vita-neutral-hue` / `-chroma` | `286` / `0` | The tint of every grey, surface and border. Pure grey by default; raise the chroma to tint |
 | `--vita-warmth` | `0` | The screen's white point, from `-1` (cool) to `1` (warm): one tint over everything, every colour keeps its hue |
 | `--vita-hue-success/warning/error/info` | `147 / 50 / 29 / 257` | Support colors (keep their meaning) |
@@ -40,7 +41,7 @@ avoid_when:
 1. **Product code never reads knobs.** It uses semantic utilities: `bg-primary`, `h-control-md`, `rounded-md`.
 2. **New semantic tokens are a system change.** Add them to `tokens.css` in light and dark, then document them in *Color*.
 3. **Support hues keep their meaning.** Shift them ±15°, never swap them.
-4. **Check contrast after color changes.** Yellow and lime brands (hue 85–120) usually fail with white text.
+4. **Check contrast after color changes.** Labels on the brand turn black on their own once white drops under APCA Lc 45 (yellow, lime, pastels). The theme panel's dial flags a brand too faint on the light page.
 
 > [!NOTE] Dark mode: add `.dark` or `data-theme="dark"` to any ancestor. Increased contrast: automatic, or `data-vita-contrast="high"`.
 

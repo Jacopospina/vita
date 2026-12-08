@@ -20,12 +20,15 @@ export interface TooltipProps {
   align?: "start" | "center" | "end"
   /** Opt-out for already-labelled elements when the tooltip would be redundant. */
   disabled?: boolean
+  /** Controlled, for a trigger that can fade away while the pointer rests on it: close it with the trigger. */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
-export function Tooltip({ content, children, side = "top", align = "center", disabled }: TooltipProps) {
+export function Tooltip({ content, children, side = "top", align = "center", disabled, open, onOpenChange }: TooltipProps) {
   if (disabled || !content) return children
   return (
-    <TooltipPrimitive.Root>
+    <TooltipPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content
