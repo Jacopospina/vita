@@ -195,9 +195,10 @@ function MotionDemo() {
   )
 }
 
-/** Three pages of Theo's Support triage agent, each with what it shows once its data is in. */
+/** Three pages of Theo's Support triage agent, each with what it shows once its data is in. Each recent line stays on
+ * one line on a phone, like its placeholder, so nothing shifts when it arrives. */
 const pages = {
-  Overview: { stats: [["Runs today", "128"], ["Handoffs", "42"], ["Resolved", "87%"]], recent: ["Refund for order 4821: resolved", "Plan change for Priya Shah: handed to Billing"] },
+  Overview: { stats: [["Runs today", "128"], ["Handoffs", "42"], ["Resolved", "87%"]], recent: ["Refund for order 4821: resolved", "Plan change: handed to Billing"] },
   Runs: { stats: [["Today", "128"], ["This week", "812"], ["Failed", "3"]], recent: ["09:41 Refund for order 4821", "09:12 Invoice INV-2207"] },
   Settings: { stats: [["Tools", "4"], ["Sources", "12"], ["Reviewers", "2"]], recent: ["Model: Theo Large", "Hands off to a person after 2 tries"] },
 } as const
