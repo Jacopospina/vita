@@ -176,7 +176,8 @@ export function App() {
             </div>
           </LeftPanel>
           )}
-          <ShellMain data-leaving={leaving || undefined}>
+          {/* Pages with nothing to tab to still scroll by keyboard: the page itself takes focus. */}
+          <ShellMain tabIndex={0} data-leaving={leaving || undefined} className="focus-ring-inset">
             {section === "guidelines" ? <GuidelinesPage /> : <DocPage key={`${section}/${slug}`} section={section} slug={slug} />}
           </ShellMain>
           <ThemePanel open={themeOpen} onOpenChange={setThemeOpen} weather={weather} dark={dark} onDarkChange={(d) => setDark(d)} />
