@@ -25,6 +25,7 @@ This product's UI is built **only** with the Vita design system. Vita is the pro
 - **Intent over input:** prefer `Composer` + an AI-prepared review to a long form, because reviewing what the AI prepared asks less of people than filling in fields.
 - **Nothing snaps:** keep transitions on, and use `AnimatedNumber` / `AnimatedText` for changing values and `morph()` for reorders, because the eye follows motion and loses what snaps.
 - **Done means `npm run vita:audit` reports 0 violations,** with typecheck and lint passing, because the audit catches the raw values and local components a read-through misses.
+- **Done also means `npx github:Jacopospina/vita visual` is clean on the pages you changed and you've opened its screenshots,** because the audit reads code and only a screenshot shows the page people see.
 
 ## When you finish UI work
 

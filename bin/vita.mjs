@@ -6,6 +6,7 @@
  *   npx github:Jacopospina/vita add button  add components (+ internal deps)
  *   npx github:Jacopospina/vita update      refresh system files; never touches theme.css or vita/ (your product files)
  *   npx github:Jacopospina/vita audit       run the design-system audit
+ *   npx github:Jacopospina/vita visual      screenshot your pages at desktop and phone width, and check layout and accessibility: [url] [page…]
  *   npx github:Jacopospina/vita list        list components
  *   npx github:Jacopospina/vita feedback    what agents noted Vita lacked, newest first: [dir…] [--since=YYYY-MM-DD]
  *
@@ -30,6 +31,7 @@ const cfg = {
   componentsAlias: flags.alias ?? existing.componentsAlias ?? "@/components/vita",
   taxonomy: existing.taxonomy ?? "vita/taxonomy.json",
   audit: existing.audit ?? { include: ["src"], exclude: [] },
+  visual: existing.visual,
 }
 cfg.audit.exclude = [...new Set([...(cfg.audit.exclude ?? []), cfg.componentsDir, cfg.stylesDir])]
 
@@ -264,6 +266,62 @@ Next:
     const script = fs.existsSync(path.join(CWD, ".vita/scripts/vita-audit.mjs")) ? path.join(CWD, ".vita/scripts/vita-audit.mjs") : path.join(PKG, "scripts/vita-audit.mjs")
     const r = spawnSync(process.execPath, [script, ...rest], { stdio: "inherit", cwd: CWD })
     process.exit(r.status ?? 1)
+  },
+  async visual() {
+    const { tools, launch, sizes, open, check } = await import("../scripts/visual-checks.mjs")
+    const fail = (m) => { log(`\n  ✗ ${m}\n`); process.exit(1) }
+    const isUrl = (a) => /^https?:\/\//.test(a)
+    const url = positional.find(isUrl) ?? cfg.visual?.url
+    const listed = positional.filter((a) => !isUrl(a))
+    const pages = [...new Set(listed.length ? listed : cfg.visual?.pages ?? ["/"])]
+    if (!url) fail(`usage: vita visual <dev server url> [page…]\n    or set "visual": { "url": "…", "pages": ["/", …] } in vita.config.json`)
+    const { chromium, axe, missing } = tools([CWD, PKG])
+    if (missing.length) fail(`vita visual needs ${missing.join(" and ")} to open your pages: run \`${pm()} -D ${missing.join(" ")}\``)
+    try {
+      await (await fetch(url, { signal: AbortSignal.timeout(10_000) })).body?.cancel()
+    } catch (e) {
+      // A server still compiling its first page is slow, not missing.
+      if (e.name !== "TimeoutError") fail(`nothing answers at ${url} (${e.cause?.code ?? e.cause?.message ?? e.message}): start your dev server first`)
+    }
+    const out = path.join(CWD, ".vita/visual")
+    fs.rmSync(out, { recursive: true, force: true })
+    fs.mkdirSync(out, { recursive: true })
+    // The folder ignores itself, so the product's own .gitignore is never edited.
+    fs.writeFileSync(path.join(out, ".gitignore"), "*\n")
+    const taken = new Set()
+    const nameOf = ({ pathname, search, hash }) => {
+      const base = (pathname + search + hash).replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "home"
+      let n = base
+      for (let i = 2; taken.has(n); i++) n = `${base}-${i}`
+      taken.add(n)
+      return n
+    }
+    log(`\nChecking ${pages.length} page(s) on ${url} at desktop and phone width`)
+    const browser = await launch(chromium).catch((e) => fail(e.message))
+    const contexts = {}
+    for (const [size, options] of Object.entries(sizes)) contexts[size] = await browser.newContext(options)
+    const problems = []
+    for (const p of pages) {
+      const target = new URL(p, url)
+      const name = nameOf(target)
+      for (const [size, context] of Object.entries(contexts)) {
+        const page = await context.newPage()
+        try {
+          const response = await open(page, target.href)
+          await page.screenshot({ path: path.join(out, `${name}.${size}.png`) })
+          if (response && response.status() >= 400) problems.push(`${p} ${size}: the server answered ${response.status()}`)
+          for (const problem of await check(page, axe)) problems.push(`${p} ${size}: ${problem}`)
+        } catch (e) {
+          problems.push(`${p} ${size}: couldn't be checked (${e.message.split("\n")[0]})`)
+        }
+        await page.close()
+        process.stdout.write(".")
+      }
+    }
+    await browser.close()
+    log(`\n\n  Screenshots → ${rel(out)}/<page>.desktop.png and <page>.phone.png: open each one and look.`)
+    if (problems.length) fail(`${problems.length} problem(s):\n    ${problems.join("\n    ")}`)
+    ok("layout and accessibility clean")
   },
   list() {
     allComponentIds().forEach((id) => log(`  ${id.replace(/^ui\//, "")}`))
