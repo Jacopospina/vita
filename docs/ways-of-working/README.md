@@ -48,3 +48,15 @@ Once the PR is open, the agent that built it starts a fresh one to review it.
 - **Fix what you're sure of.** Commit the fixes to the same branch.
 - **Flag the rest.** Add it under For Jacopo in the PR summary.
 - **Close the brief.** Your last commit deletes it; the PR keeps it.
+
+## Measuring a change
+
+The eval shows whether a change helps agents build better UI: a fixed set of Theo tasks in `evals/tasks/`, built by a headless agent with Vita's skills and scored the same way every time.
+
+- **Before and after.** Run `pnpm eval` before and after any change to a skill, a rule or the docs agents build from, and commit both runs with the PR.
+- **Run what the change touches.** `pnpm eval --skill vita-motion-design` runs only the tasks that exercise that skill; a change to shared rules runs them all.
+- **Lower is better.** Each task counts audit violations, type errors, lint errors and edits to Vita's own files, and `vita visual` problems and review findings once those exist.
+- **The report goes under Checked.** It compares each task with its last saved run in `evals/runs/`, and `pnpm eval --report` prints it again.
+- **One move isn't a trend.** Agents vary from run to run, so trust a change that holds across tasks, never one point on one task.
+- **Pinned and paid.** The model and effort are fixed in `scripts/eval.mjs`, and every task spends real tokens, so it runs on demand, never in `pnpm check` or CI.
+- **Theo starts clean.** `pnpm eval --dry` sets every task up without the agent, for free, and fails if Theo isn't clean after `vita init`.

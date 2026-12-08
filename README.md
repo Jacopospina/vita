@@ -115,4 +115,5 @@ scripts/         vita-audit · vita-rules · claude-hook · build-llms
 eslint/          vita ESLint plugin
 bin/vita.mjs   the CLI
 templates/       AGENTS block · product · persona · taxonomy
+evals/           tasks · theo · runs (saved scores)          (pnpm eval)
 ```

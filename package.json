@@ -19,6 +19,7 @@
     "changelog": "node scripts/build-changelog.mjs",
     "release": "node scripts/release.mjs",
     "visual": "node scripts/visual.mjs",
+    "eval": "node scripts/eval.mjs",
     "llms": "node scripts/build-llms.mjs",
     "test": "vitest run",
     "context": "node scripts/vita-context.mjs",

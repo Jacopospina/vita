@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-08-17-47-52",
+  "date": "2026-12-08T17:47:52.837Z",
+  "vita": {
+    "commit": "8f21be4",
+    "changed": [
+      "AGENTS.md",
+      "README.md",
+      "bin/vita.mjs",
+      "docs/ways-of-working/README.md",
+      "eslint.config.js",
+      "package.json",
+      "evals/",
+      "scripts/eval.mjs"
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "tasks": {
+    "ai-copy": {
+      "title": "AI copy",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": []
+      },
+      "filesChanged": 3,
+      "agent": {
+        "costUsd": 1,
+        "reviewCostUsd": 0,
+        "turns": 29,
+        "minutes": 4.8,
+        "denied": 1,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  }
+}
