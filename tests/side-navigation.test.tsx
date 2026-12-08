@@ -104,10 +104,12 @@ describe("SideNavigation", () => {
     expect(isShown(backRow())).toBe(true)
   })
 
-  it("shows a group of one page as a link under the group's name", () => {
-    render(<SideNavigation sections={sections} />)
-    expect(screen.getByRole("link", { name: "Help" }).getAttribute("href")).toBe("#docs")
-    expect(screen.queryByRole("button", { name: "Help" })).toBeNull()
+  it("shows a group of one page as a link under the group's name, marked while its page is open", () => {
+    render(<SideNavigation sections={sections} current="docs" />)
+    const help = screen.getByRole("link", { name: "Help" })
+    expect(help.getAttribute("href")).toBe("#docs")
+    expect(help.getAttribute("aria-current")).toBe("page")
+    expect(screen.queryByRole("button", { name: "Help, back to main menu" })).toBeNull()
   })
 
   it("leaves out a group with no pages", () => {
