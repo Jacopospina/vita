@@ -300,4 +300,6 @@ for (const task of tasks) {
 }
 const failed = Object.values(run.tasks).filter((t) => t.status === "setup failed")
 if (!has("dry")) console.log(`\n${report(run, earlier)}\n\nSaved to evals/runs/${id}.json. Products and transcripts: ${work}`)
+// A clean dry run leaves nothing worth opening; a failed setup stays for a look.
+else if (!failed.length) fs.rmSync(work, { recursive: true, force: true })
 process.exit(failed.length ? 1 : 0)
