@@ -45,8 +45,16 @@ import { ShellDemo } from "./feedback"
 import { Activity, Dashboard, Document, Help, Search as SearchIcon, Settings, UserMultiple } from "@/registry/icons"
 import { Shell, Header, HeaderGlobalAction, ShellBody, LeftPanel, ShellMain } from "@/registry/ui/ui-shell"
 import { SideNavigation, type SideNavigationSection, type SideNavigationTheme } from "@/registry/blocks/side-navigation"
+import { Counter } from "@/registry/ui/counter"
+
+const theoSetup = [
+  { id: "connect-tools", label: "Connect your tools", href: "#connect-tools" },
+  { id: "invite-team", label: "Invite your team", href: "#invite-team" },
+]
 
 const theoNav: SideNavigationSection[] = [
+  // With no icon, the checklist stands in a section of its own, so the tiled rows' labels still line up.
+  { items: [{ id: "setup", label: "Finish setting up", badge: <Counter value={theoSetup.length} label="left" tone="error" size="sm" />, items: theoSetup }] },
   {
     items: [
       { id: "dashboard", label: "Dashboard", href: "#dashboard", icon: Dashboard },
@@ -515,7 +523,7 @@ export const patternDemos: DemoMap = {
   "patterns/side-navigation": [
     {
       title: "Groups go deeper in place",
-      description: "Open Agents, Knowledge or Settings: its pages slide in, and the top row takes you back. Your name at the foot opens the account menu.",
+      description: "Open a group: its pages slide in, and the top row takes you back. Finish setting up counts what's left, and your name at the foot opens the account menu.",
       render: () => <SideNavigationDemo />,
     },
     {

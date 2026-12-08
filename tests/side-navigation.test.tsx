@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, vi } from "vitest"
 import { render, cleanup, fireEvent, screen, within } from "@testing-library/react"
 import { Dashboard, Settings } from "@/registry/icons"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
+import { Counter } from "@/registry/ui/counter"
 
 afterEach(cleanup)
 
@@ -47,10 +48,11 @@ describe("SideNavigation", () => {
     expect(document.activeElement).toBe(groupRow())
   })
 
-  it("marks the group that holds the current page", () => {
+  it("never marks a group row, even the one holding the current page", () => {
     render(<SideNavigation sections={sections} current="general" />)
     fireEvent.click(backRow())
-    expect(groupRow().getAttribute("aria-current")).toBe("true")
+    expect(groupRow().hasAttribute("aria-current")).toBe(false)
+    expect(groupRow().className).not.toContain("bg-active")
   })
 
   it("follows the current page", () => {
@@ -63,6 +65,21 @@ describe("SideNavigation", () => {
     render(<SideNavigation sections={sections} />)
     expect(screen.getByRole("link", { name: "Help" }).getAttribute("href")).toBe("#docs")
     expect(screen.queryByRole("button", { name: "Help" })).toBeNull()
+  })
+
+  it("puts a group's count just before its chevron, for screen readers too", () => {
+    const todo = [{ id: "connect", label: "Connect your tools", href: "#connect" }, { id: "invite", label: "Invite your team", href: "#invite" }]
+    render(<SideNavigation sections={[{ items: [{ id: "setup", label: "Finish setting up", badge: <Counter value={todo.length} label="left" tone="error" size="sm" />, items: todo }] }]} />)
+    // jsdom has no layout, so it adds no space between the label and the count the way a browser does.
+    const row = screen.getByRole("button", { name: /^Finish setting up\W*2 left$/ })
+    const [count, chevron] = Array.from(row.lastElementChild!.children)
+    expect(within(count as HTMLElement).getByText("2 left")).toBeTruthy()
+    expect(chevron.tagName.toLowerCase()).toBe("svg")
+  })
+
+  it("keeps the count when a checklist of one becomes a link", () => {
+    render(<SideNavigation sections={[{ items: [{ id: "setup", label: "Finish setting up", badge: <Counter value={1} label="left" tone="error" size="sm" />, items: [{ id: "invite", label: "Invite your team", href: "#invite" }] }] }]} />)
+    expect(screen.getByRole("link", { name: /^Finish setting up\W*1 left$/ }).getAttribute("href")).toBe("#invite")
   })
 
   it("routes plain clicks and leaves modified clicks to the browser", () => {

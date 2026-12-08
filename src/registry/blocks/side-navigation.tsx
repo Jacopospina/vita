@@ -3,10 +3,11 @@ import type { IconType } from "@/registry/icons"
 import { ChevronLeft, ChevronRight, Logout, UserAvatar } from "@/registry/icons"
 import { cn } from "@/registry/lib/utils"
 import { Icon } from "@/registry/ui/icon"
+import { IconPlaceholder } from "@/registry/ui/icon-placeholder"
 import { Truncate } from "@/registry/ui/truncate"
 import { Avatar } from "@/registry/ui/avatar"
 import { Separator } from "@/registry/ui/separator"
-import { SideNavItem, sideNavRow } from "@/registry/ui/ui-shell"
+import { SideNavItem, sideNavRow, sideNavTileInset } from "@/registry/ui/ui-shell"
 import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@/registry/ui/popover"
 import { ContentSwitcher } from "@/registry/ui/content-switcher"
 
@@ -20,6 +21,7 @@ export interface SideNavigationLink {
   label: string
   href: string
   icon?: IconType
+  /** At the row's end: a Counter for what's waiting there, a Tag. */
   badge?: React.ReactNode
 }
 
@@ -27,6 +29,7 @@ export interface SideNavigationGroup {
   id: string
   label: string
   icon?: IconType
+  /** Before the chevron: a Counter for what's left in it, like finishing setup. */
   badge?: React.ReactNode
   /** The pages its level shows. */
   items: SideNavigationLink[]
@@ -58,7 +61,9 @@ const isGroup = (e: SideNavigationLink | SideNavigationGroup): e is SideNavigati
 
 /** One page doesn't earn a level: the group shows as a link to it, under the group's own name. */
 const asEntry = (e: SideNavigationLink | SideNavigationGroup) =>
-  isGroup(e) && e.items.length === 1 ? { ...e.items[0], label: e.label, icon: e.icon ?? e.items[0].icon, badge: e.badge ?? e.items[0].badge } : e
+  isGroup(e) && e.items.length === 1
+    ? { ...e.items[0], label: e.label, icon: e.icon ?? e.items[0].icon, badge: e.badge ?? e.items[0].badge }
+    : e
 
 const row = cn(sideNavRow, "w-full text-left")
 
@@ -101,10 +106,11 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
   const open = (id: string) => { focusNext.current = `back:${id}`; setLevel(id) }
   const back = (id: string) => { focusNext.current = `row:${id}`; setLevel(null) }
 
-  const link = (l: SideNavigationLink) => (
+  const link = (l: SideNavigationLink, main?: boolean) => (
     <SideNavItem
       href={l.href}
       icon={l.icon}
+      tile={main}
       badge={l.badge}
       active={l.id === current}
       onClick={(e) => {
@@ -133,21 +139,22 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                   </Beat>
                 )}
                 {s.items.map(asEntry).map((e, n) => {
-                  if (!isGroup(e)) return <Beat key={e.id} i={first + n} from="left">{link(e)}</Beat>
-                  const holds = e.items.some((p) => p.id === current)
+                  if (!isGroup(e)) return <Beat key={e.id} i={first + n} from="left">{link(e, true)}</Beat>
+                  // Never marked current, even holding the current page: it leads somewhere, only a page is where you are.
                   return (
                     <Beat key={e.id} i={first + n} from="left">
                       <button
                         ref={keep(`row:${e.id}`)}
                         type="button"
-                        aria-current={holds || undefined}
                         onClick={() => open(e.id)}
-                        className={cn("group/go relative", row, holds && "bg-active font-medium")}
+                        className={cn("group/go relative", row, e.icon && sideNavTileInset)}
                       >
-                        {e.icon && <Icon as={e.icon} className="text-primary" />}
+                        {e.icon && <IconPlaceholder icon={e.icon} tone="brand" size="sm" />}
                         <Truncate mode="ticker" className="flex-1">{e.label}</Truncate>
-                        {e.badge && <span className="flex shrink-0">{e.badge}</span>}
-                        <Icon as={ChevronRight} className="text-muted-foreground duration-fast-02 group-hover/go:translate-x-0.5" />
+                        <span className="flex shrink-0 items-center gap-1">
+                          {e.badge}
+                          <Icon as={ChevronRight} className="text-muted-foreground duration-fast-02 group-hover/go:translate-x-0.5" />
+                        </span>
                       </button>
                     </Beat>
                   )
@@ -233,9 +240,9 @@ function AccountMenu({ account, theme, onThemeChange, onAccount, onLogOut }: {
     <div className="mt-2 shrink-0 border-t border-divider pt-2">
       <Popover>
         <PopoverTrigger asChild>
-          <button type="button" className={cn(row, "h-control-lg data-[state=open]:bg-active")}>
-            {/* Centred on the icon column above, with the rows' own gap before the name. */}
-            <span aria-hidden className="-ml-1 flex">
+          <button type="button" className={cn(row, sideNavTileInset, "h-control-lg data-[state=open]:bg-active")}>
+            {/* Centred on the tiles above (both 24px), with the rows' own gap before the name. */}
+            <span aria-hidden className="flex">
               <Avatar name={account.name} src={account.avatar} size="sm" />
             </span>
             <span className="min-w-0 flex-1 truncate">{account.name}</span>

@@ -1,3 +1,5 @@
+import { Cube, DecisionTree, FingerprintRecognition, Layers, Rocket, Template, type IconType } from "@/registry/icons"
+
 export type Section = "getting-started" | "identity" | "foundations" | "components" | "patterns" | "decisions"
 
 export interface NavEntry {
@@ -150,4 +152,13 @@ export const sectionTitles: Record<Section, string> = {
   components: "Components",
   patterns: "Patterns",
   decisions: "Decisions",
+}
+
+export const sectionIcons: Record<Section, IconType> = {
+  "getting-started": Rocket,
+  identity: FingerprintRecognition,
+  foundations: Layers,
+  components: Cube,
+  patterns: Template,
+  decisions: DecisionTree,
 }
