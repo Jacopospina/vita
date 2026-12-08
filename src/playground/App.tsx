@@ -13,6 +13,8 @@ import { manifest, sectionTitles, type Section } from "./manifest"
 import { SetupTag } from "./setup-tag"
 import { globalNav, navHref, searchPages, HOME_URL, MAKE_URL } from "./nav"
 import { GlobalSearch } from "@/registry/blocks/global-search"
+import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
+import { cn, motionMs } from "@/registry/lib/utils"
 import { EmptyState } from "@/registry/ui/empty-state"
 import { Button } from "@/registry/ui/button"
 import { Magnify } from "@/registry/pictograms"
@@ -37,6 +39,20 @@ const moved: Record<string, string> = {
   "identity/brand": "foundations/content",
   "getting-started/principles": "identity/principles",
 }
+
+const navSections: SideNavigationSection[] = [{
+  items: (Object.keys(manifest) as Section[]).map((s) => ({
+    id: s,
+    label: sectionTitles[s],
+    items: [
+      // Identity opens with About Vita, the overview of everything.
+      ...(s === "identity" ? [{ id: "guidelines", label: "About Vita", href: "#/guidelines" }] : []),
+      ...manifest[s].map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}`, badge: <SetupTag section={s} slug={e.slug} size="sm" /> })),
+    ],
+  })),
+}]
+
+const fade = (shown: boolean) => (shown ? "duration-moderate-01 ease-productive-enter" : "opacity-0 duration-fast-01 ease-productive-exit")
 
 function useRoute() {
   const read = (): [Route, string] => {
@@ -75,12 +91,27 @@ export function App() {
   // Follows the sun where the user is; the header toggle overrides until the next sunrise/sunset.
   const [dark, setDark] = useSunTheme()
   const weather = useWeatherTint()
+  const current = section === "guidelines" ? "guidelines" : `${section}/${slug}`
   const [filter, setFilter] = React.useState("")
-  // One section open at a time: the current page's section; opening another closes it (filtering shows all matches).
-  const here: Section = section === "guidelines" ? "identity" : section
-  const [openSection, setOpenSection] = React.useState<Section | null>(here)
-  const [prevHere, setPrevHere] = React.useState(here)
-  if (prevHere !== here) { setPrevHere(here); setOpenSection(here) }
+  const filterRef = React.useRef<HTMLInputElement>(null)
+  // Two lists never mix: the one leaving fades out (fast-01, on the theme's motion speed) before the other fades in.
+  const want = filter ? "matches" : "pages"
+  const [view, setView] = React.useState(want)
+  React.useEffect(() => {
+    if (view === want) return
+    const t = window.setTimeout(() => setView(want), motionMs(70))
+    return () => window.clearTimeout(t)
+  }, [view, want])
+  const shown = view === want ? view : null
+  // The matches keep the last word typed while they fade out.
+  const [typed, setTyped] = React.useState("")
+  if (filter && filter !== typed) setTyped(filter)
+  const q = (filter || typed).toLowerCase()
+  const matches = q
+    ? (Object.keys(manifest) as Section[])
+        .map((s) => ({ s, entries: manifest[s].filter((e) => e.title.toLowerCase().includes(q)), about: s === "identity" && "about vita".includes(q) }))
+        .filter((m) => m.about || m.entries.length)
+    : []
 
   React.useEffect(() => {
     swapAppearance(() => document.documentElement.classList.toggle("dark", dark))
@@ -114,31 +145,29 @@ export function App() {
         <ShellBody>
           {(
           <LeftPanel label="Documentation">
-            {/* The filter stays put while the pages scroll under it, 8px from the panel's top as at rest. The input itself
-                is frosted glass, so the rows blur as they pass beneath it. */}
-            <div className="sticky top-0 z-10">
-              <Search size="md" variant="toolbar" label="Filter pages" placeholder="Filter" shortcut="mod+f" value={filter} onValueChange={setFilter} className="glass glass-2 rounded-md shadow-none" />
+            <Search ref={filterRef} size="md" variant="toolbar" label="Filter pages" placeholder="Filter" shortcut="mod+f" value={filter} onValueChange={setFilter} className="glass glass-2 rounded-md shadow-none" />
+            {/* Both stay mounted, so the swap fades each way and clearing returns to the level that was open. */}
+            <div className="relative mt-2 flex min-h-0 flex-1 flex-col">
+              <div inert={shown !== "pages" || undefined} className={cn("flex min-h-0 flex-1 flex-col", fade(shown === "pages"))}>
+                <SideNavigation sections={navSections} current={current} />
+              </div>
+              <div inert={shown !== "matches" || undefined} className={cn("absolute inset-0 flex flex-col overflow-y-auto", fade(shown === "matches"))}>
+                {matches.map(({ s, entries, about }) => (
+                  <SideNavSection key={s} title={sectionTitles[s]}>
+                    {about && <SideNavItem href="#/guidelines" active={section === "guidelines"}>About Vita</SideNavItem>}
+                    {entries.map((e) => (
+                      <SideNavItem key={e.slug} href={`#/${s}/${e.slug}`} active={s === section && e.slug === slug} badge={<SetupTag section={s} slug={e.slug} size="sm" />}>
+                        {e.title}
+                      </SideNavItem>
+                    ))}
+                  </SideNavSection>
+                ))}
+                {/* Every search answers "nothing" with an empty state, never blank space. */}
+                {q && !matches.length && (
+                  <EmptyState size="sm" pictogram={Magnify} title={`No pages match “${filter || typed}”`} description="Try another word, or browse the sections." action={<Button variant="tertiary" size="sm" onClick={() => { setFilter(""); filterRef.current?.focus() }}>Clear filter</Button>} />
+                )}
+              </div>
             </div>
-            {/* Every search answers "nothing" with an empty state, never blank space. */}
-            {filter && !(Object.keys(manifest) as Section[]).some((s) => manifest[s].some((e) => e.title.toLowerCase().includes(filter.toLowerCase()))) && !"about vita".includes(filter.toLowerCase()) && (
-              <EmptyState size="sm" pictogram={Magnify} title={`No pages match “${filter}”`} description="Try another word, or browse the sections." action={<Button variant="tertiary" size="sm" onClick={() => setFilter("")}>Clear filter</Button>} />
-            )}
-            {(Object.keys(manifest) as Section[]).map((s) => {
-              const entries = manifest[s].filter((e) => e.title.toLowerCase().includes(filter.toLowerCase()))
-              // Identity opens with About Vita, the overview of everything.
-              const about = s === "identity" && "about vita".includes(filter.toLowerCase())
-              if (!entries.length && !about) return null
-              return (
-                <SideNavSection key={s} title={sectionTitles[s]} collapsible open={!!filter || openSection === s} onOpenChange={(o) => setOpenSection(o ? s : null)}>
-                  {about && <SideNavItem href="#/guidelines" active={section === "guidelines"}>About Vita</SideNavItem>}
-                  {entries.map((e) => (
-                    <SideNavItem key={e.slug} href={`#/${s}/${e.slug}`} active={s === section && e.slug === slug} badge={<SetupTag section={s} slug={e.slug} size="sm" />}>
-                      {e.title}
-                    </SideNavItem>
-                  ))}
-                </SideNavSection>
-              )
-            })}
             {/* Phone menu only: what the header shows on larger screens. */}
             <div className="mt-auto flex flex-col gap-px border-t border-divider pt-2 lg:hidden">
               <SideNavItem href={MAKE_URL} icon={Application}>See what you can make</SideNavItem>
