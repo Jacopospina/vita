@@ -88,7 +88,7 @@ The person reading an error doesn't write software and can't read it. Every erro
 - Sentence case everywhere.
 - Front-load the key word.
 - Numerals, not words, for numbers.
-- Write the bare instruction or result ("Enter a date", "Agent deployed"), because "please", "simply", "just", "oops" and "successfully" add length, and "simply" or "just" belittle a step someone finds hard.
+- Write the bare instruction or result ("Enter a date", "Agent deployed"), because "please", "simply", "just", "oops" and "successfully" are filler.
 - Say what to do next ("Enter a…"), because blame ("You entered an invalid…") doesn't help anyone fix it.
 - Match the persona's expertise: domain terms for experts, plain terms for novices. The taxonomy overrides handle this.
 
