@@ -40,6 +40,6 @@ related: [touch, grid, spacing, cursors, theming, global-search, right-panel, se
 
 ## Don't
 
-- **Stretching a phone layout.** One narrow column in the middle of a wide screen wastes it.
-- **A modal for every edit.** It blocks the page people need to look at while editing.
-- **Commands only in a context menu.** Right-click accelerates; it never holds the only way to do something.
+- **Stretching a phone layout.** Use the width for a list beside its detail or a panel beside the page, because one narrow column in the middle of a wide screen wastes it.
+- **A modal for every edit.** Edit inline or in the right panel, because a modal blocks the page people need to look at while editing.
+- **Commands only in a context menu.** Every command also sits in a button, a menu or global search, because right-click only accelerates.
