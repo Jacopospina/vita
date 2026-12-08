@@ -37,7 +37,7 @@ avoid_when:
 2. **Variants morph.** Changing a button from secondary to primary, sm to lg, or light to dark transforms the same element; nothing is swapped.
 3. **Indicators slide.** The tab underline and the segmented-control pill travel between options.
 4. **Lists re-flow.** Re-sorting a table glides each row to its new place (View Transitions via `morph()`).
-5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in from blur, 60ms apart.
+5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in from blur, 70ms apart (`usePageTransition`, below).
 6. **Everything enters and leaves.** Components mount with an entrance (rise, scale or slide) and play an exit before they disappear, dismissed notifications, removed tags, deleted files.
 
 ## Text choreography
@@ -65,6 +65,8 @@ avoid_when:
 | `stagger` | A container whose children should enter in sequence (and leave in sequence under `data-leaving`) |
 | `animate-enter-*` / `animate-exit-*` | Single elements: surface (popovers, menus), list (dropdowns), slide-up (notifications, toasts), panel (side panels), fade |
 | `useExit()` | Play the exit before removing something from the DOM |
+| `usePageTransition` | A page change: the page on screen leaves, then the next one enters |
+| `Pending` | A region waiting for its content: nothing, then its Skeletons, then the content |
 
 ## Gravity
 
@@ -112,15 +114,38 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 3. **Origin matters.** Popovers grow from their trigger; panels slide from their edge.
 4. **Stagger, don't swarm.** 35ms between digits or words, at most 6 items in a group.
 
+### Page transition
+
+`usePageTransition` runs it: `leaving` goes on the page's container as `data-leaving`, around a `stagger` that holds the page's major regions. The header and side nav sit outside it and stay still, so people keep their place.
+
+1. **The old page leaves first.** Its regions sink out in reading order, `duration-fast-02` each and 20ms apart, so the eye lets go of them before anything new arrives.
+2. **The new page rises in.** 200ms after the change it takes the old one's place at the top of the scroll, its regions rising from blur 70ms apart, so people read it in the order it arrives.
+3. **The latest page wins.** A second change during the leave skips the page in between, so a quick double click never flashes a page nobody asked for.
+
+### Page loading
+
+`Pending` runs it in each region that waits, on the timeline in [Loading](#/patterns/loading).
+
+1. **The frame first.** The page header and everything already known enter with the page, so people see where they are at once.
+2. **Nothing for short waits.** For its first 300ms a waiting region shows nothing yet keeps its space, so a fast answer never flashes a placeholder and nothing shifts when it fills.
+3. **Placeholders arrive like content.** Its Skeletons, in the content's shape, rise in like the page's other regions, never a spinner or an orb over the whole page.
+4. **Content takes their place.** It rises in from blur while the placeholder fades out under it, fast, so the eye stays where it lands.
+5. **Content that goes leaves first.** A new query sinks the old content out like a page leaving, then the wait starts again.
+
 > [!NOTE] Reduced motion keeps color and opacity fades but removes movement, morphs and staggers. Feedback still happens.
 
 ## Using it
 
 ```tsx
 import { morph } from "@/components/vita/hooks/use-morph"
+import { usePageTransition } from "@/components/vita/hooks/use-page-transition"
 import { AnimatedNumber, AnimatedText } from "@/components/vita/animated"
+import { Pending, SkeletonText } from "@/components/vita/loading"
 
 morph(() => setSort(next))            // rows with view-transition-name glide
 <AnimatedNumber value={runs} />       // 1,284 → 1,302 rolls
 <AnimatedText>{status}</AnimatedText> // "Deploying" → "Live" reveals
+const [shown, leaving] = usePageTransition(path) // the old page leaves, then the new one enters
+<main data-leaving={leaving || undefined}><Page path={shown} /></main>
+<Pending ready={!!runs} placeholder={<SkeletonText lines={3} />}>{runs && <Runs runs={runs} />}</Pending>
 ```

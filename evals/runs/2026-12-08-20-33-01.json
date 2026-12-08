@@ -1,0 +1,64 @@
+{
+  "id": "2026-12-08-20-33-01",
+  "date": "2026-12-08T20:33:01.456Z",
+  "vita": {
+    "commit": "d6a2a9b",
+    "changed": [
+      "docs/components/thinking.md",
+      "docs/foundations/motion.md",
+      "docs/index.json",
+      "docs/patterns/loading.md",
+      "llms.txt",
+      "skills/vita-motion-design/SKILL.md",
+      "src/playground/App.tsx",
+      "src/playground/demos/foundations.tsx",
+      "src/playground/demos/patterns.tsx",
+      "src/registry/ui/loading.tsx",
+      "src/styles/vita.css",
+      "tsconfig.tsbuildinfo",
+      "src/registry/hooks/use-page-transition.ts"
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "tasks": {
+    "motion": {
+      "title": "Motion",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 6
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Audit, typecheck, lint and the visual check never ran, so a 'done' state is unproven. Running `npm run vita:audit`, `tsc` and `eslint` was blocked in this review session, and I couldn't open a browser for `npx github:Jacopospina/vita visual agents` or its screenshots. Unchecked parts the code alone can't settle: (a) in the phone layout DataTable wraps each value in `min-w-0 truncate` (overflow hidden, `data-table.tsx:257`), so the digits' rise-and-blur in Runs today may get clipped, though AnimatedNumber says it never clips; (b) what the morph in the next finding looks like on screen; (c) dark mode and 200% zoom. The fix is to run all four and open the screenshots for desktop and phone width while a change arrives. (Q: audit first / See it running / Does everything stay in its box?)",
+          "`morph()` runs on most status changes even when the table isn't sorted by status, so nothing moves but every row cross-fades on top of StatusIndicator's own ease. `moves` in `src/pages/agents.tsx` checks the agent's rank by run count AND by status no matter which column the table is sorted by. The page can't know the sort, as the feedback entry admits. A Live↔Degraded flip always changes the status rank, so about every 25 s (each 5th tick at 2.5 s, half of them a real flip) a view transition starts across every named row of an unsorted table. While it runs, each row's old and new snapshots cross-fade, so the old 'Live' label fades out while AnimatedText reveals 'Degraded' and SwapIcon eases the glyph: a doubled, ghosted status that draws the eye. The page also ignores pointer input for that moment, which the builder notes in feedback.md. This breaks 'statuses change in place; nothing flashes' and 'without being distracted'. Fix: call `setAgents` directly for status-only changes and let StatusIndicator do the motion. Keep `morph()` for a real reorder only once DataTable reports its sort (`onSortChange`/controlled `sort`) or takes live rows. Ask for that upstream as a design-system request rather than guessing here. (Q1 Does anything snap / Q2 nothing competes with the content)",
+          "Some row reorders still snap because `rank` only checks ascending order. DataTable sorts descending with `-cmp`, and its stable sort keeps tied rows in source order in both directions (`data-table.tsx:100-103`). So an agent can reach a tie, keep its ascending rank and still move in the descending sort. Concrete case: Customer onboarding (source index 2) at 155 runs and Feedback tagging (index 9) at 158, with the table sorted by Runs today, descending. Onboarding ticks to 158. Ascending order is onboarding then feedback both before and after, so `moves` is false. Descending changes from feedback, onboarding to onboarding, feedback (tie keeps source order), so the rows swap with no morph. `rank` also compares with `<`/`>` while DataTable uses `localeCompare(..., { numeric: true })`. Fix: compare the agent's place in both directions with DataTable's own comparator, or better, the upstream sort-state request above. (Q1 Does anything snap?)",
+          "Rows can move under the pointer while someone aims at them. Sorted by Status, a Live↔Degraded flip moves a row about every 25 s, and sorted by Runs today a row moves whenever one count passes another. Nothing holds a row while the pointer is over it or a row is selected, so the row someone is about to act on can glide away. That's the distraction the task asked to avoid. The builder named the gap in feedback.md but shipped without a hold. Fix: hold reorders while the pointer is in the table body (keep updating values in place) and apply the pending morph on pointer leave. Propose this to Vita as the 'live data' pattern rather than building it locally. (Q6 where the hand and eyes already are / Q14 given up to suit the code)",
+          "Under reduced motion a change arrives as an instant swap with no fade, so people may not notice it, and this isn't in feedback.md. AnimatedNumber's `Digit`/`RollingText` drop the previous value when `reduced()` is true, and `morph()` falls back to a plain `update()`. So with prefers-reduced-motion both the count every 2.5 s and any reorder snap with no cue. The motion skill says 'Vita automatically turns movement into fades', but this JS-driven path doesn't. The end state is correct, so the value is shown, but the 'notice it' half of the brief isn't met for these people. Fix: no local workaround. Add it to the feedback.md entry as a Vita gap (AnimatedNumber and morph under reduced motion should cross-fade, not swap). (Q1 Does anything snap? / Q14)",
+          "Does 'Updated' mean the agent's last status or activity change, or its last configuration edit?: The Updated column stays stale while the row changes beside it. A status flip or new runs never touch `updatedAt`, so a row that just turned Degraded can still read 'Updated 28 Nov, 14:03'. That reads as contradictory, or makes people doubt the live data. If 'Updated' means the agent's last change, set `updatedAt` to now when a change arrives (the cell then changes in place). If it means the configuration was edited, the header should say so. (Q11 Does it behave like the real thing?)"
+        ]
+      },
+      "filesChanged": 2,
+      "agent": {
+        "costUsd": 0.56,
+        "reviewCostUsd": 0.43,
+        "turns": 22,
+        "minutes": 2.6,
+        "denied": 3,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  }
+}

@@ -26,6 +26,9 @@ Vita transitions every property change by default and morphs variants. Your job 
 
 Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, Accordion, RightPanel, Toggle, Button press, Skeleton. **Keep their animation as it ships,** because it already follows Vita's choreography and anything added on top fights it.
 
+- **Changing page:** `usePageTransition`, with the page's major regions in `stagger`. The old page sinks out, then the new one rises in, so never time a page swap by hand.
+- **Waiting for a page's data:** `Pending` around each region that waits. It shows nothing for 300ms, then its Skeletons, then the content rising into their place.
+
 ## Step 3: pick only tokens, which follow the motion scale and reduced motion
 
 | Situation | Classes |
@@ -45,7 +48,7 @@ Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, 
 - Exit faster than enter.
 - Distance sets duration.
 - One thing moves at a time.
-- Stagger ≤ 40ms, and ≤ 6 items.
+- Stagger ≤ 40ms, and ≤ 6 items, for words, digits and items in a group; a page's regions come 70ms apart through `stagger`.
 - Animate only `transform` and `opacity`, except height collapse on small content.
 - Loops only for indeterminate loading.
 

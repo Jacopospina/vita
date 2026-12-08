@@ -13,6 +13,9 @@ import { Tile } from "@/registry/ui/tile"
 import { Tag } from "@/registry/ui/tag"
 import { TextInput } from "@/registry/ui/text-input"
 import { StructuredList } from "@/registry/ui/structured-list"
+import { ContentSwitcher } from "@/registry/ui/content-switcher"
+import { Pending, Skeleton } from "@/registry/ui/loading"
+import { usePageTransition } from "@/registry/hooks/use-page-transition"
 import { cn } from "@/registry/lib/utils"
 import palette from "@/styles/palette.json"
 import { GlyphGallery } from "./galleries"
@@ -188,6 +191,73 @@ function MotionDemo() {
           </div>
         ))}
       </Stack>
+    </Stack>
+  )
+}
+
+/** Three pages of Theo's Support triage agent, each with what it shows once its data is in. Each recent line stays on
+ * one line on a phone, like its placeholder, so nothing shifts when it arrives. */
+const pages = {
+  Overview: { stats: [["Runs today", "128"], ["Handoffs", "42"], ["Resolved", "87%"]], recent: ["Refund for order 4821: resolved", "Plan change: handed to Billing"] },
+  Runs: { stats: [["Today", "128"], ["This week", "812"], ["Failed", "3"]], recent: ["09:41 Refund for order 4821", "09:12 Invoice INV-2207"] },
+  Settings: { stats: [["Tools", "4"], ["Sources", "12"], ["Reviewers", "2"]], recent: ["Model: Theo Large", "Hands off to a person after 2 tries"] },
+} as const
+type PageName = keyof typeof pages
+
+function PageChoreographyDemo() {
+  const [page, setPage] = React.useState<PageName>("Overview")
+  const [answer, setAnswer] = React.useState("slow")
+  // A new answer time replays the page, like opening it again.
+  const [shown, leaving] = usePageTransition(`${page}/${answer}`)
+  const [name, time] = shown.split("/") as [PageName, string]
+  return (
+    <Stack gap="md">
+      <Inline gap="lg" wrap>
+        <ContentSwitcher label="Page" value={page} onValueChange={(v) => setPage(v as PageName)} items={Object.keys(pages).map((p) => ({ value: p, label: p }))} />
+        <ContentSwitcher label="Answer time" value={answer} onValueChange={setAnswer} items={[{ value: "fast", label: "Answer in 0.15s" }, { value: "slow", label: "Answer in 1.5s" }]} />
+      </Inline>
+      <div data-leaving={leaving || undefined} className="min-h-72 scope-lg bg-layer-1 p-5">
+        <DemoPage key={shown} name={name} wait={time === "fast" ? 150 : 1500} />
+      </div>
+    </Stack>
+  )
+}
+
+function DemoPage({ name, wait }: { name: PageName; wait: number }) {
+  const [ready, setReady] = React.useState(false)
+  React.useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), wait)
+    return () => window.clearTimeout(t)
+  }, [wait])
+  const page = pages[name]
+  return (
+    <Stack gap="lg" className="stagger">
+      <Stack gap="2xs"><Text variant="title-3">{name}</Text><Text variant="footnote" tone="muted">Support triage</Text></Stack>
+      <Grid gutter="narrow">
+        {page.stats.map(([label, value]) => (
+          <Column key={label} sm={4} md={4} lg={5}>
+            <Tile className="h-24">
+              <Pending
+                ready={ready}
+                placeholder={
+                  <Stack gap="xs">
+                    <Text variant="footnote" as="div"><Skeleton shape="text" className="inline-block w-1/3 align-middle" /></Text>
+                    <Text variant="title-2" as="div"><Skeleton className="inline-block h-5 w-1/2 align-middle" /></Text>
+                  </Stack>
+                }
+              >
+                <Stack gap="xs">
+                  <Text variant="footnote" tone="muted">{label}</Text>
+                  <Text variant="title-2" className="tabular-nums">{value}</Text>
+                </Stack>
+              </Pending>
+            </Tile>
+          </Column>
+        ))}
+      </Grid>
+      <Pending ready={ready} placeholder={<Stack gap="xs">{page.recent.map((r) => <Text key={r} as="div"><Skeleton shape="text" className="inline-block w-64 max-w-full align-middle" /></Text>)}</Stack>}>
+        <Stack gap="xs">{page.recent.map((r) => <Text key={r}>{r}</Text>)}</Stack>
+      </Pending>
     </Stack>
   )
 }
@@ -398,6 +468,7 @@ export const foundationDemos: DemoMap = {
   "foundations/motion": [
     { title: "Productive and expressive", description: "Every motion in Vita has one of two characters. Press the button to compare them on the same change.", render: () => <CharacterDemo /> },
     { title: "Easing & duration tokens", render: () => <MotionDemo /> },
+    { title: "Page transition and loading", description: "Change page: the old one sinks out before the new one rises in. A slow answer brings Skeletons first; a fast one never shows them.", render: () => <PageChoreographyDemo /> },
   ],
   "foundations/icons": [{ title: "Every icon", description: "The full set, searchable. Click any icon to copy its import.", render: () => <GlyphGallery kind="icons" /> }],
   "foundations/vita-for-ai": [

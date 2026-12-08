@@ -2,9 +2,10 @@
 title: Thinking
 summary: Vita never spins, it thinks. Tiny particles that blend like liquid show what kind of work is happening. Skeletons whenever the layout is known.
 status: stable
-import: "import { Loading, Skeleton, SkeletonText } from \"@/components/vita/loading\"\nimport { Thinking } from \"@/components/vita/thinking\""
+import: "import { Loading, Pending, Skeleton, SkeletonText } from \"@/components/vita/loading\"\nimport { Thinking } from \"@/components/vita/thinking\""
 use_when:
   - Skeleton, content with a known shape is on its way (cards, tables, profiles)
+  - Pending, a page region waits for its content: nothing for 300ms, then its Skeletons, then the content
   - Loading / Thinking, a region is working and its layout is unknown
   - Loading overlay, interaction must be blocked while a region recomputes
 avoid_when:
