@@ -10,7 +10,7 @@ related: [how-we-decide, cli, release-stages]
 ## Decision
 
 - **Every agent debriefs.** Before it hands back UI work, a product's agent adds a dated entry to `vita/feedback.md`: what Vita lacked, which rule was unclear or fought the task, and what it improvised, `vita-allow` lines included.
-- **Nothing to say, no entry.** Most answers would be noise, and noise buries the few real gaps.
+- **Nothing to say, no entry.** Noise buries the few real gaps.
 - **The product owns the file.** `vita init` seeds it from `templates/feedback.template.md`, `vita update` adds it to a product made before it, and neither rewrites it.
 - **`vita feedback` reads it.** From one product or several at once, newest first, with `--since` for what's new.
 
