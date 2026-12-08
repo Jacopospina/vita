@@ -35,7 +35,7 @@ related: [pagination, structured-list, contained-list, filtering, search, empty-
 - `lg` (40).
 - `xl` (44): the default.
 
-Rows are rounded bands with the same inset radius as the header row; dividers run between them.
+Rows are rounded bands with the same inset radius as the header row; dividers run between them. Selected rows next to each other join into one band, rounded only at its top and bottom.
 
 All follow density.
 
