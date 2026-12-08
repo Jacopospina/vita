@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Add, Filter, Download, TrashCan, Edit, UserAvatar, Bot, Plug, Notification, Security, Information, Send, Activity, UserMultiple, Queued, SettingsAdjust, Time } from "@/registry/icons"
+import { Add, Filter, Download, TrashCan, Edit, UserAvatar, Bot, Plug, Notification, Security, Information, Activity, UserMultiple, Queued, SettingsAdjust, Time } from "@/registry/icons"
 import { Stack, Inline, Grid, Column } from "@/registry/ui/layout"
 import { Text } from "@/registry/ui/text"
 import { Tile } from "@/registry/ui/tile"
@@ -299,10 +299,7 @@ export function ConversationsExample() {
           key={c.id}
           conversation={c}
           sent={sent[c.id] ?? []}
-          onSend={(text) => {
-            setSent((all) => ({ ...all, [c.id]: [...(all[c.id] ?? []), { id: `${c.id}-r${(all[c.id]?.length ?? 0) + 1}`, role: "user", author: "You", text, time: "now" }] }))
-            capsule({ icon: <Icon as={Send} size="md" />, title: "Reply sent", subtitle: c.who, story: { status: "success" } })
-          }}
+          onSend={(text) => setSent((all) => ({ ...all, [c.id]: [...(all[c.id] ?? []), { id: `${c.id}-r${(all[c.id]?.length ?? 0) + 1}`, role: "user", author: "You", text, time: "now" }] }))}
         />
       </Column>
     </Grid>
