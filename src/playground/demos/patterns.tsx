@@ -34,7 +34,7 @@ import { InlineNotification, toast } from "@/registry/ui/notification"
 import { gotcha } from "@/registry/ui/gotcha"
 import { ConfirmModal } from "@/registry/ui/modal"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs"
-import { Skeleton, SkeletonText, InlineLoading } from "@/registry/ui/loading"
+import { Pending, Skeleton, InlineLoading } from "@/registry/ui/loading"
 import { Tooltip } from "@/registry/ui/tooltip"
 import { Icon } from "@/registry/ui/icon"
 import { StructuredList } from "@/registry/ui/structured-list"
@@ -262,11 +262,18 @@ function LoadingPatternDemo() {
       <Grid gutter="narrow">
         {[0, 1, 2].map((i) => (
           <Column key={i} sm={4} md={4} lg={5}>
-            <Tile className="h-32">{loaded ? <><Text variant="footnote" tone="muted">{["Runs today", "Handoffs", "Resolved"][i]}</Text><Text variant="title-1" className="tabular-nums">{[128, 42, 87][i]}</Text></> : <><Skeleton shape="text" className="w-1/3" /><Skeleton className="mt-2 h-8 w-1/2" /></>}</Tile>
+            <Tile className="h-32">
+              <Pending ready={loaded} placeholder={<><Skeleton shape="text" className="w-1/3" /><Skeleton className="mt-2 h-8 w-1/2" /></>}>
+                <Text variant="footnote" tone="muted">{["Runs today", "Handoffs", "Resolved"][i]}</Text>
+                <Text variant="title-1" className="tabular-nums">{[128, 42, 87][i]}</Text>
+              </Pending>
+            </Tile>
           </Column>
         ))}
       </Grid>
-      {loaded ? <Text tone="muted">Content loaded, layout didn't shift.</Text> : <SkeletonText lines={2} />}
+      <Pending ready={loaded} placeholder={<Text as="div"><Skeleton shape="text" className="inline-block w-64 max-w-full align-middle" /></Text>}>
+        <Text tone="muted">Content loaded, layout didn't shift.</Text>
+      </Pending>
     </Stack>
   )
 }

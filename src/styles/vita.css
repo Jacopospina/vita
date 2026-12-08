@@ -235,7 +235,7 @@
 
 /*
  * CHOREOGRAPHY, every region enters and leaves in sequence.
- * `stagger`: direct children (or the children of a single wrapper) rise from blur, 60ms apart.
+ * `stagger`: direct children (or the children of a single wrapper) rise from blur, 70ms apart.
  * Inside an element with data-leaving, the same children sink out, 20ms apart, faster than they came.
  */
 @utility stagger {

@@ -13,7 +13,7 @@ related: [thinking, inline-loading, progress-bar, empty-states]
 
 | Elapsed | Show |
 |---|---|
-| 0–300ms | Nothing (keep the previous content if navigating) |
+| 0–300ms | Nothing; the region keeps its space unseen |
 | 300ms–2s | Skeletons in the regions that are loading; `Thinking` for regions without a known layout |
 | 2–10s | Skeleton + a short status line if it's unusual ("Crunching 12 months of data…") |
 | > 10s or measurable | `ProgressBar` with time remaining; let the user leave and notify on completion |
@@ -26,3 +26,4 @@ related: [thinking, inline-loading, progress-bar, empty-states]
 4. **Actions:** `Button loading` for submits, `InlineLoading` for background saves, optimistic UI for toggles (revert on error).
 5. **Errors replace the skeleton** with an error `EmptyState` ("Try again") in that region only.
 6. **Refreshing existing content** keeps the content visible with a subtle `InlineLoading` in the header, not skeletons.
+7. **`Pending` runs the timeline.** Give each region its own, so its Skeletons and then its content arrive in the page's choreography ([Motion](#/foundations/motion), Page loading).

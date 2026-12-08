@@ -1,6 +1,6 @@
 import * as React from "react"
 import { CheckmarkFilled, ErrorFilled, type IconType } from "@/registry/icons"
-import { cn } from "@/registry/lib/utils"
+import { cn, motionMs } from "@/registry/lib/utils"
 import { SwapIcon } from "@/registry/ui/icon"
 import { AnimatedText } from "@/registry/ui/animated"
 import { Thinking, type ThinkingMode } from "@/registry/ui/thinking"
@@ -9,8 +9,10 @@ import { Thinking, type ThinkingMode } from "@/registry/ui/thinking"
  * Loading family. Vita never spins, it THINKS (see Thinking). Choose by SCOPE and DURATION:
  *   < 300ms           → show nothing (avoid flashes)
  *   known layout      → Skeleton (preferred: preserves layout, feels faster); text in a known style → ScrambleText
+ *   a page's regions  → Pending runs the whole wait: nothing, then its Skeletons, then the content rising in
  *   a single action   → InlineLoading next to its trigger, or Button `loading`
- *   whole region/page → Loading (thinking orb), with an overlay only if interaction must be blocked
+ *   unknown layout    → Loading (thinking orb) in that region, with an overlay only if interaction must be blocked;
+ *                       never over a whole page, whose frame shows at once
  *   known progress    → ProgressBar
  * Pick the thinking MODE by what is happening: basic (plain logic) · retrieving · generating · searching (agentic).
  */
@@ -113,6 +115,89 @@ export function SkeletonText({ lines = 3, className }: { lines?: number; classNa
       {Array.from({ length: lines }).map((_, i) => (
         <Skeleton key={i} shape="text" className={i === lines - 1 ? "w-3/5" : "w-full"} />
       ))}
+    </div>
+  )
+}
+
+/** The loading timeline (docs/patterns/loading.md): a wait shorter than this shows nothing at all. */
+const QUIET_MS = 300
+/** Content that goes sinks out like a page leaving (usePageTransition). */
+const LEAVE_MS = 200
+/** The placeholder's fade under arriving content, `duration-fast-02`. */
+const HANDOFF_MS = 110
+
+/**
+ * Pending, page loading for one region: it runs the wait so nobody times it by hand. For the first 300ms nothing shows
+ * (the placeholder holds the space, unseen). Then the placeholder, Skeletons shaped like the content, rises in like the
+ * page's other regions. When the content is ready it rises into its place from blur while the placeholder fades out
+ * under it, fast, and nothing shifts because the placeholder had the content's shape. Content that goes away (a new
+ * query) sinks out first, like a page leaving.
+ *
+ *   <Pending ready={!!runs} placeholder={<SkeletonText lines={3} />}>{runs && <RunsTable runs={runs} />}</Pending>
+ *
+ * A line of text waits in the same Text it will fill, as an inline-block Skeleton, so the placeholder is exactly one
+ * line tall at every size:
+ *
+ *   <Pending ready={!!plan} placeholder={<Text as="div"><Skeleton shape="text" className="inline-block w-64 align-middle" /></Text>}>
+ *     <Text>{plan?.name}</Text>
+ *   </Pending>
+ *
+ * One per region, so a slow one never holds up the rest. Content that is only refreshing stays on screen with
+ * InlineLoading beside its title: keep `ready` true while it refreshes.
+ */
+export function Pending({ ready, placeholder, children, className }: {
+  /** The content has arrived. */
+  ready: boolean
+  /** Skeletons in the content's shape; Loading only where the layout can't be known. */
+  placeholder: React.ReactNode
+  children?: React.ReactNode
+  className?: string
+}) {
+  // The content last shown stays, so it can sink out after the caller has dropped it.
+  const [content, setContent] = React.useState(ready ? children : null)
+  if (ready && content !== children) setContent(children)
+  // waited: the quiet 300ms passed with nothing to show. handing: the placeholder was on screen and fades out under the
+  // content. late: the content came after the page, so it rises in on its own (content there from the start enters
+  // with the page). leaving: the content sinks out.
+  const [was, setWas] = React.useState(ready)
+  const [waited, setWaited] = React.useState(false)
+  const [handing, setHanding] = React.useState(false)
+  const [late, setLate] = React.useState(false)
+  const [leaving, setLeaving] = React.useState(false)
+  if (ready !== was) {
+    setWas(ready)
+    setWaited(false)
+    setHanding(ready && waited)
+    setLeaving(!ready)
+    if (ready) setLate(true)
+  }
+  React.useEffect(() => {
+    if (ready) return
+    const t = window.setTimeout(() => setWaited(true), QUIET_MS)
+    return () => window.clearTimeout(t)
+  }, [ready])
+  React.useEffect(() => {
+    if (!handing) return
+    const t = window.setTimeout(() => setHanding(false), motionMs(HANDOFF_MS))
+    return () => window.clearTimeout(t)
+  }, [handing])
+  React.useEffect(() => {
+    if (!leaving) return
+    const t = window.setTimeout(() => setLeaving(false), motionMs(LEAVE_MS))
+    return () => window.clearTimeout(t)
+  }, [leaving])
+  return (
+    <div aria-busy={!ready || undefined} className={cn("grid", className)}>
+      {(!ready || handing) && (
+        <div aria-hidden className={cn("min-w-0 duration-fast-02 ease-productive-exit [grid-area:1/1]", !waited && !handing && "invisible", ready && "opacity-0")}>
+          <div className={cn((waited || handing) && "stagger")}>{placeholder}</div>
+        </div>
+      )}
+      {(ready || leaving) && (
+        <div data-leaving={leaving || undefined} className="min-w-0 [grid-area:1/1]">
+          <div className={cn((late || leaving) && "stagger")}>{content}</div>
+        </div>
+      )}
     </div>
   )
 }
