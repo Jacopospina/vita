@@ -50,13 +50,14 @@ avoid_when:
 
 1. **Indicators stay mounted.** Checkmarks, radio dots, selected marks and menu checks scale and fade in *and* out; they never unmount on state change.
 2. **Icons morph.** `SwapIcon` turns the old glyph into the new one, outline into outline (copy → check, menu → close): pieces fold away or grow in, nothing cross-fades. `<Icon draw="in">` for icons that appear on their own. Checkmarks (`DrawnMark`) draw on select and un-draw on clear.
-3. **Static layout never moves.** Nothing glides into place on load or reflow. Lists that gain, lose or reorder items glide them instead (`Stack flip`, chat threads, toast stacks, chips, filtered options).
-4. **Controls that come and go keep their slot.** Clear buttons, shortcut hints, counts and batch bars fade and scale, then give their space back smoothly.
-5. **The space closes with the item.** A dismissed tag shrinks out of its row (`collapseOut`), gap included, so a search field that fills the row widens with it instead of snapping.
-6. **Messages drop in and drop out.** Every field reserves one line for its message; the message slides down, its letters cascade in one after another (blur → sharp) and its icon draws its path, the exit reverses it, letters staggering downward and the icon un-drawing.
-7. **Branches expand.** Tree and disclosure content open and close with `reveal` / `reveal-open`.
-8. **Focus settles in.** Focus rings arrive over 400ms, from wide and transparent to tight and solid.
-9. **Colour moves as one.** The element that sets a colour transitions it; the text and glyphs inside (labels, letters, icon paths) follow in the same frame instead of each lagging a transition behind, so a button turning red is never red with blue letters.
+3. **The sun and the moon travel.** A light and dark switch is the sky turning, not one shape becoming another: `SwapIcon` carries the new glyph in from the right along an arc as the old one sets to the left, both clipped by the switch's circle. Where the glyph isn't half the switch, set `--vita-orbit-window` to the circle's radius as a share of the glyph.
+4. **Static layout never moves.** Nothing glides into place on load or reflow. Lists that gain, lose or reorder items glide them instead (`Stack flip`, chat threads, toast stacks, chips, filtered options).
+5. **Controls that come and go keep their slot.** Clear buttons, shortcut hints, counts and batch bars fade and scale, then give their space back smoothly.
+6. **The space closes with the item.** A dismissed tag shrinks out of its row (`collapseOut`), gap included, so a search field that fills the row widens with it instead of snapping.
+7. **Messages drop in and drop out.** Every field reserves one line for its message; the message slides down, its letters cascade in one after another (blur → sharp) and its icon draws its path, the exit reverses it, letters staggering downward and the icon un-drawing.
+8. **Branches expand.** Tree and disclosure content open and close with `reveal` / `reveal-open`.
+9. **Focus settles in.** Focus rings arrive over 400ms, from wide and transparent to tight and solid.
+10. **Colour moves as one.** The element that sets a colour transitions it; the text and glyphs inside (labels, letters, icon paths) follow in the same frame instead of each lagging a transition behind, so a button turning red is never red with blue letters.
 
 ## Enter & exit
 

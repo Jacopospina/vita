@@ -1,7 +1,8 @@
 import * as React from "react"
-import type { IconType } from "@/registry/icons"
+import { Moon, Sun, type IconType } from "@/registry/icons"
 import { cn, motionMs } from "@/registry/lib/utils"
 import { contoursOf, pairContours, frame } from "@/registry/lib/morph"
+import { useMorphId } from "@/registry/hooks/use-morph"
 
 /**
  * Icon, the only way to render an icon. Renders glyphs from @/registry/icons at Vita sizes.
@@ -25,26 +26,43 @@ const glyphId = (icon: object) => {
   return glyphIds.get(icon)!
 }
 
+/** Day and night: a swap between them is the sky turning, never one shape becoming another. */
+const SKY: ReadonlySet<IconType> = new Set([Sun, Moon])
+
 /**
  * SwapIcon, use whenever the glyph depends on state (copy → copied, status, sort direction, step, menu/close).
  * The first glyph renders still. On every change the old glyph MORPHS into the new one: its outline flows, point by
  * point, into the next shape (pieces grow out of or fold into each other), like a design tool's smart animate.
  * Where geometry can't be measured (tests, very old browsers) the old glyph un-draws while the new one draws in.
+ * The sun and the moon ORBIT instead (a light and dark switch): the new one rises from the right along an arc as the
+ * old one sets to the left, clipped by the switch's circle (`--vita-orbit-window`, motion.css).
  * Reduced motion: the new glyph simply appears.
  */
 export function SwapIcon({ as, className, size = "sm", ...props }: IconProps) {
   const [current, setCurrent] = React.useState(() => as)
   const [previous, setPrevious] = React.useState<IconType | null>(null)
-  // "morph" while the outline flows; "draw" when it can't be measured (the fallback); null when still.
-  const [mode, setMode] = React.useState<"morph" | "draw" | null>(null)
+  // "morph" while the outline flows; "draw" when it can't be measured (the fallback); "orbit" while the sky turns;
+  // null when still.
+  const [mode, setMode] = React.useState<"morph" | "draw" | "orbit" | null>(null)
   if (as !== current) {
     setPrevious(() => current)
     setCurrent(() => as)
-    setMode("morph")
+    setMode(SKY.has(as) && SKY.has(current) ? "orbit" : "morph")
   }
   const from = React.useRef<HTMLSpanElement>(null)
   const to = React.useRef<HTMLSpanElement>(null)
   const shape = React.useRef<SVGPathElement>(null)
+  const sky = React.useRef<HTMLSpanElement>(null)
+  // A theme swap names the turning sky for its cross-fade (motion.css), and every name on the page must be unique.
+  const orbitName = `${useMorphId()}-orbit`
+  React.useLayoutEffect(() => {
+    if (!previous || mode !== "orbit") return
+    // The CSS owns the pace (the expressive duration, 0 under reduced motion), so the old glyph leaves when it does.
+    const track = sky.current?.firstElementChild
+    const ms = track ? parseFloat(getComputedStyle(track).animationDuration) * 1000 || 0 : 0
+    const t = window.setTimeout(() => { setPrevious(null); setMode(null) }, ms)
+    return () => window.clearTimeout(t)
+  }, [previous, current, mode])
   React.useLayoutEffect(() => {
     if (!previous || mode !== "morph") return
     const a = from.current?.querySelector("svg"), b = to.current?.querySelector("svg")
@@ -88,7 +106,13 @@ export function SwapIcon({ as, className, size = "sm", ...props }: IconProps) {
           </svg>
         </>
       )}
-      <span ref={to} className={cn("inline-flex transition-none", previous && mode === "morph" && "opacity-0")}>
+      {previous && mode === "orbit" && (
+        <span ref={sky} aria-hidden className="vita-orbit" style={{ "--vita-orbit-name": orbitName } as React.CSSProperties}>
+          <span key={`i${glyphId(current)}`} className="vita-orbit-in"><span><Icon as={current} size={size} {...props} /></span></span>
+          <span key={`o${glyphId(previous)}`} className="vita-orbit-out"><span><Icon as={previous} size={size} {...props} /></span></span>
+        </span>
+      )}
+      <span ref={to} className={cn("inline-flex transition-none", previous && (mode === "morph" || mode === "orbit") && "opacity-0")}>
         <Icon key={glyphId(current)} as={current} size={size} {...props} draw={previous && mode === "draw" ? "in" : undefined} />
       </span>
     </span>

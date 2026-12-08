@@ -684,7 +684,8 @@ export function MiniColor({ label, size, hue, brightness = 0, icon, center, oute
           aria-pressed={pressed}
           onClick={onPress}
           onPointerDown={(e) => e.stopPropagation()}
-          className="absolute inset-[22%] flex items-center justify-center rounded-full bg-layer-2 focus-ring duration-fast-02 ease-productive hover:bg-layer-3 active:scale-95 active:duration-fast-01 motion-reduce:active:scale-100 [&>span]:size-[20cqw] [&>span]:items-center [&>span]:justify-center [&>span>span]:size-full [&_svg]:size-full"
+          // A sun and moon swap orbits inside this circle (motion.css): its 28cqw radius is 140% of the 20cqw glyph.
+          className="absolute inset-[22%] flex items-center justify-center rounded-full bg-layer-2 focus-ring duration-fast-02 ease-productive hover:bg-layer-3 active:scale-95 active:duration-fast-01 motion-reduce:active:scale-100 [--vita-orbit-window:140%] [&>span]:size-[20cqw] [&>span]:items-center [&>span]:justify-center [&>span>span]:size-full [&_svg]:size-full"
         >
           {middle}
         </button>
