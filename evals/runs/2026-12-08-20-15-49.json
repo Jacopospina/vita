@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-08-20-15-49",
+  "date": "2026-12-08T20:15:49.962Z",
+  "vita": {
+    "commit": "7b8caf5",
+    "changed": [
+      "docs/components/mini-chart.md",
+      "docs/foundations/motion.md",
+      "skills/vita-motion-design/SKILL.md",
+      "src/registry/ui/icon.tsx",
+      "src/registry/ui/mini-chart.tsx",
+      "src/styles/motion.css",
+      "tsconfig.tsbuildinfo",
+      "tests/swap-icon.test.tsx"
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "tasks": {
+    "motion": {
+      "title": "Motion",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 7
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Does it answer at once, where the hand and the eyes already are?: Q6 (does it answer at once) and Q1: `src/pages/agents.tsx:41` calls `morph()` whenever a change would reorder rows under *any* sort of Runs today or Status, even when the table is unsorted. The page can't see DataTable's sort state, so it guesses. Every status change moves the row in status order: the mock changes a status every 5th tick (12.5 s), about half the time to a new value, so a full-page view transition starts roughly every 25 s while nothing visibly moves. The builder's own feedback.md entry names the cost: while a view transition plays, hit-testing goes to the root, so row hover drops and a click on a sort header or row can be swallowed. Fix: morph only when the visible order actually changes. That needs DataTable to expose its sort (`sort`/`onSortChange`) or to glide its own rows when `rows` reorder, so raise it as a design-system request and set state directly until then.",
+          "Does anything snap?: Q1/'Statuses change in place': the morphs in the finding above land on exactly the rows whose status just changed. Every `<tr>` has a `view-transition-name`, and motion.css hides only the root's old snapshot (`::view-transition-old(root) { display: none }`). The changed row therefore gets the UA's default cross-fade: an old snapshot showing the previous label, glyph and digits fades over the live row while StatusIndicator's `AnimatedText` reveal, `SwapIcon` morph and `AnimatedNumber` roll play underneath. That is a double exposure, a brief flash, on the one change the brief says must ease in place without flashing. I couldn't see it running, so this comes from reading the code. Fix: don't morph changes that don't move a row on screen (same fix as above). A morph that does move a row should glide the row without cross-fading its contents.",
+          "Was anything given up to suit the code?: The page copies DataTable's comparator in `orderBy` (`src/pages/agents.tsx:23-27`: `a - b` for numbers, `localeCompare(..., { numeric: true })` for strings) and uses it to predict DataTable's reorders. This is local logic that duplicates Vita's internals. It silently drifts when `npm run vita:update` changes DataTable's sorting (a `sortValue`, a new tiebreak, a locale), and then reorders snap again. No `vita-allow` marks it. The builder did log the gap in feedback.md, but the workaround still ships unmarked. Fix: remove it once DataTable handles live `rows` (design-system request). Until then, mark it so it stays visible in review.",
+          "Do the words say what the person wants, in their words?: The Updated column never changes. Runs today rolls and Status swaps from Live to Degraded every few seconds, but the same row still says 'Updated 28 Nov, 14:03'. Meanwhile the new description says '…how it's running right now.' A person reading the row can't tell whether the status they just saw change is current. `AgentChange` carries no timestamp, but the page could stamp `updatedAt` when a change arrives, or relabel the column so it says what it measures. Fix: set `updatedAt: new Date().toISOString()` in `withChange`, and wrap the cell in `AnimatedText` so it doesn't snap, or rename the column with the copywriting skill.",
+          "Is every state designed?: The statuses that matter most, Live → Degraded and Degraded → Live, reach sighted people only through the glyph and label animation. The screen-reader text in `AnimatedText` (`sr-only`) changes silently, and nothing announces it. A screen-reader user won't notice that an agent degraded, which the brief asks for ('people notice them'). Announcing every count change would be noise, so the fix needs a decision. The open question is whether status changes into warning or error should go to a polite live region, and since Vita has no live-table pattern for this, it may be a design-system request.",
+          "Does everything stay in its box?: Not verified on a phone: on narrow screens DataTable shows each value in `<span className=\"min-w-0 truncate text-right\">`, and `truncate` sets `overflow: hidden`. The rolling digits of `AnimatedNumber` and the rising letters of the status `AnimatedText` travel part of a line and blur, so the clip may cut them off, though animated.tsx promises 'Never clipped'. This needs a screenshot at phone width while a value changes. If it clips, it's a DataTable issue to report upstream, not a page edit.",
+          "Does anything snap? (see it running): Done criteria not shown: I couldn't run `npm run typecheck`, `npm run lint` or `npx github:Jacopospina/vita visual agents` (shell permission was denied, and no browser was available). Nothing in the diff or feedback.md shows the builder ran them or opened the screenshots. So these stay unverified: the live behaviour in the browser, reduced motion (by code, AnimatedNumber, SwapIcon, AnimatedText and morph all fall back to an instant end state, which still shows the new value), dark mode, and 200% zoom. `npm run vita:audit` did pass: 7 files, 0 violations."
+        ]
+      },
+      "filesChanged": 2,
+      "agent": {
+        "costUsd": 0.58,
+        "reviewCostUsd": 0.5,
+        "turns": 19,
+        "minutes": 2.5,
+        "denied": 2,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  }
+}

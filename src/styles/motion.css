@@ -295,6 +295,39 @@
 }
 
 /* ------------------------------------------------------------------
+ * ORBIT: SwapIcon between the sun and the moon, a light and dark switch. The sky turns: the new glyph rises from the
+ * right along an arc as the old one sets to the left on the same arc, at the same pace, each kept upright. The
+ * switch's circle clips them, so they appear and vanish at its edge. --vita-orbit-window is that circle's radius as a
+ * share of the glyph: 100% where the glyph is half the switch, as in an icon button.
+ * ------------------------------------------------------------------ */
+@keyframes vita-orbit-in { from { rotate: 68deg } }
+@keyframes vita-orbit-out { to { rotate: -68deg } }
+@keyframes vita-orbit-upright-in { from { rotate: -68deg } }
+@keyframes vita-orbit-upright-out { to { rotate: 68deg } }
+.vita-orbit { position: absolute; inset: 0; pointer-events: none; clip-path: circle(var(--vita-orbit-window, 100%)); }
+/* The arc's centre sits 2 glyphs below the glyph: a 68° turn carries a glyph clear of a switch 2.8 times its size. */
+.vita-orbit > span { position: absolute; inset: 0; display: flex; transform-origin: 50% 250%; }
+.vita-orbit > span > span { display: flex; flex: 1; align-items: center; justify-content: center; }
+.vita-orbit > span, .vita-orbit > span > span { animation-duration: var(--vita-duration-expressive); animation-timing-function: var(--vita-ease-expressive); animation-fill-mode: both; }
+.vita-orbit-in { animation-name: vita-orbit-in; }
+.vita-orbit-in > span { animation-name: vita-orbit-upright-in; }
+.vita-orbit-out { animation-name: vita-orbit-out; }
+.vita-orbit-out > span { animation-name: vita-orbit-upright-out; }
+/* A theme swap cross-fades a still image of the page. The turning sky stays live above it instead, or the old glyph
+   would linger in the image while it sets. */
+:root[data-vita-swapping] .vita-orbit { view-transition-name: var(--vita-orbit-name); view-transition-class: vita-orbit; }
+::view-transition-old(*.vita-orbit) { display: none; }
+::view-transition-new(*.vita-orbit) { animation: none; }
+/* Above that cross-fade the setting glyph keeps the old theme's ink (SwapIcon reads it before the swap): it sets while
+   the page still shows the old theme, where the new ink would vanish. */
+:root[data-vita-swapping] .vita-orbit-out { color: var(--vita-orbit-ink, currentColor); }
+@media (prefers-reduced-motion: reduce) {
+  /* Outranks the track's own display: flex, or both glyphs would show at once. */
+  .vita-orbit > .vita-orbit-out { display: none; }
+  .vita-orbit > span, .vita-orbit > span > span { animation: none; }
+}
+
+/* ------------------------------------------------------------------
  * GLOW: a decorative callout's ambient light. Big, ultra-light circles in Sofia's water, on the LEFT only,
  * drifting slowly. Pre-blurred radial gradients (never a filter) that only move: nothing is repainted per frame.
  * Paused off-screen (data-paused, set by an IntersectionObserver) and still under reduced motion.
