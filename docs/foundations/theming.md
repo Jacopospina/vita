@@ -28,7 +28,7 @@ setup_files: [src/styles/theme.css]
 | `--vita-warmth` | `0` | The screen's white point, from `-1` (cool) to `1` (warm): one tint over everything, every colour keeps its hue |
 | `--vita-hue-success/warning/error/info` | `147 / 50 / 29 / 257` | Support colors (keep their meaning) |
 | `--vita-radius` | `0.5rem` | Every corner, including pills (tags, chips, capsules square off at 0) and icon tiles (always proportional to their size) |
-| `--vita-density` | `1` | Control heights and insets fully; padding, margin and gap at half strength (never below 90%). Floored at 1.1 on touch |
+| `--vita-density` | `1` | Control heights, insets, padding, margin and gap, all by the same amount. Floored at 1.1 on touch |
 | `--vita-font-sans` / `-mono` / `-numeric` | Google Sans Flex / Code / Code | Typefaces |
 | `--vita-type-base` / `-ratio` | `0.8125rem` / `1.2` | The whole type ramp (13px body: desktop-native). Floored at 16px on touch |
 | `--vita-motion-scale` | `1` | Every duration (0 = off) |
