@@ -26,7 +26,7 @@ Vita transitions every property change by default and morphs variants. Your job 
 
 Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, Accordion, RightPanel, Toggle, Button press, Skeleton. **Keep their animation as it ships,** because it already follows Vita's choreography and anything added on top fights it.
 
-## Step 3: pick tokens, which follow the motion scale and reduced motion
+## Step 3: pick only tokens, which follow the motion scale and reduced motion
 
 | Situation | Classes |
 |---|---|
