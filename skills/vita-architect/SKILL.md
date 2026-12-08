@@ -78,7 +78,7 @@ Design how it feels to use, not only how it looks. The `vita-psychology` skill h
 | Many records | `DataTable` + `Pagination` |
 | Few key/value rows | `StructuredList` |
 | Rows with one action | `ContainedList` |
-| Confirm destructive | `ConfirmModal danger` |
+| Destructive and irreversible | `ConfirmModal danger` (the rest: *Destructive or not?* below) |
 | Edit alongside the page | `RightPanel` |
 | "Done": the person's own action worked (worth reading, often Undo) | `toast` |
 | A system state to glance at: connected, syncing, progress | `capsule` (icon · title · live story), one at a time, updated in place |
@@ -95,6 +95,14 @@ Design how it feels to use, not only how it looks. The `vita-psychology` skill h
 3. **A state to glance at, reported by the system (often with progress)?** `capsule`; nothing to read, no action.
 
 Never both for one event. A capsule that turns into a failure hands over to an `InlineNotification`; it never shows an error itself. Details: `.vita/docs/patterns/notifications.md`.
+
+## Destructive or not? Decide by what the person loses
+
+1. **Does something end or go away?** Delete, remove, revoke, disconnect, discard, cancel a run, end a call, leave a workspace, log out: destructive. Archive, hide, close, sort, filter, mark as read: not, since nothing is lost.
+2. **Can they get it back on their own?** At once → act, then a `toast` with Undo. Later, by doing it again (log back in, reconnect) → act, no confirmation. Never → `ConfirmModal danger` naming the object and what goes with it.
+3. **Does someone else feel it before Undo could help?** Removing a member, revoking a key a service is using → confirm, naming who it affects.
+
+Destructive is always red (`danger` button, `MenuItem danger`, a red row), last, after a separator, never beside the primary. Log out is destructive but recoverable: red and last, with no confirmation (unsaved work keeps its "Discard changes?" check); details in `.vita/docs/patterns/common-actions.md`.
 
 ## Page skeleton (use this shape)
 

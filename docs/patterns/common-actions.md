@@ -35,6 +35,7 @@ related: [button, menu-buttons, dialogs, notifications]
 | Leave / discard | none, ×, Esc or navigation |, | Only with unsaved changes: "Discard changes?" | Return to the previous state |
 | Delete (reversible) | "Delete" | menu item, danger | **none**; toast with **Undo** (8s) | Item removed, toast |
 | Delete (irreversible) | "Delete {object}" | danger in `ConfirmModal` | Yes, stating the consequence | Toast "3 agents deleted" |
+| Log out | "Log out" | danger, last, after a separator | none: logging back in restores it | The log-in page |
 | Duplicate (⌘D) | "Duplicate" | menu item | none | New item opens as "Copy of …" |
 | Export / download | "Export" / "Download {format}" | tertiary or MenuButton | none | Inline loading, then the browser download |
 | Share | "Share" | secondary + `Share` | none | Popover with link + copy |
