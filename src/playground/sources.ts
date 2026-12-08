@@ -77,8 +77,10 @@ export interface TokenRef {
   utility: string
 }
 
-const tokensCss = styles["/src/styles/tokens.css"] ?? ""
-const colorNames = new Set([...tokensCss.matchAll(/--vita-([a-z0-9-]+):\s*(?:oklch|color-mix|var\(--vita-foreground)/g)].map((m) => m[1]))
+// A colour is whatever the theme turns into a colour utility, so a token written as another token (selected-foreground
+// is primary-subtle-foreground) still counts.
+const themeCss = styles["/src/styles/vita.css"] ?? ""
+const colorNames = new Set([...themeCss.matchAll(/--color-([a-z0-9-]+):\s*var\(--vita-\1\)/g)].map((m) => m[1]))
 
 function classify(prefix: string, name: string): TokenRef | null {
   if (["bg", "text", "border", "ring", "outline", "fill", "from", "to", "via", "border-l", "border-t", "border-b", "border-r", "decoration", "placeholder"].includes(prefix) && colorNames.has(name))

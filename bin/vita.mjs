@@ -99,7 +99,8 @@ function installComponents(ids) {
 }
 function allComponentIds() {
   const ids = []
-  for (const dir of ["ui", "blocks"]) for (const f of fs.readdirSync(path.join(PKG, "src/registry", dir))) ids.push(`${dir}/${f.replace(/\.tsx?$/, "")}`)
+  // Hooks too: one that no component imports (usePageTransition) would otherwise never reach the product.
+  for (const dir of ["ui", "blocks", "hooks"]) for (const f of fs.readdirSync(path.join(PKG, "src/registry", dir))) ids.push(`${dir}/${f.replace(/\.tsx?$/, "")}`)
   return ids
 }
 function pm() {

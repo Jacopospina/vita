@@ -24,8 +24,8 @@ avoid_when:
 |---|---|---|
 | Surfaces | `background` · `layer-1..3` · `raised` · `field` · `inverse` · `overlay` | Each nesting steps one layer. Floating things use `raised`. Fields are white at low opacity (55% light, 6% dark), so the surface beneath shows through. |
 | Text | `foreground` · `muted-foreground` · `helper` · `placeholder` · `disabled-foreground` | Two text levels per region at most. |
-| Interactive | `primary` (+ `-hover` `-active` `-foreground` `-subtle`) · `secondary` (a faint primary wash with primary text) · `link` · `focus` | Brand color means "you can act here". Its label, `primary-foreground`, is white, or black on a light brand. |
-| State | `hover` · `active` · `selected` · `selected-foreground` | Translucent washes that work on any layer. |
+| Interactive | `primary` (+ `-hover` `-active` `-foreground` `-subtle` `-subtle-foreground`) · `secondary` (a faint primary wash with primary text) · `link` · `focus` | Brand color means "you can act here". Its label, `primary-foreground`, is white, or black on a light brand; `primary-subtle-foreground` is primary text on the wash (brand tags). |
+| State | `hover` · `active` · `selected` · `selected-foreground` | Hover and pressed are translucent washes that work on any layer. Selection is the primary wash, or the solid primary inside `selection-solid` (rule 5). |
 | Divider | `divider` | The alt border for lines inside a container (row separators, inner dividers). Softer than `border`, translucent so it works on any layer; firmer in increased contrast. |
 | Icon surface | `icon-surface` · `icon-surface-solid` | The IconPlaceholder tile. `icon-surface` (tint) is a faint dark wash (5% black) for white surfaces; `icon-surface-solid` is a white tile for grey list groups. Both are faint lifts in dark mode. |
 | Support | `success` · `warning` · `error` · `info` (+ `-subtle`, `-foreground`) · `on-color` | Status only. Text on tints uses `-foreground`; text on a solid fill uses `on-color`, white whatever the brand. |
@@ -55,6 +55,7 @@ One map from meaning to colour and glyph, used by every status surface (`registr
 2. **One accent.** No secondary brand colors. Charts use the palette; everything else uses semantic tokens.
 3. **Status colors are reserved.** Green is success, red is error, destructive or left to do (a `Counter`), orange is warning. A red "Sale" badge is a bug.
 4. **Dark mode is its own palette.** Surfaces get lighter as they rise; system colors brighten. Never write `dark:` overrides.
+5. **Selection takes the solid primary on grey.** The wash is mixed for the page, so on a grey container (layer-2 and up) it reads brighter than the card in light mode and darker than it in dark mode. Give that container `selection-solid` and its selected rows take the primary, the brand's 500 step, with its label colour; `ListGroup` already does.
 
 ## Contrast
 

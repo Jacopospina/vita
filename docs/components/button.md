@@ -50,6 +50,7 @@ related: [menu-buttons, link, modal, common-actions]
 6. **Disabled buttons need a reason.** If the reason isn't obvious, keep the button enabled and validate on click, or wrap it in a Tooltip (see *Disabled states*).
 7. **Full width only inside a panel, dialog or popover** (their `ActionBar`), surfaces above the page. In page content, a login form included, a button is as wide as its label: `lg` or `xl`, never `fullWidth`.
 8. **Icon-only = `IconButton`** with a required `label`, which becomes the tooltip and the accessible name. Use icon-only only for universally understood glyphs or dense toolbars.
+9. **On the primary, a button turns white.** Inside `OnPrimary` (a selected row in a list group, a person's chat bubble, a table's selection bar) every variant keeps its shape in the primary's foreground, and a fill that would merge with the blue gets a white edge.
 
 ## On touch
 

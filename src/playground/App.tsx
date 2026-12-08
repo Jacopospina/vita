@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/registry/ui/tooltip"
 import { useSunTheme } from "@/registry/hooks/use-sun-theme"
 import { useWeatherTint } from "@/registry/hooks/use-weather-tint"
 import { swapAppearance } from "@/registry/lib/appearance"
+import { usePageTransition } from "@/registry/hooks/use-page-transition"
 import { VitaMark } from "@/brand/vita-mark"
 import { Toaster } from "@/registry/ui/notification"
 import { Counter } from "@/registry/ui/counter"
@@ -62,36 +63,26 @@ const navSections: SideNavigationSection[] = [
 
 const fade = (shown: boolean) => (shown ? "duration-moderate-01 ease-productive-enter" : "opacity-0 duration-fast-01 ease-productive-exit")
 
+/** The page a hash points at, as "section/slug": the same page reached by two links is one page. */
+function readRoute(): string {
+  const path = window.location.hash.replace(/^#\/?/, "")
+  const [section, slug] = (moved[path] ?? path).split("/")
+  if (section === "guidelines") return "guidelines/"
+  if (section === "setup" && !isPublished && parts.some((p) => p.id === slug)) return `setup/${slug}`
+  if (section && slug && section in manifest) return `${section}/${slug}`
+  return "guidelines/" // unknown or empty → About Vita
+}
+
 function useRoute() {
-  const read = (): [Route, string] => {
-    const path = window.location.hash.replace(/^#\/?/, "")
-    const [section, slug] = (moved[path] ?? path).split("/")
-    if (section === "guidelines") return ["guidelines", ""]
-    if (section === "setup" && !isPublished && parts.some((p) => p.id === slug)) return ["setup", slug]
-    if (section && slug && section in manifest) return [section as Section, slug]
-    return ["guidelines", ""] // unknown or empty → About Vita
-  }
-  const [route, setRoute] = React.useState(read)
-  const [leaving, setLeaving] = React.useState(false)
+  const [route, setRoute] = React.useState(readRoute)
   React.useEffect(() => {
-    let t: number | undefined
-    // Leave (major containers sink out in sequence) → swap → enter (they rise in, staggered).
-    const on = () => {
-      setLeaving(true)
-      window.clearTimeout(t)
-      t = window.setTimeout(() => {
-        setRoute(read())
-        setLeaving(false)
-        document.getElementById("main-content")?.scrollTo({ top: 0 })
-      }, 200)
-    }
+    const on = () => setRoute(readRoute())
     window.addEventListener("hashchange", on)
-    return () => {
-      window.removeEventListener("hashchange", on)
-      window.clearTimeout(t)
-    }
+    return () => window.removeEventListener("hashchange", on)
   }, [])
-  return [...route, leaving] as const
+  const [shown, leaving] = usePageTransition(route, { onSwap: () => document.getElementById("main-content")?.scrollTo({ top: 0 }) })
+  const [section, slug] = shown.split("/") as [Route, string]
+  return [section, slug, leaving] as const
 }
 
 export function App() {

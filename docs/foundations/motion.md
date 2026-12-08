@@ -37,7 +37,7 @@ avoid_when:
 2. **Variants morph.** Changing a button from secondary to primary, sm to lg, or light to dark transforms the same element; nothing is swapped.
 3. **Indicators slide.** The tab underline and the segmented-control pill travel between options.
 4. **Lists re-flow.** Re-sorting a table glides each row to its new place (View Transitions via `morph()`).
-5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in from blur, 60ms apart.
+5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in from blur, 70ms apart (`usePageTransition`, below).
 6. **Everything enters and leaves.** Components mount with an entrance (rise, scale or slide) and play an exit before they disappear, dismissed notifications, removed tags, deleted files.
 
 ## Text choreography
@@ -50,13 +50,14 @@ avoid_when:
 
 1. **Indicators stay mounted.** Checkmarks, radio dots, selected marks and menu checks scale and fade in *and* out; they never unmount on state change.
 2. **Icons morph.** `SwapIcon` turns the old glyph into the new one, outline into outline (copy → check, menu → close): pieces fold away or grow in, nothing cross-fades. `<Icon draw="in">` for icons that appear on their own. Checkmarks (`DrawnMark`) draw on select and un-draw on clear.
-3. **Static layout never moves.** Nothing glides into place on load or reflow. Lists that gain, lose or reorder items glide them instead (`Stack flip`, chat threads, toast stacks, chips, filtered options).
-4. **Controls that come and go keep their slot.** Clear buttons, shortcut hints, counts and batch bars fade and scale, then give their space back smoothly.
-5. **The space closes with the item.** A dismissed tag shrinks out of its row (`collapseOut`), gap included, so a search field that fills the row widens with it instead of snapping.
-6. **Messages drop in and drop out.** Every field reserves one line for its message; the message slides down, its letters cascade in one after another (blur → sharp) and its icon draws its path, the exit reverses it, letters staggering downward and the icon un-drawing.
-7. **Branches expand.** Tree and disclosure content open and close with `reveal` / `reveal-open`.
-8. **Focus settles in.** Focus rings arrive over 400ms, from wide and transparent to tight and solid.
-9. **Colour moves as one.** The element that sets a colour transitions it; the text and glyphs inside (labels, letters, icon paths) follow in the same frame instead of each lagging a transition behind, so a button turning red is never red with blue letters.
+3. **The sun and the moon travel.** A light and dark switch is the sky turning, not one shape becoming another: `SwapIcon` carries the new glyph in from the right along an arc as the old one sets to the left, both clipped by the switch's circle. Where the glyph isn't half the switch, set `--vita-orbit-window` to the circle's radius as a share of the glyph.
+4. **Static layout never moves.** Nothing glides into place on load or reflow. Lists that gain, lose or reorder items glide them instead (`Stack flip`, chat threads, toast stacks, chips, filtered options).
+5. **Controls that come and go keep their slot.** Clear buttons, shortcut hints, counts and batch bars fade and scale, then give their space back smoothly.
+6. **The space closes with the item.** A dismissed tag shrinks out of its row (`collapseOut`), gap included, so a search field that fills the row widens with it instead of snapping.
+7. **Messages drop in and drop out.** Every field reserves one line for its message; the message slides down, its letters cascade in one after another (blur → sharp) and its icon draws its path, the exit reverses it, letters staggering downward and the icon un-drawing.
+8. **Branches expand.** Tree and disclosure content open and close with `reveal` / `reveal-open`.
+9. **Focus settles in.** Focus rings arrive over 400ms, from wide and transparent to tight and solid.
+10. **Colour moves as one.** The element that sets a colour transitions it; the text and glyphs inside (labels, letters, icon paths) follow in the same frame instead of each lagging a transition behind, so a button turning red is never red with blue letters.
 
 ## Enter & exit
 
@@ -65,6 +66,8 @@ avoid_when:
 | `stagger` | A container whose children should enter in sequence (and leave in sequence under `data-leaving`) |
 | `animate-enter-*` / `animate-exit-*` | Single elements: surface (popovers, menus), list (dropdowns), slide-up (notifications, toasts), panel (side panels), fade |
 | `useExit()` | Play the exit before removing something from the DOM |
+| `usePageTransition` | A page change: the page on screen leaves, then the next one enters |
+| `Pending` | A region waiting for its content: nothing, then its Skeletons, then the content |
 
 ## Gravity
 
@@ -112,15 +115,38 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 3. **Origin matters.** Popovers grow from their trigger; panels slide from their edge.
 4. **Stagger, don't swarm.** 35ms between digits or words, at most 6 items in a group.
 
+### Page transition
+
+`usePageTransition` runs it: `leaving` goes on the page's container as `data-leaving`, around a `stagger` that holds the page's major regions. The header and side nav sit outside it and stay still, so people keep their place.
+
+1. **The old page leaves first.** Its regions sink out in reading order, `duration-fast-02` each and 20ms apart, so the eye lets go of them before anything new arrives.
+2. **The new page rises in.** 200ms after the change it takes the old one's place at the top of the scroll, its regions rising from blur 70ms apart, so people read it in the order it arrives.
+3. **The latest page wins.** A second change during the leave skips the page in between, so a quick double click never flashes a page nobody asked for.
+
+### Page loading
+
+`Pending` runs it in each region that waits, on the timeline in [Loading](#/patterns/loading).
+
+1. **The frame first.** The page header and everything already known enter with the page, so people see where they are at once.
+2. **Nothing for short waits.** For its first 300ms a waiting region shows nothing yet keeps its space, so a fast answer never flashes a placeholder and nothing shifts when it fills.
+3. **Placeholders arrive like content.** Its Skeletons, in the content's shape, rise in like the page's other regions, never a spinner or an orb over the whole page.
+4. **Content takes their place.** It rises in from blur while the placeholder fades out under it, fast, so the eye stays where it lands.
+5. **Content that goes leaves first.** A new query sinks the old content out like a page leaving, then the wait starts again.
+
 > [!NOTE] Reduced motion keeps color and opacity fades but removes movement, morphs and staggers. Feedback still happens.
 
 ## Using it
 
 ```tsx
 import { morph } from "@/components/vita/hooks/use-morph"
+import { usePageTransition } from "@/components/vita/hooks/use-page-transition"
 import { AnimatedNumber, AnimatedText } from "@/components/vita/animated"
+import { Pending, SkeletonText } from "@/components/vita/loading"
 
 morph(() => setSort(next))            // rows with view-transition-name glide
 <AnimatedNumber value={runs} />       // 1,284 → 1,302 rolls
 <AnimatedText>{status}</AnimatedText> // "Deploying" → "Live" reveals
+const [shown, leaving] = usePageTransition(path) // the old page leaves, then the new one enters
+<main data-leaving={leaving || undefined}><Page path={shown} /></main>
+<Pending ready={!!runs} placeholder={<SkeletonText lines={3} />}>{runs && <Runs runs={runs} />}</Pending>
 ```

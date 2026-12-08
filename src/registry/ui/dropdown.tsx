@@ -3,6 +3,7 @@ import { useFlip } from "@/registry/hooks/use-flip"
 import { Select as SelectPrimitive, Popover as PopoverPrimitive } from "radix-ui"
 import { ChevronDown, Close, type IconType } from "@/registry/icons"
 import { cn } from "@/registry/lib/utils"
+import { OnPrimaryContext } from "@/registry/lib/on-primary"
 import { EmptyState } from "@/registry/ui/empty-state"
 import { useControllable } from "@/registry/hooks/use-controllable"
 import { useHoldToPick } from "@/registry/hooks/use-hold-to-pick"
@@ -49,8 +50,10 @@ export function Dropdown({ items, value, defaultValue, onValueChange, placeholde
   const selected = items.find((i) => i.value === current)
   const [open, setOpen] = React.useState(false)
   const hold = useHoldToPick({ open: () => setOpen(true) })
+  // Inline, it has no field of its own: on a primary container its label, value and chevron sit on the blue.
+  const onPrimary = React.useContext(OnPrimaryContext) && type === "inline"
   return (
-    <FieldShell {...field} filled={!!selected || type === "inline"} bare={type === "inline"} floatOnFocus={false} className={className}>
+    <FieldShell {...field} filled={!!selected || type === "inline"} bare={type === "inline"} floatOnFocus={false} className={cn(onPrimary && "on-primary", className)}>
       {(a11y) => (
         <SelectPrimitive.Root value={current} onValueChange={setCurrent} disabled={disabled} open={open} onOpenChange={setOpen}>
           <SelectPrimitive.Trigger

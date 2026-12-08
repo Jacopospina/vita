@@ -42,12 +42,12 @@ export function StructuredList({ columns, rows, selectable, value, onValueChange
               tabIndex={selectable ? 0 : undefined}
               onClick={selectable ? () => onValueChange?.(r.id) : undefined}
               onKeyDown={selectable ? (e) => (e.key === " " || e.key === "Enter") && onValueChange?.(r.id) : undefined}
-              className={cn("border-b border-border-subtle", selectable && "cursor-pointer hover:bg-hover focus-ring-inset", selected && "bg-selected hover:bg-selected")}
+              className={cn("border-b border-border-subtle", selectable && "cursor-pointer hover:bg-hover focus-ring-inset", selected && "bg-selected text-selected-foreground hover:bg-selected [--vita-ring:var(--vita-selected-foreground)]")}
             >
               {r.cells.map((c, i) => (
-                <td key={i} className={cn(cell, i === 0 ? "font-medium text-foreground" : "text-muted-foreground")}>{c}</td>
+                <td key={i} className={cn(cell, i === 0 && "font-medium", !selected && (i === 0 ? "text-foreground" : "text-muted-foreground"))}>{c}</td>
               ))}
-              {selectable && <td className={cell}><DrawnMark on={selected} className="text-primary" /></td>}
+              {selectable && <td className={cell}><DrawnMark on={selected} className={selected ? undefined : "text-primary"} /></td>}
             </tr>
           )
         })}

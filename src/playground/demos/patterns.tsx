@@ -34,7 +34,7 @@ import { InlineNotification, toast } from "@/registry/ui/notification"
 import { gotcha } from "@/registry/ui/gotcha"
 import { ConfirmModal } from "@/registry/ui/modal"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs"
-import { Skeleton, SkeletonText, InlineLoading } from "@/registry/ui/loading"
+import { Pending, Skeleton, InlineLoading } from "@/registry/ui/loading"
 import { Tooltip } from "@/registry/ui/tooltip"
 import { Icon } from "@/registry/ui/icon"
 import { StructuredList } from "@/registry/ui/structured-list"
@@ -262,11 +262,28 @@ function LoadingPatternDemo() {
       <Grid gutter="narrow">
         {[0, 1, 2].map((i) => (
           <Column key={i} sm={4} md={4} lg={5}>
-            <Tile className="h-32">{loaded ? <><Text variant="footnote" tone="muted">{["Runs today", "Handoffs", "Resolved"][i]}</Text><Text variant="title-1" className="tabular-nums">{[128, 42, 87][i]}</Text></> : <><Skeleton shape="text" className="w-1/3" /><Skeleton className="mt-2 h-8 w-1/2" /></>}</Tile>
+            <Tile className="h-32">
+              <Pending
+                ready={loaded}
+                placeholder={
+                  <Stack gap="xs">
+                    <Text variant="footnote" as="div"><Skeleton shape="text" className="inline-block w-1/3 align-middle" /></Text>
+                    <Text variant="title-1" as="div"><Skeleton className="inline-block h-6 w-1/2 align-middle" /></Text>
+                  </Stack>
+                }
+              >
+                <Stack gap="xs">
+                  <Text variant="footnote" tone="muted">{["Runs today", "Handoffs", "Resolved"][i]}</Text>
+                  <Text variant="title-1" className="tabular-nums">{[128, 42, 87][i]}</Text>
+                </Stack>
+              </Pending>
+            </Tile>
           </Column>
         ))}
       </Grid>
-      {loaded ? <Text tone="muted">Content loaded, layout didn't shift.</Text> : <SkeletonText lines={2} />}
+      <Pending ready={loaded} placeholder={<Text as="div"><Skeleton shape="text" className="inline-block w-64 max-w-full align-middle" /></Text>}>
+        <Text tone="muted">Content loaded, layout didn't shift.</Text>
+      </Pending>
     </Stack>
   )
 }
@@ -562,6 +579,21 @@ function ControlRows() {
   )
 }
 
+const agentRows = [
+  { id: "triage", title: "Support triage", subtitle: "Support inbox · Live", tone: "brand" },
+  { id: "refunds", title: "Refund assistant", subtitle: "Help center · Awaiting approval", tone: "brand" },
+  { id: "notes", title: "Sales call notes", subtitle: "CRM · Draft", tone: "neutral" },
+] as const
+
+function SelectedRows() {
+  const [open, setOpen] = React.useState<string>("triage")
+  return (
+    <ListGroup className="max-w-xl">
+      {agentRows.map((a) => <ListItem key={a.id} icon={Bot} tone={a.tone} title={a.title} subtitle={a.subtitle} selected={a.id === open} onClick={() => setOpen(a.id)} />)}
+    </ListGroup>
+  )
+}
+
 patternDemos["components/icon-placeholder"] = [
   {
     title: "Sizes, small, medium, large",
@@ -606,8 +638,8 @@ patternDemos["components/icon-placeholder"] = [
   },
 ]
 
-// The List item component page shows the same live rows as the pattern.
-patternDemos["components/list-item"] = patternDemos["patterns/list-items"]
+// The List item component page shows the pattern's live rows, then selection, which a settings page never uses.
+patternDemos["components/list-item"] = [...patternDemos["patterns/list-items"], { title: "A selected row", render: () => <SelectedRows /> }]
 
 export { IconButton }
 
