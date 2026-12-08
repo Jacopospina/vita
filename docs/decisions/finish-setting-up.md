@@ -13,7 +13,7 @@ related: [content, theming, installation, skills]
 - **One row gathers them.** "Finish setting up Vita" sits at the top of the docs menu and opens what's left in place, each part leading to the page that teaches it. It leaves once all three are taught.
 - **Agents say it too.** Before writing UI, an agent tells the maker which parts it doesn't know yet, and the skill that teaches each.
 - **Installing closes the way in.** Once a `vita/` folder exists, Installation leaves the docs menu, the header and the About page. Start making opens the docs instead.
-- **The published site stays as it is.** It has no maker of its own, so it never shows the row and always offers Installation.
+- **The published site keeps Installation.** It has no maker of its own, so it never shows the row.
 
 ## Why
 
