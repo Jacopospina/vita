@@ -9,7 +9,7 @@ use_when:
 avoid_when:
   - The AI is working without sound → Thinking
   - A recording's playback position → a progress control
-  - Decoration with no real sound behind it
+  - Decoration with no real sound behind it → leave it out, since a waveform means audio is flowing
 related: [voice-conversation, mic-selector, thinking]
 ---
 

@@ -7,7 +7,7 @@ use_when:
   - Pages nested ≥ 3 levels deep (Workspace / Projects / Q3 forecast)
   - Detail pages reached from a list, where "up" is meaningful
 avoid_when:
-  - Flat products (≤ 2 levels) → the side nav already tells users where they are
+  - Flat products (≤ 2 levels) → no breadcrumb, since the side nav already tells users where they are
   - Showing history ("back") → browser back / explicit Back button in flows
   - Steps in a process → ProgressIndicator
 related: [ui-shell-left-panel, tabs]

@@ -118,7 +118,7 @@
         "Always"
       ],
       "avoid_when": [
-        "Never \"add accessibility later\""
+        "Never \"add accessibility later\" → check it before calling UI done"
       ]
     },
     {
@@ -132,8 +132,8 @@
         "Coloring anything, via semantic utilities (bg-layer-1, text-muted-foreground, border-border-subtle)"
       ],
       "avoid_when": [
-        "Palette colors in product code (bg-blue-500) → they don't exist as utilities",
-        "Hex/rgb/oklch literals → forbidden",
+        "Palette colors in product code (bg-blue-500) → semantic tokens, since palette utilities don't exist",
+        "Hex/rgb/oklch literals → only semantic tokens",
         "Color as the only carrier of meaning → pair it with an icon and text"
       ]
     },
@@ -189,8 +189,8 @@
         "Icon-only controls with universal meaning (close, search, menu, overflow), always with a tooltip"
       ],
       "avoid_when": [
-        "Other icon libraries → forbidden",
-        "Decorating headings or list items",
+        "Other icon libraries → only Vita's icons",
+        "Decorating headings or list items → the words alone",
         "Large illustrative use → Pictogram"
       ]
     },
@@ -223,7 +223,7 @@
       "avoid_when": [
         "Switching transitions off on a component → tune duration or easing instead",
         "Raw durations or cubic-beziers (duration-300, ease-[...]) → use tokens",
-        "Decorative loops, parallax, attention-seeking bounces"
+        "Decorative loops, parallax, attention-seeking bounces → motion only where something changes"
       ]
     },
     {
@@ -255,8 +255,8 @@
         "Any padding, margin or gap"
       ],
       "avoid_when": [
-        "Arbitrary values like p-[13px] → forbidden",
-        "Off-scale steps (p-5, gap-7, m-9) → the audit rejects them"
+        "Arbitrary values like p-[13px] → only steps on the scale",
+        "Off-scale steps (p-7, gap-7, m-9) → a step on the scale, since the audit rejects the rest"
       ]
     },
     {
@@ -288,7 +288,7 @@
         "Any text, pick the ROLE (title-2, body, caption), not a size"
       ],
       "avoid_when": [
-        "Tailwind sizes (text-sm, text-2xl) → they don't exist in Vita",
+        "Tailwind sizes (text-sm, text-2xl) → a role such as body or caption, since those sizes don't exist in Vita",
         "Changing size to create emphasis inside a paragraph → use font-medium or font-semibold"
       ]
     },
@@ -404,7 +404,7 @@
         "Detail pages reached from a list, where \"up\" is meaningful"
       ],
       "avoid_when": [
-        "Flat products (≤ 2 levels) → the side nav already tells users where they are",
+        "Flat products (≤ 2 levels) → no breadcrumb, since the side nav already tells users where they are",
         "Showing history (\"back\") → browser back / explicit Back button in flows",
         "Steps in a process → ProgressIndicator"
       ],
@@ -629,7 +629,7 @@
         "Few rows of key/value details → StructuredList",
         "Heterogeneous items with one action each → ContainedList",
         "Visual browsing → Tile grid",
-        "One column → it's a list"
+        "One column → a List or ContainedList"
       ],
       "related": [
         "pagination",
@@ -937,7 +937,7 @@
       "avoid_when": [
         "The AI is working without sound → Thinking",
         "A recording's playback position → a progress control",
-        "Decoration with no real sound behind it"
+        "Decoration with no real sound behind it → leave it out, since a waveform means audio is flowing"
       ],
       "related": [
         "voice-conversation",
@@ -1035,7 +1035,7 @@
         "A couple of options next to a control → Popover",
         "Long forms or multi-step flows → a page",
         "Success messages → toast",
-        "Opening a modal from a modal → never"
+        "Opening a modal from a modal → a disclosure inside it, or the flow as a page"
       ],
       "related": [
         "dialogs",
@@ -1489,7 +1489,7 @@
         "A single action → Button loading / InlineLoading",
         "Measurable progress → ProgressBar",
         "Anything under 300ms → show nothing",
-        "Spinners → they belong to the old world (the audit rejects them)"
+        "Spinners → Thinking or a Skeleton (the audit rejects spinners)"
       ],
       "related": [
         "inline-loading",
@@ -1627,7 +1627,7 @@
         "Every authenticated product screen (inside Shell)"
       ],
       "avoid_when": [
-        "Building a custom top bar → forbidden",
+        "Building a custom top bar → only this Header",
         "Page-level titles and actions → PageHeader (inside the main area)",
         "Marketing sites → a marketing header block"
       ],
@@ -1742,7 +1742,7 @@
         "Any page, table, card or panel that exposes actions"
       ],
       "avoid_when": [
-        "Inventing a new placement or verb for an action that already has one here"
+        "Inventing a new placement or verb for an action that already has one here → use the one here"
       ],
       "related": [
         "button",
@@ -1762,7 +1762,7 @@
         "Any time UI needs to appear on top of the current page"
       ],
       "avoid_when": [
-        "Content that could simply live on the page"
+        "Content that could simply live on the page → keep it on the page"
       ],
       "related": [
         "modal",
@@ -1804,8 +1804,8 @@
         "Secondary details that would clutter a summary"
       ],
       "avoid_when": [
-        "Hiding required fields",
-        "Hiding errors or critical information"
+        "Hiding required fields → keep them in view",
+        "Hiding errors or critical information → keep it in view"
       ],
       "related": [
         "accordion",
@@ -1848,7 +1848,7 @@
         "A table, list, dashboard widget or page has nothing to show"
       ],
       "avoid_when": [
-        "Showing a blank area or a lonely \"No data\""
+        "Showing a blank area or a lonely \"No data\" → a designed empty state with a next step"
       ],
       "related": [
         "data-table",
@@ -1892,7 +1892,7 @@
       ],
       "avoid_when": [
         "Consumer/first-time flows → default form style (more whitespace, calmer)",
-        "Mixing with default fields in the same form"
+        "Mixing with default fields in the same form → one field style per form"
       ],
       "related": [
         "form",
@@ -2016,7 +2016,7 @@
         "Any view that fetches data"
       ],
       "avoid_when": [
-        "Blocking the whole page for partial data"
+        "Blocking the whole page for partial data → skeletons only in the regions still loading"
       ],
       "related": [
         "thinking",
@@ -2102,7 +2102,7 @@
         "Too many tags/actions/items for the space"
       ],
       "avoid_when": [
-        "Truncating labels, errors, buttons, or anything the user must read to act"
+        "Truncating labels, errors, buttons, or anything the user must read to act → wrap it or redesign the space"
       ],
       "related": [
         "tooltip",
@@ -2124,7 +2124,7 @@
         "Values set by the system or by someone with more permissions"
       ],
       "avoid_when": [
-        "Using disabled fields to display data (low contrast, not selectable)"
+        "Using disabled fields to display data (low contrast, not selectable) → a read view, or a read-only field in a form"
       ],
       "related": [
         "disabled-states",

@@ -7,8 +7,8 @@ use_when:
   - Reinforcing an action or a status label
   - Icon-only controls with universal meaning (close, search, menu, overflow), always with a tooltip
 avoid_when:
-  - Other icon libraries → forbidden
-  - Decorating headings or list items
+  - Other icon libraries → only Vita's icons
+  - Decorating headings or list items → the words alone
   - Large illustrative use → Pictogram
 ---
 

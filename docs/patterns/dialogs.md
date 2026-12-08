@@ -5,7 +5,7 @@ status: stable
 use_when:
   - Any time UI needs to appear on top of the current page
 avoid_when:
-  - Content that could simply live on the page
+  - Content that could simply live on the page → keep it on the page
 related: [modal, ui-shell-right-panel, popover, notification]
 ---
 

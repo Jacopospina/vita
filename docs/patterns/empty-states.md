@@ -6,7 +6,7 @@ import: "import { EmptyState } from \"@/components/vita/empty-state\""
 use_when:
   - A table, list, dashboard widget or page has nothing to show
 avoid_when:
-  - Showing a blank area or a lonely "No data"
+  - Showing a blank area or a lonely "No data" → a designed empty state with a next step
 related: [data-table, search, filtering, thinking]
 ---
 

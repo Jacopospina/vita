@@ -6,7 +6,7 @@ import: "import { PageHeader } from \"@/components/vita/page-header\""
 use_when:
   - Any page, table, card or panel that exposes actions
 avoid_when:
-  - Inventing a new placement or verb for an action that already has one here
+  - Inventing a new placement or verb for an action that already has one here → use the one here
 related: [button, menu-buttons, dialogs, notifications]
 ---
 

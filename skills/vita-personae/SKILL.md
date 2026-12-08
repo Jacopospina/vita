@@ -53,9 +53,8 @@ Write `vita/taxonomy.json` (schema in `vita/taxonomy.json` from the template):
 
 Rules:
 
-- One concept, one word.
-- Prefer the users' word over the team's.
-- Never two terms for the same thing in the UI.
+- One concept, one word, everywhere in the UI, because people read two terms as two different things.
+- Prefer the users' word over the team's, because it's the word they look for.
 
 ## Step 4: hand off
 

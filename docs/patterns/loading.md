@@ -5,7 +5,7 @@ status: stable
 use_when:
   - Any view that fetches data
 avoid_when:
-  - Blocking the whole page for partial data
+  - Blocking the whole page for partial data → skeletons only in the regions still loading
 related: [thinking, inline-loading, progress-bar, empty-states]
 ---
 

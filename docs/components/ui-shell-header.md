@@ -6,7 +6,7 @@ import: "import { Shell, ShellBody, ShellMain, Header, HeaderNavItem, HeaderGlob
 use_when:
   - Every authenticated product screen (inside Shell)
 avoid_when:
-  - Building a custom top bar → forbidden
+  - Building a custom top bar → only this Header
   - Page-level titles and actions → PageHeader (inside the main area)
   - Marketing sites → a marketing header block
 related: [ui-shell-left-panel, ui-shell-right-panel, global-header]
