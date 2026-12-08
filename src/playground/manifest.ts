@@ -128,6 +128,8 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "glass-by-elevation", title: "Glass by elevation" },
     { slug: "status-semantics", title: "Status semantics" },
     { slug: "weather-tint", title: "Weather tint" },
+    { slug: "white-point", title: "White point" },
+    { slug: "weather-light", title: "Weather light" },
     { slug: "buttons", title: "Buttons" },
     { slug: "motion", title: "Motion" },
     { slug: "fields-and-options", title: "Fields and options" },

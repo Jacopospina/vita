@@ -210,10 +210,10 @@ export function ThemePanel({ open, onOpenChange, weather, dark, onDarkChange }: 
         />
         <Text variant="caption" tone="muted" className="text-center">Middle: light or dark. Colour ring: brand. Outer ring: the screen's colour temperature, cooler to warmer.</Text>
       </Stack>
-      {/* Whether the greys follow the weather: a toggle, centred under the dial. */}
+      {/* Whether the screen follows the weather: a toggle, centred under the dial. */}
       <Stack gap="2xs" align="center">
         <MiniGlow
-          label={weather.mode === "dynamic" ? `Warmth follows the weather${weather.celsius === null ? "" : `, ${Math.round(weather.celsius)} degrees outside`}` : "Warmth doesn't follow the weather"}
+          label={weather.mode === "dynamic" ? `The screen follows the weather${weather.celsius === null ? "" : `, ${Math.round(weather.celsius)} degrees outside`}` : "The screen doesn't follow the weather"}
           icon={PartlyCloudy}
           tone={weather.mode !== "dynamic" ? "neutral" : weather.tint === "cold" ? "info" : weather.tint === "warm" ? "warning" : "success"}
           display={weather.mode === "dynamic" && weather.celsius !== null ? `${Math.round(weather.celsius)}°` : "–"}
@@ -224,7 +224,7 @@ export function ThemePanel({ open, onOpenChange, weather, dark, onDarkChange }: 
         {/* What the toggle does, not its name: the tile already shows the weather. */}
         <Text variant="caption" tone="muted" className="max-w-64 text-center">
           {/* What the current state means for the screen, in the weather's terms. */}
-          {weather.mode === "dynamic" ? "The weather outside warms or cools the whole screen, on top of the ring: cooler when it's cold, warmer when it's warm." : "The weather outside, cold or warm, doesn't change how warm the screen is."}
+          {weather.mode === "dynamic" ? "The screen looks like the day outside: crisp and cool when it's cold, soft and golden when it's warm." : "The screen looks the same whatever the weather."}
         </Text>
       </Stack>
       <SwatchPicker

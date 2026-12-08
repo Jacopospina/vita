@@ -1,6 +1,6 @@
 {
   "name": "Vita",
-  "generated": "2026-10-06",
+  "generated": "2026-12-08",
   "entries": [
     {
       "section": "getting-started",
@@ -2481,6 +2481,21 @@
     },
     {
       "section": "decisions",
+      "slug": "weather-light",
+      "path": "docs/decisions/weather-light.md",
+      "title": "Weather light",
+      "summary": "The weather is the light of the day outside, not a tint. The eye adapts to most of it, so whites only lean, colours keep their hue and the darks carry the day.",
+      "status": "accepted",
+      "date": "2026-12-08",
+      "decided_by": "Jacopo",
+      "related": [
+        "white-point",
+        "weather-tint",
+        "theming"
+      ]
+    },
+    {
+      "section": "decisions",
       "slug": "weather-tint",
       "path": "docs/decisions/weather-tint.md",
       "title": "Weather tint",
@@ -2507,7 +2522,8 @@
       "related": [
         "theming",
         "material",
-        "weather-tint"
+        "weather-tint",
+        "weather-light"
       ]
     }
   ]

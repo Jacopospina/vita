@@ -49,12 +49,14 @@ avoid_when:
 - **Follows the sun.** Vita is light while the sun is up where the user is, and dark after sunset (`useSunTheme`). It estimates where the user is from their timezone (within about an hour of the real sunset) and never asks for their location: a theme is not worth a permission prompt.
 - **People can still choose.** The theme toggle overrides it until the next sunrise or sunset.
 
-## Warmth follows the weather
+## Warmth and the weather
 
 - **A colour temperature, not a new hue.** Warmth changes the light the screen is seen in, like a display's warm setting. Daylight (6500 K) is neutral; `1` is about 4000 K and `-1` about 10000 K. Whites turn cream or icy, blacks stay black, every colour keeps its hue.
 - **Your grey stays yours.** Stone, Mist, Sand, Moss or Haze is the grey the interface is made of; warmth only changes the light it's seen in.
-- **Three states.** With `useWeatherTint` turned on (it's off by default) the screen leans **cool** below 15 °C, stays **neutral** from 15 to 18 °C, and leans **warm** from 18 °C up.
-- **On top of the knob.** The weather adds its lean to `--vita-warmth`, about 5600 K on a warm day and 7100 K on a cold one, so a warm theme on a cold day sits a little cooler, never orange.
+- **The weather is the day's light.** With `useWeatherTint` turned on (it's off by default) the screen takes the light of the day outside: **cold** below 15 °C, **neutral** from 15 to 18 °C, **warm** from 18 °C up.
+- **Seen the way the eye sees it.** The eye adapts to most of the light, so whites only lean, icy or cream. The day shows where it really shows: in the darks (blue-black on a cold day, brown-black on a warm one, dark mode only) and, on cold days, in quieter colours.
+- **Stronger with the weather.** Clear from a band's edge, full at 0 °C or 32 °C. `strength` (0 to 1) says how much.
+- **On top of the knob.** The weather's whites join `--vita-warmth` in the one white point, so a warm theme on a cold day sits a little cooler.
 - **Where the reading comes from.** The current temperature for the user's area (estimated from their timezone, never from a location prompt), refreshed every 30 minutes. Offline, it falls back to a seasonal estimate.
-- **It fades.** A change of state cross-fades the page once.
-- **Four modes.** **Neutral** (`"none"`, the default) never leans. **Dynamic** (`"dynamic"`) changes with the weather, **Cold** (`"cold"`) always leans cool and **Warm** (`"warm"`) always leans warm. The choice is remembered on the device.
+- **It fades.** A change cross-fades the page once.
+- **Four modes.** **Neutral** (`"none"`, the default) never changes. **Dynamic** (`"dynamic"`) follows the weather, **Cold** (`"cold"`) is always a cold day (5 °C) and **Warm** (`"warm"`) always a warm one (27 °C). The choice is remembered on the device.

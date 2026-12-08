@@ -10,11 +10,10 @@
  *   lines        border-subtle · border · border-strong · border-field
  */
 /* Warmth: the screen's colour temperature, like a display's warm setting. `--vita-warmth` (theme knob, -1 cool to 1
-   warm) plus the weather's lean (useWeatherTint) set the light of ONE layer multiplied over everything (vita.css,
-   syncWarmth), so every colour keeps its hue: whites turn cream or icy, blacks stay black. The greys themselves keep the neutral knobs.
-   Applied through swapAppearance, so it cross-fades once. */
+   warm) sets the light of ONE layer multiplied over everything (vita.css, syncWarmth), so every colour keeps its hue:
+   whites turn cream or icy, blacks stay black. The weather's light (useWeatherTint) joins that layer and adds its own
+   mute and air. The greys themselves keep the neutral knobs. Applied through swapAppearance, so it cross-fades once. */
 @property --vita-warmth { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --vita-weather-warmth { syntax: "<number>"; inherits: true; initial-value: 0; }
 :root {
   --_nh: var(--vita-neutral-hue);
   --_nc: var(--vita-neutral-chroma);
@@ -38,7 +37,7 @@
   --vita-layer-2: oklch(0.923 var(--_nc) var(--_nh));
   --vita-layer-3: oklch(0.862 var(--_nc) var(--_nh));
   --vita-raised: oklch(1 0 0);
-  /* Floating layers (glass): raised, carrying the weather tint. */
+  /* Floating layers (glass). */
   --vita-elevated: oklch(0.995 var(--_ec) var(--_eh));
   --vita-glass-lift: 1.03; /* a whisper of brightening, more would bleach the page behind to flat white */
   /* Fields: white at low opacity, so the surface they sit on (a card, a panel, glass) shows through softly. */
