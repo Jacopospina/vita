@@ -22,6 +22,7 @@ import { nextMakingWord } from "@/registry/lib/making-words"
  *   ChatTyping   the agent is thinking, Sofia and what it's doing, as a plain line (never a bubble, never bouncing dots).
  *   MiniChat     a compact agent panel: header (agent + status), thread, composer.
  *   useSendFlight  sending as one motion (the typed text flies to its bubble) for any thread and composer.
+ *   usePinnedThread  the thread stays at the latest message as it grows, until the person scrolls up, in any scroller.
  * A long-form AI answer inside a page → AISurface. A system notice → InlineNotification.
  */
 
@@ -301,37 +302,28 @@ export function useSendFlight(messages: ChatMessage[], { thread, composer, onSen
   return { launchedId, send }
 }
 
-/** MiniChat, a compact agent conversation panel. Close with ×, Esc or by clicking away; never a Cancel button. */
-export function MiniChat({ agent, status = "Online", messages, typing, onSend, onClose, suggestions, className }: {
-  agent: string
-  status?: string
-  messages: ChatMessage[]
+/**
+ * usePinnedThread, the conversation stays pinned to the latest message: anything that grows the thread (new message,
+ * thinking, a reply landing) glides it to the end, unless the person scrolled up to read history. MiniChat uses it,
+ * and so does any screen that scrolls its own ChatThread, so the pinning is built once.
+ *
+ *   const { pin } = usePinnedThread(messages, { scroller, thread, typing })
+ *   <div ref={scroller} className="flex flex-col overflow-y-auto"><div ref={thread} className="mt-auto"><ChatThread … /></div></div>
+ *
+ * Call pin() as the person sends: it pins the thread again, so the bubble lands where it will be seen.
+ */
+export function usePinnedThread(messages: ChatMessage[], { scroller, thread, typing }: {
+  /** Scrolls the conversation. */
+  scroller: React.RefObject<HTMLElement | null>
+  /** Holds the ChatThread inside the scroller: whatever grows it keeps the end in view. */
+  thread: React.RefObject<HTMLElement | null>
+  /** The agent is working: its thinking line grows the thread too. */
   typing?: boolean | string
-  onSend: (text: string) => void
-  onClose?: () => void
-  suggestions?: string[]
-  className?: string
 }) {
-  const scroller = React.useRef<HTMLDivElement>(null)
-  const threadRef = React.useRef<HTMLDivElement>(null)
-  const composerBox = React.useRef<HTMLDivElement>(null)
-  // The conversation stays pinned to the latest message: anything that grows the thread (new message, thinking,
-  // a reply landing) keeps it at the bottom, unless the person scrolled up to read history. Sending pins it again,
-  // so the bubble lands where it will be seen.
   const pinned = React.useRef(true)
-  const { launchedId, send } = useSendFlight(messages, {
-    thread: threadRef,
-    composer: composerBox,
-    onSend: (text) => {
-      pinned.current = true
-      onSend(text)
-    },
-  })
-  const word = useMakingWord(!!typing && typeof typing !== "string")
-  const working = typing ? (typeof typing === "string" ? typing : word) : false
   React.useEffect(() => {
     const sc = scroller.current
-    const th = threadRef.current
+    const th = thread.current
     if (!sc || !th) return
     // Only the person unpins the thread: our own glide passes through "far from the bottom" mid-scroll and must not count.
     let userAt = 0
@@ -356,14 +348,45 @@ export function MiniChat({ agent, status = "Online", messages, typing, onSend, o
       sc.removeEventListener("scroll", onScroll)
       ro.disconnect()
     }
-  }, [])
+  }, [scroller, thread])
   React.useLayoutEffect(() => {
     const sc = scroller.current
     // New content glides the conversation up (smooth), never snaps it.
     if (sc && pinned.current) scrollToEnd(sc)
-  }, [messages.length, typing])
+  }, [messages.length, typing, scroller])
   // Short threads sit at the bottom (mt-auto): when one grows, the whole thread glides up instead of jumping.
   useFlip(scroller)
+  const pin = React.useCallback(() => {
+    pinned.current = true
+  }, [])
+  return { pin }
+}
+
+/** MiniChat, a compact agent conversation panel. Close with ×, Esc or by clicking away; never a Cancel button. */
+export function MiniChat({ agent, status = "Online", messages, typing, onSend, onClose, suggestions, className }: {
+  agent: string
+  status?: string
+  messages: ChatMessage[]
+  typing?: boolean | string
+  onSend: (text: string) => void
+  onClose?: () => void
+  suggestions?: string[]
+  className?: string
+}) {
+  const scroller = React.useRef<HTMLDivElement>(null)
+  const threadRef = React.useRef<HTMLDivElement>(null)
+  const composerBox = React.useRef<HTMLDivElement>(null)
+  const { pin } = usePinnedThread(messages, { scroller, thread: threadRef, typing })
+  const { launchedId, send } = useSendFlight(messages, {
+    thread: threadRef,
+    composer: composerBox,
+    onSend: (text) => {
+      pin()
+      onSend(text)
+    },
+  })
+  const word = useMakingWord(!!typing && typeof typing !== "string")
+  const working = typing ? (typeof typing === "string" ? typing : word) : false
   // The header and composer FLOAT over the thread (glass), so messages scroll beneath them; the thread is padded by
   // their measured heights so nothing starts hidden.
   const headerRef = React.useRef<HTMLElement>(null)

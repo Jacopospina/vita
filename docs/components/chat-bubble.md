@@ -2,7 +2,7 @@
 title: Chat bubble
 summary: One message in a conversation between a person and an agent. Agent on the left, the person on the right; runs from the same author join.
 status: stable
-import: "import { ChatThread, ChatBubble, ChatTyping, MiniChat, useSendFlight } from \"@/components/vita/chat\"\n\n<ChatThread messages={messages} typing />"
+import: "import { ChatThread, ChatBubble, ChatTyping, MiniChat, useSendFlight, usePinnedThread } from \"@/components/vita/chat\"\n\n<ChatThread messages={messages} typing />"
 use_when:
   - A conversation between a person and an agent, or between people
   - Showing what an agent said and when, in order
@@ -22,6 +22,7 @@ related: [agent-conversation, ai-label, composer, thinking]
 | `ChatTyping` | The agent is working: Sofia and a rotating making word ("Sketching…"), as a plain line on the agent's side, not a bubble |
 | `MiniChat` | A compact agent panel: header with status, thread, composer |
 | `useSendFlight` | Rule 6 for a thread and composer you lay out yourself: wrap each in a ref, give `launchedId` to the thread and `send` to the composer |
+| `usePinnedThread` | Rule 7 for a thread you lay out yourself: put it in a scroller of fixed height, give both refs, and call `pin()` as the person sends |
 
 ## Rules
 
@@ -31,5 +32,5 @@ related: [agent-conversation, ai-label, composer, thinking]
 4. **Thinking, not dots.** While the agent works, show `ChatTyping` with what it's doing ("Searching the help center"), never bouncing dots.
 5. **Failures stay in place.** A message that didn't send stays in the thread with "Not sent" and a Retry; never a toast.
 6. **Sending is one motion.** The text you typed becomes its bubble: the bubble forms around the words right in the composer, then flies above everything to its place in the thread, so it never appears from behind the input. `MiniChat` has it built in, and `useSendFlight` gives it to any thread and composer you lay out yourself.
-7. **Pinned to now.** The conversation stays at the latest message, gliding up as messages arrive (never snapping), unless the person scrolls up to read history.
+7. **Pinned to now.** The thread scrolls on its own above a composer that never moves, staying at the latest message and gliding up as messages arrive (never snapping), unless the person scrolls up to read history. `MiniChat` has it built in, and `usePinnedThread` gives it to any thread you lay out yourself.
 8. **Motion.** The agent's messages spring in from their side; the thread glides to make room.
