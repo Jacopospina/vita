@@ -210,6 +210,40 @@ describe("MiniColor", () => {
     getAllByRole("slider")[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }))
     expect(got[0]).toBeCloseTo(1 - 1 / 72, 5)
   })
+  for (const v of values)
+    it(`splits the outer ring at ${v}: both halves rise from the bottom`, () => {
+      const half = (label: string) => ({ label, value: v, stops: ["grey", "blue"] })
+      const { container } = sound(<MiniColor label="Brand" hue={0.7} split={{ left: half("Saturation"), right: half("Lightness") }} />, "Brand")
+      const [left, right] = rotations(container)
+      expect(left).toBeCloseTo(-160 + clamp(v) * 152, 5)
+      expect(right).toBeCloseTo(160 - clamp(v) * 152, 5)
+    })
+  it("as a split control, reads the hue, the left half and the right one, with the flag below", () => {
+    const calls: string[] = []
+    const { container, getAllByRole, getByText } = render(
+      <MiniColor
+        label="Theme"
+        hue={0.7}
+        hueLabel="Brand colour"
+        onHueChange={(v) => calls.push(`hue ${v.toFixed(3)}`)}
+        split={{
+          left: { label: "Saturation", value: 1, stops: ["grey", "blue"], describe: (v) => `${Math.round(v * 100)}%, low contrast`, onChange: (v) => calls.push(`left ${v.toFixed(3)}`) },
+          right: { label: "Lightness", value: 0, stops: ["black", "white"], onChange: (v) => calls.push(`right ${v.toFixed(3)}`) },
+        }}
+        flag={<span>flag</span>}
+      />,
+    )
+    const sliders = getAllByRole("slider")
+    expect(sliders.map((s) => s.getAttribute("aria-label"))).toEqual(["Brand colour", "Saturation", "Lightness"])
+    expect(sliders[1].getAttribute("aria-valuetext")).toBe("100%, low contrast")
+    const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }))
+    key(sliders[1], "ArrowDown")
+    key(sliders[2], "ArrowUp")
+    key(sliders[2], "End")
+    expect(calls).toEqual(["left 0.986", "right 0.014", "right 1.000"])
+    expect(getByText("flag")).toBeTruthy()
+    expect(container.innerHTML).not.toMatch(/NaN|Infinity/)
+  })
 })
 
 describe("MiniGlow", () => {

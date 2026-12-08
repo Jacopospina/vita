@@ -2292,6 +2292,21 @@
     },
     {
       "section": "decisions",
+      "slug": "brand-dial",
+      "path": "docs/decisions/brand-dial.md",
+      "title": "Brand dial",
+      "summary": "The theme panel's dial picks the brand colour as HSL. The wheel sets the hue, the outer ring's halves its saturation and lightness; labels on the brand stay white until white stops reading, and an icon says when the brand is too faint on the page.",
+      "status": "accepted",
+      "date": "2026-12-08",
+      "decided_by": "Jacopo",
+      "related": [
+        "theming",
+        "white-point",
+        "weather-light"
+      ]
+    },
+    {
+      "section": "decisions",
       "slug": "buttons",
       "path": "docs/decisions/buttons.md",
       "title": "Buttons",
@@ -2541,7 +2556,7 @@
       "slug": "white-point",
       "path": "docs/decisions/white-point.md",
       "title": "White point",
-      "summary": "Warmth is the screen's white point, one tint multiplied over everything, so colours keep their hue. The dial and the weather both set it.",
+      "summary": "Warmth is the screen's white point, one tint multiplied over everything, so colours keep their hue. The theme and the weather both set it.",
       "status": "accepted",
       "date": "2026-10-05",
       "decided_by": "Jacopo",

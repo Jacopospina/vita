@@ -10,7 +10,7 @@ related: [white-point, weather-tint, theming]
 ## Decision
 
 - **The weather is light, not a tint.** A cold day is an overcast sky (toward 9000 K), a warm day a low sun (toward 5000 K), both on the daylight curve.
-- **The eye adapts to most of it.** White paper still looks white outdoors, so only a fifth of the light's colour reaches the whites: at most `rgb(245 249 255)` on a cold day, `rgb(255 251 244)` on a warm one. It joins the dial's warmth in the one white point, whose brightest channel stays full.
+- **The eye adapts to most of it.** White paper still looks white outdoors, so only a fifth of the light's colour reaches the whites: at most `rgb(245 249 255)` on a cold day, `rgb(255 251 244)` on a warm one. It joins the theme's warmth in the one white point, whose brightest channel stays full.
 - **The darks carry the day.** A screen reflects the light it's seen in (0.28% of white), so its blacks turn blue-black on a cold day and brown-black on a warm one. Dark mode only (a dark root or body): in light mode it would cost text contrast for a change nobody sees.
 - **Cold days quiet colours.** Dim light makes colours look less vivid: up to 14% less saturation on a cold day, in both modes. Warm days keep their colour.
 - **Strength follows the temperature.** Clear from a band's edge (0.4), full at 0 °C or 32 °C, in steps of 0.05, so the page fades only when the day changes a step. A fixed mode is a typical day: 5 °C or 27 °C.

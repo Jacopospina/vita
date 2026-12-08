@@ -4,10 +4,12 @@ import { Report } from "@/registry/pictograms"
 import type { DemoMap } from "./types"
 import { Kpi, KpiGroup } from "@/registry/ui/kpi"
 import { MiniSegments, MiniStat, MiniGauge, MiniBadge, MiniRange, MiniArc, MiniMedia, MiniLevels, MiniColor, MiniGlow, MiniDial, miniGradients } from "@/registry/ui/mini-chart"
-import { Humidity, FlashFilled, Temperature, Hurricane, TemperatureHot, Music, Snowflake, Idea, Sprout, Automatic, Light, LightFilled } from "@/registry/icons"
+import { Humidity, FlashFilled, Temperature, Hurricane, TemperatureHot, Music, Snowflake, Idea, Sprout, Automatic, Light, LightFilled, WarningAltFilled } from "@/registry/icons"
 import { Stack, Inline, Grid, Column } from "@/registry/ui/layout"
 import { Text } from "@/registry/ui/text"
 import { Icon, SwapIcon } from "@/registry/ui/icon"
+import { Tooltip } from "@/registry/ui/tooltip"
+import { cn } from "@/registry/lib/utils"
 import { Button, IconButton } from "@/registry/ui/button"
 import { DataTable, type DataTableColumn } from "@/registry/ui/data-table"
 import { Pagination } from "@/registry/ui/pagination"
@@ -164,6 +166,11 @@ export const dataDemos: DemoMap = {
       title: "A colour you can turn",
       description: "MiniColor with handlers: press the middle to switch the light, drag or click the rings, or use the arrow keys on their knobs.",
       render: () => <MiniColorControl />,
+    },
+    {
+      title: "A ring split in two",
+      description: "With split, each half of the outer ring is a level of its own, rising from the bottom. The flag in the gap below shows while the bulb is under 15%, too dim to read by.",
+      render: () => <MiniColorSplit />,
     },
   ],
   "components/kpi": [
@@ -392,6 +399,43 @@ function MiniColorControl() {
       brightnessLabel="Brightness"
       onHueChange={setHue}
       onBrightnessChange={(v) => { setOn(v > 0); setLevel(v) }}
+    />
+  )
+}
+
+// vita-allow raw-color: a bulb's light, which no token holds
+const bulb = (h: number, s: number, b: number) => `oklch(${(0.3 + 0.6 * b).toFixed(3)} ${(0.16 * s).toFixed(3)} ${(h * 360).toFixed(1)})`
+
+function MiniColorSplit() {
+  const [hue, setHue] = React.useState(0.12)
+  const [saturation, setSaturation] = React.useState(0.7)
+  const [brightness, setBrightness] = React.useState(0.1)
+  const dim = brightness < 0.15
+  return (
+    <MiniColor
+      size="lg"
+      label="Bulb"
+      icon={Idea}
+      hue={hue}
+      hueLabel="Colour"
+      onHueChange={setHue}
+      split={{
+        left: { label: "Saturation", value: saturation, stops: [0, 0.5, 1].map((s) => bulb(hue, s, brightness)), onChange: setSaturation },
+        right: { label: "Brightness", value: brightness, stops: [0, 0.5, 1].map((b) => bulb(hue, saturation, b)), onChange: setBrightness },
+      }}
+      flag={
+        <Tooltip content="Too dim to read by: under 15%">
+          <span
+            role="img"
+            aria-label="Too dim to read by"
+            aria-hidden={dim ? undefined : true}
+            tabIndex={dim ? 0 : -1}
+            className={cn("flex size-full items-center justify-center rounded-full text-warning-foreground focus-ring duration-moderate-02 ease-productive", !dim && "pointer-events-none scale-50 opacity-0")}
+          >
+            <Icon as={WarningAltFilled} className="size-full" />
+          </span>
+        </Tooltip>
+      }
     />
   )
 }

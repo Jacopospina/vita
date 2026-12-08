@@ -43,9 +43,9 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
         tertiary: "border border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
         ghost: "bg-transparent text-foreground hover:bg-hover active:bg-active",
-        danger: "bg-error text-primary-foreground hover:bg-error-hover [--vita-ring:var(--vita-error)]",
-        "danger-tertiary": "border border-error bg-transparent text-error-foreground hover:bg-error hover:text-primary-foreground [--vita-ring:var(--vita-error)]",
-        "danger-ghost": "bg-transparent text-error-foreground hover:bg-error hover:text-primary-foreground [--vita-ring:var(--vita-error)]",
+        danger: "bg-error text-on-color hover:bg-error-hover [--vita-ring:var(--vita-error)]",
+        "danger-tertiary": "border border-error bg-transparent text-error-foreground hover:bg-error hover:text-on-color [--vita-ring:var(--vita-error)]",
+        "danger-ghost": "bg-transparent text-error-foreground hover:bg-error hover:text-on-color [--vita-ring:var(--vita-error)]",
       },
       /* Symmetric padding, always. With an icon, the icon sits on the far right. */
       size: {
@@ -88,8 +88,8 @@ export type ButtonStatus = "idle" | "loading" | "success" | "error"
 const settleMs = { success: 1600, error: 2400 } as const
 
 const statusTone = {
-  success: "bg-success! text-primary-foreground! border-transparent!",
-  error: "bg-error! text-primary-foreground! border-transparent!",
+  success: "bg-success! text-on-color! border-transparent!",
+  error: "bg-error! text-on-color! border-transparent!",
 } as const
 
 /**
