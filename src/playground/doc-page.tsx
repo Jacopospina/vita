@@ -13,6 +13,7 @@ import { UnorderedList, ListItem } from "@/registry/ui/list"
 import { Link } from "@/registry/ui/link"
 import { getDoc } from "./docs"
 import { needsSetup, isPublished } from "./setup"
+import { listed } from "./installed"
 import { SetupTag } from "./setup-tag"
 import { Markdown } from "./markdown"
 import { manifest, sectionTitles, type Section } from "./manifest"
@@ -58,7 +59,7 @@ export function DocPage({ section, slug }: { section: Section; slug: string }) {
       <Stack gap="xl" className="stagger">
         {/* Header */}
         <Stack gap="sm">
-          <Breadcrumb items={[{ label: "Vita", href: "#/guidelines" }, { label: sectionTitles[section], href: `#/${section}/${manifest[section][0].slug}` }, { label: title }]} />
+          <Breadcrumb items={[{ label: "Vita", href: "#/guidelines" }, { label: sectionTitles[section], href: `#/${section}/${listed(section)[0].slug}` }, { label: title }]} />
           <Inline gap="sm" align="center" wrap>
             <Text variant="large-title">{title}</Text>
             {doc?.meta.status && <Tag tone={statusTone}>{doc.meta.status}</Tag>}
