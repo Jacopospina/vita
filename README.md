@@ -72,6 +72,7 @@ Other commands:
 npx github:Jacopospina/vita add data-table modal   # just some components (+ their deps)
 npx github:Jacopospina/vita update                 # pull latest system files; keeps theme.css and vita/
 npx github:Jacopospina/vita audit                  # run the audit
+npx github:Jacopospina/vita feedback               # what your agents noted Vita lacked, newest first
 ```
 
 ## Personalise in about 10 variables
