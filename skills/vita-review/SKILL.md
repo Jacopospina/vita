@@ -20,7 +20,7 @@ Models lean positive, so a review that finds nothing usually didn't look. Find w
 ## The questions
 
 1. **Does anything snap?** Watch every arrival, exit, resize, reorder and value change, and the neighbours of whatever moved (`.vita/docs/identity/principles.md`, "Choreograph every change"; `vita-motion-design`, "Step 1: nothing snaps").
-2. **Does every part earn its place?** Nothing repeats what another element already says, and nothing competes with the content it serves (`vita-copywriting`, "Don't say it twice"; `.vita/docs/identity/principles.md`, "Deference").
+2. **Does every part earn its place?** Nothing repeats what another element already says, and nothing competes with the content it serves (`vita-copywriting`, "Say it once"; `.vita/docs/identity/principles.md`, "Deference").
 3. **Do things that belong together read as one?** Related actions touch, one meaning sits on one surface, and different things keep a real gap, so nothing clashes (`vita-architect`, non-negotiable 6; `vita-consistency`, "Rhythm & spacing").
 4. **Does everything stay in its box?** No label, knob or glow spills out or overlaps another part, and nothing that must stay whole is cut off (`vita-architect`, non-negotiable 9; `.vita/docs/patterns/overflow-content.md`, "Never truncate").
 5. **Is it the component the guide picks?** It follows the pattern, the decision tree and each component's `avoid_when`, not memory or a table row that looks close, so a lone action is a button and never a menu (`.vita/docs/components/choosing-components.md`; `.vita/docs/components/menu-buttons.md`; `vita-architect`, "Workflow").
