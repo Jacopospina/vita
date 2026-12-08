@@ -374,9 +374,7 @@ export function Toaster() {
   const list = React.useSyncExternalStore(subscribe, snapshot, snapshot)
   // When a banner leaves or arrives, the others GLIDE to their new place, the stack never snaps.
   const banners = React.useRef<HTMLDivElement>(null)
-  const capsules = React.useRef<HTMLDivElement>(null)
   useFlip(banners)
-  useFlip(capsules)
   // Banners STACK: the newest sits in front on the highest layer; each older one sits a layer lower, peeking out
   // beneath it, a little smaller. Pointing at (or tabbing into) the stack fans it out into a list.
   const stack = list.filter((t) => t.type === "banner").reverse()
@@ -409,9 +407,9 @@ export function Toaster() {
           </div>
         ))}
       </div>
-      {/* Spans the whole width and centres its children: anchored at the middle (left-1/2) the capsule could only
-          grow into the right half of the window, so on a phone it was squeezed to half its width. */}
-      <div ref={capsules} aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-60 flex flex-col items-center gap-2">
+      {/* The capsule widens from its middle on any screen. No useFlip: it would read each step of the widening as a
+          move and drag the capsule sideways. */}
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-60 flex flex-col items-center gap-2">
         {list.map((t) => (t.type === "capsule" ? <Capsule key={t.id} o={t.o} leaving={t.leaving} /> : null))}
       </div>
     </>
