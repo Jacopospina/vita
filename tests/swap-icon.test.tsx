@@ -26,6 +26,15 @@ describe("SwapIcon", () => {
     expect(glyphIn(container)).toBe(moon)
   })
 
+  it("keeps the old theme's ink for the setting glyph, noted before a swap repaints the page", () => {
+    const inked = (color: string, as: IconType) => <span style={{ color }}><SwapIcon as={as} /></span>
+    const { container, rerender } = render(inked("rgb(20, 20, 20)", Sun))
+    rerender(inked("rgb(20, 20, 20)", Moon))
+    rerender(inked("rgb(240, 240, 240)", Moon))
+    const sky = container.querySelector<HTMLElement>(".vita-orbit")!
+    expect(sky.style.getPropertyValue("--vita-orbit-ink")).toBe("rgb(20, 20, 20)")
+  })
+
   it("never orbits any other pair: copy to check still morphs", () => {
     const { container, rerender } = render(<SwapIcon as={Copy} />)
     rerender(<SwapIcon as={Checkmark} />)

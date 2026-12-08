@@ -318,6 +318,9 @@
 :root[data-vita-swapping] .vita-orbit { view-transition-name: var(--vita-orbit-name); view-transition-class: vita-orbit; }
 ::view-transition-old(*.vita-orbit) { display: none; }
 ::view-transition-new(*.vita-orbit) { animation: none; }
+/* Above that cross-fade the setting glyph keeps the old theme's ink (SwapIcon reads it before the swap): it sets while
+   the page still shows the old theme, where the new ink would vanish. */
+:root[data-vita-swapping] .vita-orbit-out { color: var(--vita-orbit-ink, currentColor); }
 @media (prefers-reduced-motion: reduce) {
   /* Outranks the track's own display: flex, or both glyphs would show at once. */
   .vita-orbit > .vita-orbit-out { display: none; }

@@ -57,11 +57,31 @@ export function SwapIcon({ as, className, size = "sm", ...props }: IconProps) {
   const orbitName = `${useMorphId()}-orbit`
   React.useLayoutEffect(() => {
     if (!previous || mode !== "orbit") return
+    // Read before a swap applies the new theme: the setting glyph keeps this ink while the page fades from the old
+    // theme (motion.css), where the new ink would vanish.
+    sky.current?.style.setProperty("--vita-orbit-ink", getComputedStyle(sky.current).color)
     // The CSS owns the pace (the expressive duration, 0 under reduced motion), so the old glyph leaves when it does.
     const track = sky.current?.firstElementChild
     const ms = track ? parseFloat(getComputedStyle(track).animationDuration) * 1000 || 0 : 0
-    const t = window.setTimeout(() => { setPrevious(null); setMode(null) }, ms)
-    return () => window.clearTimeout(t)
+    const settle = () => { setPrevious(null); setMode(null) }
+    let t = window.setTimeout(settle, ms)
+    let live = true
+    // A swap freezes the screen while it captures the page. The sky waits for the cross-fade to show, or its first
+    // frames, most of the setting glyph's way out, would pass unseen.
+    const raf = requestAnimationFrame(() => {
+      const swap = (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition
+      if (!swap || !ms) return
+      const turning = sky.current?.getAnimations({ subtree: true }) ?? []
+      turning.forEach((a) => a.pause())
+      window.clearTimeout(t)
+      const go = () => {
+        if (!live) return
+        turning.forEach((a) => a.play())
+        t = window.setTimeout(settle, ms)
+      }
+      swap.ready.then(go, go)
+    })
+    return () => { live = false; window.clearTimeout(t); cancelAnimationFrame(raf) }
   }, [previous, current, mode])
   React.useLayoutEffect(() => {
     if (!previous || mode !== "morph") return
