@@ -8,7 +8,7 @@ use_when:
   - Long descriptions in constrained layouts
   - Too many tags/actions/items for the space
 avoid_when:
-  - Truncating labels, errors, buttons, or anything the user must read to act
+  - Truncating labels, errors, buttons, or anything the user must read to act → wrap it or redesign the space
 related: [tooltip, tag, breadcrumb, data-table, disclosures]
 ---
 

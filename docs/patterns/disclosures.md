@@ -7,8 +7,8 @@ use_when:
   - Advanced options most users don't touch
   - Secondary details that would clutter a summary
 avoid_when:
-  - Hiding required fields
-  - Hiding errors or critical information
+  - Hiding required fields → keep them in view
+  - Hiding errors or critical information → keep it in view
 related: [accordion, tile, overflow-content]
 ---
 

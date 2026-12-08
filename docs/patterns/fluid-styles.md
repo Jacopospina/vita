@@ -8,7 +8,7 @@ use_when:
   - Forms inside dense tools where vertical space is precious
 avoid_when:
   - Consumer/first-time flows → default form style (more whitespace, calmer)
-  - Mixing with default fields in the same form
+  - Mixing with default fields in the same form → one field style per form
 related: [form, forms, text-input]
 ---
 

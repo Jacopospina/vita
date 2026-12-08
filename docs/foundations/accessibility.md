@@ -5,7 +5,7 @@ status: stable
 use_when:
   - Always
 avoid_when:
-  - Never "add accessibility later"
+  - Never "add accessibility later" → check it before calling UI done
 ---
 
 ## Built in

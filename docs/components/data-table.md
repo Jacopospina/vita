@@ -10,7 +10,7 @@ avoid_when:
   - Few rows of key/value details → StructuredList
   - Heterogeneous items with one action each → ContainedList
   - Visual browsing → Tile grid
-  - One column → it's a list
+  - One column → a List or ContainedList
 related: [pagination, structured-list, contained-list, filtering, search, empty-states, thinking]
 ---
 
