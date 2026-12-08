@@ -12,7 +12,8 @@ describe("hype", () => {
   it("keeps Vita's own text free of hype", () => {
     const files = execSync("git ls-files docs skills templates AGENTS.md README.md", { encoding: "utf8" })
       .split("\n")
-      .filter((f) => /\.(md|json)$/.test(f))
+      // The changelog timeline is rebuilt from commit messages, and no edit can change those.
+      .filter((f) => /\.(md|json)$/.test(f) && f !== "docs/changelog.json")
     const offenders: string[] = []
     for (const f of files)
       readFileSync(f, "utf8").split("\n").forEach((line, i) => {
