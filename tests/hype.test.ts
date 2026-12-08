@@ -30,6 +30,8 @@ describe("hype", () => {
     expect(found("It's not just a customer, it's a relationship.")).toEqual(["not just X, it's Y"])
     expect(found("This isn’t just a tool. It’s a teammate.")).toEqual(["not just X, it's Y"])
     expect(found("Not just fast but reliable")).toEqual(["not just X, it's Y"])
+    expect(found("We're not just a vendor, we're your partner.")).toEqual(["not just X, it's Y"])
+    expect(found("You’re not just a user. You are a partner.")).toEqual(["not just X, it's Y"])
   })
 
   it("leaves a plain contrast alone", () => {
