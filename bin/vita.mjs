@@ -296,7 +296,7 @@ Next:
     const fail = (m) => { log(json ? JSON.stringify({ error: m }) : `\n  ✗ ${m}\n`); process.exit(1) }
     const isUrl = (a) => /^https?:\/\//.test(a)
     const listed = positional.filter((a) => !isUrl(a))
-    const pages = [...new Set(listed.length ? listed : cfg.visual?.pages ?? ["/"])]
+    const pages = [...new Set(listed.length ? listed : cfg.visual?.pages?.length ? cfg.visual.pages : ["/"])]
     const { chromium, axe, missing } = tools([CWD, PKG])
     if (missing.length) fail(`vita visual needs ${missing.join(" and ")} to open your pages: run \`${pm()} -D ${missing.join(" ")}\``)
     let url = positional.find(isUrl) ?? cfg.visual?.url
