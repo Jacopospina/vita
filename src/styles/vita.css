@@ -320,6 +320,13 @@
   --vita-selected: var(--vita-primary);
   --vita-selected-foreground: var(--vita-primary-foreground);
 }
+/* Bare words on a primary-coloured fill: the greys sink into the blue, so text, labels and quiet glyphs take the
+   primary's foreground. Only for content without a light surface of its own (a field or a tag keeps its colours). */
+@utility on-primary {
+  --vita-foreground: var(--vita-primary-foreground);
+  --vita-muted-foreground: var(--vita-primary-foreground);
+  --vita-helper: var(--vita-primary-foreground);
+}
 
 /* A scroller without a visible bar: a tab list or a chip row that runs past its edge still scrolls, the content
    itself says there is more (it's cut at the edge). The bar would sit under the pill like a second indicator. */

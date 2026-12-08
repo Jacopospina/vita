@@ -3,6 +3,7 @@ import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
 import type { IconType } from "@/registry/icons"
 import { cn, motionMs, EASE_PRODUCTIVE } from "@/registry/lib/utils"
+import { OnPrimaryContext } from "@/registry/lib/on-primary"
 import { Icon, SwapIcon, DrawnMark } from "@/registry/ui/icon"
 import { ErrorFilled } from "@/registry/icons"
 import { Tooltip } from "@/registry/ui/tooltip"
@@ -60,6 +61,18 @@ const buttonVariants = cva(
     defaultVariants: { variant: "primary", size: "md", fullWidth: false },
   },
 )
+
+/* On a primary-coloured container (OnPrimary) the brand's colours and the greys sink into the fill, so every variant
+   keeps its shape in the primary's foreground, and a fill that would merge with the blue gets a white edge to hold 3:1. */
+const onPrimaryVariant: Record<NonNullable<ButtonProps["variant"]>, string> = {
+  primary: "ring-1 ring-primary-foreground",
+  secondary: "bg-primary-foreground/15 text-primary-foreground ring-1 ring-primary-foreground hover:bg-primary-foreground/25",
+  tertiary: "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary",
+  ghost: "text-primary-foreground hover:bg-primary-foreground/15 active:bg-primary-foreground/25",
+  danger: "ring-1 ring-primary-foreground",
+  "danger-tertiary": "border-primary-foreground text-primary-foreground",
+  "danger-ghost": "text-primary-foreground",
+}
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean
@@ -144,6 +157,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // and on buttons that fill a bar. The consequence still plays in the slot: orb, check, error mark.
     const coarse = useCoarsePointer()
     const keepLabel = React.useContext(KeepLabel)
+    const onPrimary = React.useContext(OnPrimaryContext)
     const iconOnly = coarse && !!icon && (variant ?? "primary") !== "primary" && !fullWidth && !keepLabel && !asChild
     // The far-right slot carries the consequence: icon → thinking orb → drawn check / error mark.
     const slot =
@@ -189,6 +203,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         aria-keyshortcuts={shortcut}
         className={cn(
           buttonVariants({ variant, size, fullWidth }),
+          onPrimary && cn(onPrimaryVariant[variant ?? "primary"], "[--vita-ring:var(--vita-primary-foreground)]"),
           slot && cn("justify-between", withIcon),
           iconOnly && cn(iconButtonSize[size ?? "md"], "justify-center gap-0 px-0"),
           busy && "pointer-events-none",

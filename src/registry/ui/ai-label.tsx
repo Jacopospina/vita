@@ -1,17 +1,16 @@
 import * as React from "react"
 import { cn } from "@/registry/lib/utils"
+import { OnPrimaryContext } from "@/registry/lib/on-primary"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 import { Thinking } from "@/registry/ui/thinking"
 
 /** Inside an AISurface the label becomes Sofia (the Vita thinking orb), placed before the title. */
 const InSurface = React.createContext(false)
-/** Inside a primary-coloured container (a person's chat bubble, a selection bar) the label turns white. */
-const OnPrimaryCtx = React.createContext(false)
 
 /**
- * OnPrimary, wrap the content of a container painted in the primary colour (bg-primary) so every AILabel inside it
- * takes the white tone by itself. ChatBubble (the person's side), the DataTable's selection bar and a selected
- * ListItem already do.
+ * OnPrimary, wrap the content of a container painted in the primary colour (bg-primary) so every AILabel, button,
+ * toggle, inline dropdown and status indicator inside it takes the white tone by itself. ChatBubble (the person's
+ * side), the DataTable's selection bar and a selected ListItem already do.
  */
 export function OnPrimary({ on = true, children }: {
   /** For a container that is primary only while selected. Adding and removing the wrapper instead would remount its
@@ -19,8 +18,8 @@ export function OnPrimary({ on = true, children }: {
   on?: boolean
   children: React.ReactNode
 }) {
-  const outer = React.useContext(OnPrimaryCtx)
-  return <OnPrimaryCtx.Provider value={on || outer}>{children}</OnPrimaryCtx.Provider>
+  const outer = React.useContext(OnPrimaryContext)
+  return <OnPrimaryContext.Provider value={on || outer}>{children}</OnPrimaryContext.Provider>
 }
 
 /**
@@ -47,7 +46,7 @@ export function AILabel({ size = "md", children, title = "AI explained", classNa
 }) {
   const s = { xs: "h-4 px-1 text-[0.625rem]", sm: "h-5 px-1.5 text-caption", md: "h-6 px-2 text-caption" }[size]
   const inSurface = React.useContext(InSurface)
-  const inPrimary = React.useContext(OnPrimaryCtx)
+  const inPrimary = React.useContext(OnPrimaryContext)
   const onPrimary = tone === "on-primary" || (tone === "auto" && inPrimary)
   const explain = (
     <PopoverContent className="w-80 ai-gradient-border" caret>
@@ -90,7 +89,7 @@ export function AILabel({ size = "md", children, title = "AI explained", classNa
               "in-data-[ai-context]:border in-data-[ai-context]:border-border-strong! in-data-[ai-context]:bg-none! in-data-[ai-context]:bg-transparent! in-data-[ai-context]:animate-none! in-data-[ai-context]:[&>span]:bg-none! in-data-[ai-context]:[&>span]:text-muted-foreground! in-data-[ai-context]:hover:bg-hover! in-data-[ai-context]:data-[state=open]:bg-active!",
             tone === "muted" && "border border-border-strong bg-none bg-transparent [&>span]:bg-none! [&>span]:text-muted-foreground! hover:bg-hover! data-[state=open]:bg-active!",
             // White: the primary's own foreground for the hairline and the letters, with the ring to match.
-            onPrimary && "border border-primary-foreground/70 bg-transparent text-primary-foreground [--vita-ring:var(--vita-primary-foreground)] hover:bg-primary-foreground/15 data-[state=open]:bg-primary-foreground/25",
+            onPrimary && "border border-primary-foreground bg-transparent text-primary-foreground [--vita-ring:var(--vita-primary-foreground)] hover:bg-primary-foreground/15 data-[state=open]:bg-primary-foreground/25",
             s,
             className,
           )}
