@@ -116,7 +116,7 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 
 ### Page transition
 
-`usePageTransition` runs it. Mark the page's major regions with `stagger`; the header and side nav stay still, so people keep their place.
+`usePageTransition` runs it: `leaving` goes on the page's container as `data-leaving`, around a `stagger` that holds the page's major regions. The header and side nav sit outside it and stay still, so people keep their place.
 
 1. **The old page leaves first.** Its regions sink out in reading order, `duration-fast-02` each and 20ms apart, so the eye lets go of them before anything new arrives.
 2. **The new page rises in.** 200ms after the change it takes the old one's place at the top of the scroll, its regions rising from blur 70ms apart, so people read it in the order it arrives.
@@ -146,5 +146,6 @@ morph(() => setSort(next))            // rows with view-transition-name glide
 <AnimatedNumber value={runs} />       // 1,284 → 1,302 rolls
 <AnimatedText>{status}</AnimatedText> // "Deploying" → "Live" reveals
 const [shown, leaving] = usePageTransition(path) // the old page leaves, then the new one enters
+<main data-leaving={leaving || undefined}><Page path={shown} /></main>
 <Pending ready={!!runs} placeholder={<SkeletonText lines={3} />}>{runs && <Runs runs={runs} />}</Pending>
 ```

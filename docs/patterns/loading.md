@@ -26,4 +26,4 @@ related: [thinking, inline-loading, progress-bar, empty-states]
 4. **Actions:** `Button loading` for submits, `InlineLoading` for background saves, optimistic UI for toggles (revert on error).
 5. **Errors replace the skeleton** with an error `EmptyState` ("Try again") in that region only.
 6. **Refreshing existing content** keeps the content visible with a subtle `InlineLoading` in the header, not skeletons.
-7. **`Pending` runs the timeline.** Give each region its own, so its Skeletons and then its content arrive in the page's choreography ([Motion](#/foundations/motion), Page loading).
+7. **`Pending` runs the first two rows.** Give each region its own, so its Skeletons and then its content arrive in the page's choreography ([Motion](#/foundations/motion), Page loading); a wait past 2s still needs its status line or `ProgressBar`.
