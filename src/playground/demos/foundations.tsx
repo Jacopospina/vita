@@ -237,9 +237,19 @@ function DemoPage({ name, wait }: { name: PageName; wait: number }) {
         {page.stats.map(([label, value]) => (
           <Column key={label} sm={4} md={4} lg={5}>
             <Tile className="h-24">
-              <Pending ready={ready} placeholder={<><Skeleton shape="text" className="w-1/3" /><Skeleton className="mt-2 h-7 w-1/2" /></>}>
-                <Text variant="footnote" tone="muted">{label}</Text>
-                <Text variant="title-2" className="tabular-nums">{value}</Text>
+              <Pending
+                ready={ready}
+                placeholder={
+                  <Stack gap="xs">
+                    <Text variant="footnote" as="div"><Skeleton shape="text" className="inline-block w-1/3 align-middle" /></Text>
+                    <Text variant="title-2" as="div"><Skeleton className="inline-block h-5 w-1/2 align-middle" /></Text>
+                  </Stack>
+                }
+              >
+                <Stack gap="xs">
+                  <Text variant="footnote" tone="muted">{label}</Text>
+                  <Text variant="title-2" className="tabular-nums">{value}</Text>
+                </Stack>
               </Pending>
             </Tile>
           </Column>

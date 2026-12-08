@@ -144,6 +144,9 @@ const HANDOFF_MS = 110
  *
  * One per region, so a slow one never holds up the rest. Content that is only refreshing stays on screen with
  * InlineLoading beside its title: keep `ready` true while it refreshes.
+ *
+ * Pending is one box, so a parent's gap no longer spaces what's inside it: give the children, and the placeholder,
+ * a Stack.
  */
 export function Pending({ ready, placeholder, children, className }: {
   /** The content has arrived. */

@@ -263,9 +263,19 @@ function LoadingPatternDemo() {
         {[0, 1, 2].map((i) => (
           <Column key={i} sm={4} md={4} lg={5}>
             <Tile className="h-32">
-              <Pending ready={loaded} placeholder={<><Skeleton shape="text" className="w-1/3" /><Skeleton className="mt-2 h-8 w-1/2" /></>}>
-                <Text variant="footnote" tone="muted">{["Runs today", "Handoffs", "Resolved"][i]}</Text>
-                <Text variant="title-1" className="tabular-nums">{[128, 42, 87][i]}</Text>
+              <Pending
+                ready={loaded}
+                placeholder={
+                  <Stack gap="xs">
+                    <Text variant="footnote" as="div"><Skeleton shape="text" className="inline-block w-1/3 align-middle" /></Text>
+                    <Text variant="title-1" as="div"><Skeleton className="inline-block h-6 w-1/2 align-middle" /></Text>
+                  </Stack>
+                }
+              >
+                <Stack gap="xs">
+                  <Text variant="footnote" tone="muted">{["Runs today", "Handoffs", "Resolved"][i]}</Text>
+                  <Text variant="title-1" className="tabular-nums">{[128, 42, 87][i]}</Text>
+                </Stack>
               </Pending>
             </Tile>
           </Column>
