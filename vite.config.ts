@@ -2,9 +2,11 @@ import path from "node:path"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite"
+import { agentBrief } from "./scripts/agent-brief"
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  // The landing page carries a brief for agents that read HTML without running it (docs/decisions/agents-read-the-site.md).
+  plugins: [react(), tailwindcss(), agentBrief()],
   base: "./",
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   server: { fs: { allow: ["."] } },

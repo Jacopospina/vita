@@ -321,6 +321,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 
 ## Decisions
 
+- [Agents read the site](docs/decisions/agents-read-the-site.md): The landing page carries a brief of the whole system in its HTML, for agents that read a page without running it. The site ships llms.txt and every doc as markdown, so they can follow every link.
 - [Brand dial](docs/decisions/brand-dial.md): The theme panel's dial picks the brand colour as HSL. The wheel sets the hue, the outer ring's halves its saturation and lightness; labels on the brand stay white until white stops reading, and an icon says when the brand is too faint on the page.
 - [Buttons](docs/decisions/buttons.md): One primary per page, dialog or side panel; the secondary is a faint primary wash with primary text; xl is rounder.
 - [Components and patterns](docs/decisions/components-and-patterns.md): A component is one building block with one job. A pattern is made of several components, arranged to do a task. Patterns never become components.
