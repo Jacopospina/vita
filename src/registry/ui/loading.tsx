@@ -190,7 +190,9 @@ export function Pending({ ready, placeholder, children, className }: {
     <div aria-busy={!ready || undefined} className={cn("grid", className)}>
       {(!ready || handing) && (
         <div aria-hidden className={cn("min-w-0 duration-fast-02 ease-productive-exit [grid-area:1/1]", !waited && !handing && "invisible", ready && "opacity-0")}>
-          <div className={cn((waited || handing) && "stagger")}>{placeholder}</div>
+          {/* One rise for the whole placeholder: in a stagger, a Skeleton's shimmer and the rise fight over one animation,
+              so it either pops in or stops shimmering. --vita-i 0, so the region's place in the page's stagger adds no delay. */}
+          <div className={cn((waited || handing) && "rise-in [--vita-i:0]")}>{placeholder}</div>
         </div>
       )}
       {(ready || leaving) && (
