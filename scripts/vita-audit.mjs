@@ -8,10 +8,13 @@
  * Escape hatch (designer-approved only), on the same line or the line above:
  *   // vita-allow raw-element: native <a> needed for download attr, approved by @designer 2026-09-30
  * An allow comment WITHOUT a reason after the colon is itself a violation.
+ *
+ * Hype in UI copy (scripts/hype.json) fails by default. A product whose own words collide with the list, like a
+ * pipe maker's "seamless", switches it off in vita.config.json: { "audit": { "hype": false } }.
  */
 import fs from "node:fs"
 import path from "node:path"
-import { createRules } from "./vita-rules.mjs"
+import { createRules, hype } from "./vita-rules.mjs"
 
 const cwd = process.cwd()
 const args = process.argv.slice(2)
@@ -37,6 +40,12 @@ if (fs.existsSync(taxPath)) {
     banned = Object.entries(t.avoid ?? {}).map(([word, use]) => ({ word, use, re: new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i") }))
   } catch { /* invalid taxonomy: skip content checks */ }
 }
+const hypeOn = cfg.audit?.hype !== false
+
+/** The UI copy on a line: JSX text and the text props people read. */
+const uiStrings = (line) =>
+  [...line.matchAll(/>([^<>{}]+)</g), ...line.matchAll(/(?:label|title|placeholder|description|helperText|invalidText|subtitle|confirmLabel|aria-label)=(["'])(.+?)\1/g)]
+    .map((x) => x.at(-1).replace(/&(?:apos|#39|rsquo);/g, "'"))
 
 const rules = createRules({ alias: ALIAS })
 
@@ -77,9 +86,13 @@ for (const file of files) {
       const m = r.test(line, ext)
       if (m) (r.severity === "warn" ? warnings : violations).push({ file, line: i + 1, col: (m.index ?? 0) + 1, rule: r.id, match: m[0], message: typeof r.msg === "function" ? r.msg(m) : r.msg })
     }
-    if (banned.length && (ext === ".tsx" || ext === ".jsx") && !allowed.has("taxonomy")) {
-      const strings = [...line.matchAll(/>([^<>{}]+)</g), ...line.matchAll(/(?:label|title|placeholder|description|helperText|invalidText|subtitle|confirmLabel|aria-label)=["']([^"']+)["']/g)].map((x) => x[1])
-      for (const s of strings) for (const b of banned) if (b.re.test(s)) violations.push({ file, line: i + 1, rule: "taxonomy", match: b.word, message: `Banned term "${b.word}", use "${b.use}" (vita/taxonomy.json).` })
+    if ((ext === ".tsx" || ext === ".jsx") && (banned.length || hypeOn)) {
+      const strings = uiStrings(line)
+      if (!allowed.has("taxonomy")) for (const s of strings) for (const b of banned) if (b.re.test(s)) violations.push({ file, line: i + 1, rule: "taxonomy", match: b.word, message: `Banned term "${b.word}", use "${b.use}" (vita/taxonomy.json).` })
+      if (hypeOn && !allowed.has("hype")) for (const s of strings) for (const h of hype) {
+        const m = h.re.exec(s)
+        if (m) violations.push({ file, line: i + 1, rule: "hype", match: m[0], message: `Hype describes nothing: say ${h.use}.` })
+      }
     }
   })
 }

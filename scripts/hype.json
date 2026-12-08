@@ -1,0 +1,7 @@
+[
+  { "hype": "robust", "match": "\\brobust(?:ly)?\\b", "use": "what it withstands, e.g. \"retries a failed run 3 times\"" },
+  { "hype": "seamless", "match": "\\bseamless(?:ly)?\\b", "use": "what doesn't happen, e.g. \"no page reload\"" },
+  { "hype": "powerful", "match": "\\bpowerful(?:ly)?\\b", "use": "what it does, e.g. \"answers from 1,200 documents\"" },
+  { "hype": "delightful", "match": "\\bdelightful(?:ly)?\\b", "use": "what people see, e.g. \"the row slides into place\"" },
+  { "hype": "not just X, it's Y", "match": "\\b(?:not|\\w+n['\\u2019]t)\\s+just\\b(?!\\s+(?:yet|now)\\b)[^.!?\\n]{1,80}?(?:[,;:.\\u2013\\u2014-]\\s*(?:it|they|this|that)(?:['\\u2019]s|['\\u2019]re|\\s+is|\\s+are)\\b|\\bbut\\b)", "use": "what it is, e.g. \"It's Y\"" }
+]

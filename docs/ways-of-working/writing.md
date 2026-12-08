@@ -25,7 +25,7 @@ Write like the best product makers: calm, precise and free of hype. Every word i
 ## Never
 
 - **The em dash.** Use a comma, colon, full stop or parentheses. `pnpm check` fails on one.
-- **Hype.** Robust, seamless, powerful, delightful: words that describe nothing.
+- **Hype.** Robust, seamless, powerful, delightful and "not just X, it's Y" describe nothing. `pnpm check` fails them in Vita's own text and `vita audit` in a product's UI copy; `scripts/hype.json` lists each with what to write instead.
 - **Filler.** No preamble, no recap, no throat-clearing.
 - **Another company's name.** Vita names no external design system or vendor; describe the idea instead.
 - **A real client.** The example product is Theo, in docs and demos alike.
