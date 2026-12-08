@@ -13,7 +13,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - avoid: Phones and tablets → Touch adapts by itself (decision)
 - [Installation](docs/getting-started/installation.md): Add Vita to a React + Tailwind v4 product in one command, components, styles, docs, agent skills, the audit and its hooks.
 - [Registry](docs/getting-started/registry.md): Vita ships as source, a registry of components, hooks, blocks, icons and styles you install into your repo and own.
-- [Skills](docs/getting-started/skills.md): Seven skills teach AI agents to design and build with Vita like a designer would, installed with Vita into every product.
+- [Skills](docs/getting-started/skills.md): Eight skills teach AI agents to design and build with Vita like a designer would, installed with Vita into every product.
 
 ## Identity
 

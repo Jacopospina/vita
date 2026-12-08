@@ -27,3 +27,4 @@ A brief, for example:
 ## Improving the process
 
 - **A correction made twice becomes permanent.** It turns into a check if a machine can tell, a decision record if it's a choice, or a skill if it's craft.
+- **Every correction sharpens the review.** The question that would have caught it joins `skills/vita-review/SKILL.md` ("Growing the questions").

@@ -45,6 +45,7 @@ Then commit, push and open the PR without asking. Jacopo reviews from its summar
 Once the PR is open, the agent that built it starts a fresh one to review it.
 
 - **Start fresh.** Read the brief, these docs and the PR, and nothing from the build.
+- **Ask Jacopo's questions.** Review every screen the PR changes with the `vita-review` skill (`skills/vita-review/SKILL.md`), docs pages included.
 - **Fix what you're sure of.** Commit the fixes to the same branch.
 - **Flag the rest.** Add it under For Jacopo in the PR summary.
 - **Close the brief.** Your last commit deletes it; the PR keeps it.
