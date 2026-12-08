@@ -319,7 +319,8 @@
 ::view-transition-old(*.vita-orbit) { display: none; }
 ::view-transition-new(*.vita-orbit) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .vita-orbit-out { display: none; }
+  /* Outranks the track's own display: flex, or both glyphs would show at once. */
+  .vita-orbit > .vita-orbit-out { display: none; }
   .vita-orbit > span, .vita-orbit > span > span { animation: none; }
 }
 
