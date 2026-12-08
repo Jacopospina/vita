@@ -2,6 +2,8 @@ import { describe, it, expect, afterEach, vi } from "vitest"
 import { render, cleanup, fireEvent, screen, within } from "@testing-library/react"
 import { Dashboard, Settings } from "@/registry/icons"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
+import { Shell, Header, LeftPanel } from "@/registry/ui/ui-shell"
+import { TooltipProvider } from "@/registry/ui/tooltip"
 
 afterEach(cleanup)
 
@@ -63,6 +65,37 @@ describe("SideNavigation", () => {
     expect(fireEvent.click(groupRow())).toBe(false)
     expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: "general" }))
     expect(isShown(backRow())).toBe(true)
+  })
+
+  it("only opens the level when the group's first page is already open", () => {
+    const onNavigate = vi.fn()
+    render(<SideNavigation sections={sections} current="general" onNavigate={onNavigate} />)
+    fireEvent.click(backRow())
+    expect(fireEvent.click(groupRow())).toBe(false)
+    expect(onNavigate).not.toHaveBeenCalled()
+    expect(isShown(backRow())).toBe(true)
+  })
+
+  it("closes the phone menu only when a group opens a page", () => {
+    const app = (current: string) => (
+      <TooltipProvider>
+        <Shell>
+          <Header productName="Theo" />
+          <LeftPanel>
+            <SideNavigation sections={sections} current={current} onNavigate={() => {}} />
+          </LeftPanel>
+        </Shell>
+      </TooltipProvider>
+    )
+    const { rerender } = render(app("general"))
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }))
+    fireEvent.click(backRow())
+    fireEvent.click(groupRow())
+    expect(screen.getByRole("button", { name: "Close menu" })).toBeTruthy()
+    rerender(app("billing"))
+    fireEvent.click(backRow())
+    fireEvent.click(groupRow())
+    expect(screen.queryByRole("button", { name: "Close menu" })).toBeNull()
   })
 
   it("follows the current page", () => {

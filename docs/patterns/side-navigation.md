@@ -23,13 +23,13 @@ related: [ui-shell-left-panel, global-header, popover, content-switcher, avatar]
 
 1. **Deeper in place.** Opening a group slides the main list out to the left and the group's pages in from the right. Back reverses it.
 2. **Opens where you are.** The level that holds the current page is the one shown, on load and whenever the page changes.
-3. **A group opens its first page.** A group isn't a page of its own, so its row is never marked: the page it opens is.
+3. **A group opens its first page.** A group isn't a page of its own, so its row is never marked: the page it opens is. When that page is already open, the group only opens its level.
 4. **Focus follows.** Opening a group moves focus to its back row; back returns it to the group row. A level out of view is inert.
 5. **A group of one is a link.** One page doesn't earn a level: it shows as a link, under the group's name.
 6. **The account menu.** The email, Account, the theme switcher (Auto, Light, Dark), then Log out after a separator. A theme applies at once and the menu stays open, so people can compare.
 7. **A popover, not a Menu.** It holds a page, a setting and an action, and the switcher needs Tab and the arrow keys, which a Menu takes over.
 8. **Log out is destructive.** The session ends, so it is red and last. It doesn't confirm: logging back in restores everything saved, and unsaved work keeps its "Discard changes?" check.
-9. **On a phone,** the nav is the menu sheet: a link or a group closes it, since both open a page; the back row doesn't.
+9. **On a phone,** the nav is the menu sheet: it closes when a link or a group opens a page, never on the back row.
 
 ## Motion
 

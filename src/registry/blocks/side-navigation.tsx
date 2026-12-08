@@ -148,6 +148,11 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                         onClick={(ev) => {
                           if (!plain(ev)) return
                           open(e.id)
+                          // Already on its first page: nothing to load, so the phone menu stays open on the list.
+                          if (page.id === current) {
+                            ev.preventDefault()
+                            return
+                          }
                           closeNav()
                           if (!onNavigate) return
                           ev.preventDefault()
