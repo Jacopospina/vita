@@ -32,7 +32,7 @@ One structure everywhere:
 - **Squircle card on a white surface.** Inline notifications and callouts sit on `raised` (white); toast banners are glass. Never a colored bar or a tinted fill.
 - **[IconPlaceholder](#/components/icon-placeholder) on the left** (soft variant). The icon and its semantic color carry the kind: `info`, `success`, `warning` or `error`.
 - **Title over subtitle.**
-- **At most one action** on the right.
+- **At most one action** on the right. One that's done at once, like a copy, says how it went in its own button: "Copied".
 - **×** appears on hover or focus.
 
 | Surface | Where | Material |

@@ -5,7 +5,7 @@ import { Thinking } from "@/registry/ui/thinking"
 import { GotchaHost, gotcha } from "@/registry/ui/gotcha"
 import { status } from "@/registry/lib/status"
 import { Icon } from "@/registry/ui/icon"
-import { Button } from "@/registry/ui/button"
+import { Button, type ButtonProps } from "@/registry/ui/button"
 import { useExit } from "@/registry/hooks/use-exit"
 import { useFlip } from "@/registry/hooks/use-flip"
 import { ProgressRing } from "@/registry/ui/progress-bar"
@@ -21,6 +21,14 @@ import type { IconType } from "@/registry/icons"
  *   ActionableNotification → needs a response; if it blocks work, use a Modal instead.
  */
 type Kind = "info" | "success" | "warning" | "error"
+
+/** A notification's one action. With `onAction` it runs in the button, which says how it went: a copy reads "Copied". */
+export interface NotificationAction {
+  label: string
+  onClick?: () => void
+  onAction?: ButtonProps["onAction"]
+  feedback?: ButtonProps["feedback"]
+}
 
 // Glyph and colour per kind come from the one status map, so a notification's "error" matches every other error.
 const icons = { info: status.info.icon, success: status.success.icon, warning: status.warning.icon, error: status.error.icon } as const
@@ -57,7 +65,7 @@ function Notice({ icon, kind, eyebrow, source, title, subtitle, children, action
   title?: React.ReactNode
   subtitle?: React.ReactNode
   children?: React.ReactNode
-  action?: { label: string; onClick: () => void }
+  action?: NotificationAction
   onClose?: () => void
   surface?: "solid" | "glass"
   motion?: string
@@ -87,7 +95,7 @@ function Notice({ icon, kind, eyebrow, source, title, subtitle, children, action
         {children && <div className="text-foreground/80">{children}</div>}
       </div>
       {action && (
-        <Button size="sm" variant="secondary" onClick={action.onClick} className="self-center">
+        <Button size="sm" variant="secondary" onClick={action.onClick} onAction={action.onAction} feedback={action.feedback} className="self-center">
           {action.label}
         </Button>
       )}
@@ -111,7 +119,7 @@ export interface NotificationProps {
   title: React.ReactNode
   subtitle?: React.ReactNode
   /** Visible action (max 1). */
-  action?: { label: string; onClick: () => void }
+  action?: NotificationAction
   onClose?: () => void
   /** Custom icon (agent / app mark). Defaults to the kind's icon. */
   icon?: IconType
