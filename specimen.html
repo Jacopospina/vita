@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Before ANY style applies: no transitions until Vita has booted, and the theme you last picked is set before the
+         first paint (your system's, the first time). -->
+    <script>
+      document.documentElement.setAttribute("data-vita-booting", "")
+      try {
+        var picked = localStorage.getItem("vita.specimen.theme")
+        if (picked ? picked === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.classList.add("dark")
+      } catch (e) {}
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vita specimen</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/specimen/main.tsx"></script>
+  </body>
+</html>

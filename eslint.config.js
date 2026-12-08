@@ -15,7 +15,7 @@ export default tseslint.config(
   },
   // Product code (everything outside the registry) must obey the design system.
   {
-    files: ["src/playground/**/*.tsx", "src/examples/**/*.tsx"],
+    files: ["src/playground/**/*.tsx", "src/examples/**/*.tsx", "src/specimen/**/*.tsx"],
     plugins: { vita },
     rules: { "vita/design-system": "error", "vita/deprecated": "warn" },
   },
