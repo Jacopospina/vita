@@ -12,7 +12,7 @@ These are the questions Jacopo asks of any interface, and the spot checks that a
 Models lean positive, so a review that finds nothing usually didn't look. Find what Jacopo would find, before he does.
 
 - **Read it as a stranger.** Judge what's on screen and in the diff, never what the build meant to do.
-- **See it running.** Judge it in the browser, not in the code: the code says what was meant, and only the screen says what happened.
+- **See it running.** Judge how it looks and behaves in the browser, not in the code: the code says what was meant, and only the screen says what happened.
 - **A pass needs evidence.** Answer each question with what you did and what you saw ("removed the last filter: Clear filters snapped out"), because "looks fine" can't be checked.
 - **Unsure is a finding.** Say what you couldn't tell and why, rather than rounding it up to a pass.
 - **Report what fails, not what works.** Use the Architect's order (`vita-architect`, "Review mode"), each finding with the question that caught it and the Vita-native fix, then one line naming the questions that passed.
@@ -24,7 +24,7 @@ Models lean positive, so a review that finds nothing usually didn't look. Find w
 3. **Do things that belong together read as one?** Related actions touch, one meaning sits on one surface, and different things keep a real gap, so nothing clashes (`vita-architect`, non-negotiable 6; `vita-consistency`, "Rhythm & spacing").
 4. **Does everything stay in its box?** No label, knob or glow spills out or overlaps another part, and nothing that must stay whole is cut off (`vita-architect`, non-negotiable 9; `.vita/docs/patterns/overflow-content.md`, "Never truncate").
 5. **Is it the component the guide picks?** It follows the pattern, the decision tree and each component's `avoid_when`, not memory or a table row that looks close, so a lone action is a button and never a menu (`.vita/docs/components/choosing-components.md`; `.vita/docs/components/menu-buttons.md`; `vita-architect`, "Workflow").
-6. **Does it answer at once, where the hand and the eyes already are?** A press shows within 100ms, menus and tooltips open with no wait, actions sit beside what they change, and a result confirms where the person is looking (`vita-psychology`, "Doing" and "Judging"; `.vita/docs/identity/principles.md`, "Keep the interaction cost low").
+6. **Does it answer at once, where the hand and the eyes already are?** A press shows within 100ms, menus and tooltips open with no wait, actions sit beside what they change, and a result confirms where the person is looking (`vita-psychology`, "Doing" and "Judging"; `.vita/docs/components/tooltip.md`, "Instant"; `.vita/docs/identity/principles.md`, "Keep the interaction cost low").
 7. **Is it effortless by mouse, keys and thumb?** The mouse alone finishes every task, left-hand shortcuts speed it up, and on a phone every target fits a thumb and no field zooms (`.vita/docs/identity/principles.md`, "Keep the interaction cost low"; `.vita/docs/decisions/touch.md`).
 8. **Do the words say what the person wants, in their words?** Labels name the intent, not the measure or the machine, and errors say what happened and what to do next (`vita-copywriting`).
 9. **Can it be read in one pass?** The point comes first, paragraphs stop at two sentences, and a form is one column (`.vita/docs/identity/principles.md`, "Write for the scan"; `.vita/docs/patterns/forms.md`).
