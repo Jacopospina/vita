@@ -12,7 +12,7 @@ import { InlineNotification } from "@/registry/ui/notification"
 import { UnorderedList, ListItem } from "@/registry/ui/list"
 import { Link } from "@/registry/ui/link"
 import { getDoc } from "./docs"
-import { needsSetup, isPublished } from "./setup"
+import { copyPrompt, needsSetup, isPublished } from "./setup"
 import { listed } from "./installed"
 import { SetupTag } from "./setup-tag"
 import { Markdown } from "./markdown"
@@ -74,6 +74,7 @@ export function DocPage({ section, slug }: { section: Section; slug: string }) {
             kind="info"
             title={(doc.meta.setup_title as string | undefined) ?? "Teach Vita"}
             subtitle={`${doc.meta.setup} Ask your agent: use ${doc.meta.setup_skill ?? "vita-copywriting"}.`}
+            action={copyPrompt(doc.meta.setup_prompt)}
           />
         )}
 

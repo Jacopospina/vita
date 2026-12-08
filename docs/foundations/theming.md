@@ -12,6 +12,7 @@ avoid_when:
 setup_title: Teach Vita your brand
 setup: Tell Vita your brand's colours and type, and it sets the theme to match. Until then, it looks like Vita.
 setup_skill: vita-theming
+setup_prompt: Use the vita-theming skill to teach Vita our brand. Ask me what you need to know.
 setup_files: [src/styles/theme.css]
 ---
 

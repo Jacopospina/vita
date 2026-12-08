@@ -155,6 +155,7 @@
       "setup_title": "Teach Vita your product and users",
       "setup": "Tell Vita what you make and who uses it, analytics included, and it tailors every word to them. Until then, it writes for the average internet user (Guidelines tab).",
       "setup_skill": "vita-personae",
+      "setup_prompt": "Use the vita-personae skill to teach Vita our product and users. Ask me what you need to know.",
       "setup_files": [
         "vita/product.md",
         "vita/personae"
@@ -279,6 +280,7 @@
       "setup_title": "Teach Vita your brand",
       "setup": "Tell Vita your brand's colours and type, and it sets the theme to match. Until then, it looks like Vita.",
       "setup_skill": "vita-theming",
+      "setup_prompt": "Use the vita-theming skill to teach Vita our brand. Ask me what you need to know.",
       "setup_files": [
         "src/styles/theme.css"
       ]
@@ -612,6 +614,30 @@
         "tabs",
         "radio-button",
         "toggle"
+      ]
+    },
+    {
+      "section": "components",
+      "slug": "counter",
+      "path": "docs/components/counter.md",
+      "title": "Counter",
+      "summary": "How many are waiting, like things left to do or unread messages, as a number in a pill at the end of a row or a tab. Three sizes.",
+      "status": "experimental",
+      "import": "import { Counter } from \"@/components/vita/counter\"\n\n<Counter value={3} label=\"left\" tone=\"error\" size=\"sm\" />",
+      "use_when": [
+        "Things left to do in a checklist, like finishing setup",
+        "Unread or new items behind a row or a tab"
+      ],
+      "avoid_when": [
+        "A word, a status or a category → Tag",
+        "Something new, with no number worth reading → the header action's badge",
+        "A total in a heading or on a button → nothing"
+      ],
+      "related": [
+        "tag",
+        "tabs",
+        "side-navigation",
+        "ui-shell-left-panel"
       ]
     },
     {
@@ -2225,7 +2251,9 @@
         "global-header",
         "popover",
         "content-switcher",
-        "avatar"
+        "avatar",
+        "icon-placeholder",
+        "counter"
       ]
     },
     {

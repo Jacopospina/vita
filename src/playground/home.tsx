@@ -9,8 +9,9 @@ import { IconPlaceholder } from "@/registry/ui/icon-placeholder"
 import { Link } from "@/registry/ui/link"
 import { StructuredList } from "@/registry/ui/structured-list"
 import { manifest } from "./manifest"
+import { getDoc } from "./docs"
 import { InlineNotification } from "@/registry/ui/notification"
-import { isPublished } from "./setup"
+import { copyPrompt, isPublished } from "./setup"
 import { installed, INSTALLATION } from "./installed"
 
 /*
@@ -98,6 +99,7 @@ export function GuidelinesPage() {
             className="max-w-3xl"
             title="Teach Vita your users"
             subtitle={<>Tell Vita about your users and it tailors every word to them. Until then, it writes for the average internet user: see <Link inline href="#/foundations/content">Content, personae & taxonomy</Link>.</>}
+            action={copyPrompt(getDoc("foundations", "content")?.meta.setup_prompt)}
           />
         )}
 
