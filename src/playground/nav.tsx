@@ -33,7 +33,7 @@ function pagePreview(section: Section, slug: string) {
   if (section === "foundations" && slug === "color")
     return (
       <div className="grid grid-cols-3 gap-2">
-        {["bg-primary", "bg-inverse", "bg-layer-3", "bg-success-subtle", "bg-warning-subtle", "bg-error-subtle"].map((c) => <span key={c} className={`size-16 scope-md ${c}`} />)}
+        {["bg-primary", "bg-inverse", "bg-layer-3", "bg-success-subtle", "bg-warning-subtle", "bg-error-subtle"].map((c) => <span key={c} className={`size-16 rounded-disc ${c}`} />)}
       </div>
     )
   if (section === "foundations" && slug === "typography") return <Text variant="display" weight="regular">Aa</Text>

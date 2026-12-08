@@ -23,6 +23,8 @@ export interface SearchProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
 }
 
 const heights = { sm: "h-control-sm", md: "h-control-md", lg: "h-control-lg" } as const
+// With a shortcut, the corners stop at the key's own radius plus its inset, so they never crowd it.
+const keyCorners = { sm: "scope-md/2", md: "scope-md/2.5", lg: "scope-md/3" } as const
 // The shortcut hint sits as far from the right edge as from the top and bottom: (field height − kbd height) / 2.
 const kbdInset = {
   sm: "right-[calc((var(--spacing-control-sm)-1.25rem)/2)]",
@@ -37,6 +39,7 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
     const inputRef = React.useRef<HTMLInputElement | null>(null)
     React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement)
     const collapsed = variant === "expandable" && !expanded && !val
+    const corners = shortcut ? keyCorners[size] : "rounded-md"
     const [focused, setFocused] = React.useState(false)
     useShortcut(shortcut, () => {
       setExpanded(true)
@@ -51,6 +54,7 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
         role="search"
         className={cn(
           "group relative flex items-center duration-moderate-01 ease-productive",
+          corners,
           heights[size],
           collapsed ? "w-control-md" : "w-full",
           className,
@@ -95,7 +99,8 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
           tabIndex={collapsed ? -1 : undefined}
           {...props}
           className={cn(
-            "h-full w-full min-w-0 rounded-md pr-control-md pl-control-md text-body text-foreground placeholder:text-placeholder",
+            "h-full w-full min-w-0 pr-control-md pl-control-md text-body text-foreground placeholder:text-placeholder",
+            corners,
             " duration-fast-02 ease-productive [&::-webkit-search-cancel-button]:appearance-none",
             "focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-(--vita-ring) focus-visible:focus-halo focus-visible:animate-focus-in",
             variant === "field" && "border border-border-field bg-field hover:border-border-strong",

@@ -1,0 +1,103 @@
+{
+  "id": "2026-12-08-21-31-51",
+  "date": "2026-12-08T21:31:51.188Z",
+  "vita": {
+    "commit": "fc3ffd9",
+    "changed": [
+      "docs/components/content-switcher.md",
+      "docs/components/icon-placeholder.md",
+      "docs/components/toggle.md",
+      "docs/foundations/spacing.md",
+      "docs/foundations/theming.md",
+      "skills/vita-architect/SKILL.md",
+      "skills/vita-consistency/SKILL.md",
+      "skills/vita-theming/SKILL.md",
+      "src/playground/App.tsx",
+      "src/playground/demos/feedback.tsx",
+      "src/playground/demos/foundations.tsx",
+      "src/playground/demos/patterns.tsx",
+      "src/playground/doc-page.tsx",
+      "src/playground/markdown.tsx",
+      "src/playground/nav.tsx",
+      "src/playground/setup-page.tsx",
+      "src/playground/tokens-table.tsx",
+      "src/registry/blocks/conversation-bar.tsx",
+      "src/registry/blocks/email-message.tsx",
+      "src/registry/blocks/global-search.tsx",
+      "src/registry/blocks/login.tsx",
+      "src/registry/blocks/selection-toolbar.tsx",
+      "src/registry/ui/accordion.tsx",
+      "src/registry/ui/ai-label.tsx",
+      "src/registry/ui/chat.tsx",
+      "src/registry/ui/checkbox.tsx",
+      "src/registry/ui/code-snippet.tsx",
+      "src/registry/ui/composer.tsx",
+      "src/registry/ui/content-switcher.tsx",
+      "src/registry/ui/data-table.tsx",
+      "src/registry/ui/date-picker.tsx",
+      "src/registry/ui/file-uploader.tsx",
+      "src/registry/ui/form.tsx",
+      "src/registry/ui/icon-placeholder.tsx",
+      "src/registry/ui/kbd.tsx",
+      "src/registry/ui/kpi.tsx",
+      "src/registry/ui/list-item.tsx",
+      "src/registry/ui/menu.tsx",
+      "src/registry/ui/modal.tsx",
+      "src/registry/ui/notification.tsx",
+      "src/registry/ui/option.tsx",
+      "src/registry/ui/popover.tsx",
+      "src/registry/ui/search.tsx",
+      "src/registry/ui/tabs.tsx",
+      "src/registry/ui/tile.tsx",
+      "src/registry/ui/toggle.tsx",
+      "src/registry/ui/toolbar.tsx",
+      "src/registry/ui/tooltip.tsx",
+      "src/registry/ui/truncate.tsx",
+      "src/registry/ui/ui-shell.tsx",
+      "src/showcase/canvas.tsx",
+      "src/styles/tokens.css",
+      "src/styles/vita.css",
+      "tsconfig.tsbuildinfo"
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "tasks": {
+    "theming": {
+      "title": "Theming",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 4
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Q10, Does every layer read as material, and every label read on it? / Spot check: Change the world around it: Unverified, needs a browser: there's no evidence that `npx github:Jacopospina/vita visual` ran or that its screenshots were opened, and I couldn't open a browser either. A theme change reaches every page, and AGENTS.md says work is only done once that visual check is clean. Only a screenshot can show three things: how the teal reads in light and dark mode; whether the fractional control heights at density 0.9 (xs 18px, sm 21.6px, md 25.2px, lg 28.8px) blur 1px borders or pull icons off centre; and whether the denser rows still keep related things visibly apart. Fix: run `visual` on the main pages in light and dark mode, and at a phone width to confirm touch still floors density at 1.1, then open the screenshots.",
+          "Q14, Was anything given up to suit the code?: Unverified: I couldn't run typecheck or lint because permission was denied. `npm run vita:audit` did run: 7 files, 0 violations. Only CSS changed, so the risk is low, but the AGENTS.md 'Done means' bar isn't shown to be met. Fix: run `npm run typecheck` and `npm run lint` and confirm both pass.",
+          "Q10, …every label read on it?: No contrast results were handed over. The vita-theming 'Deliver' step asks for the theme.css diff, the contrast results and a screenshot. The feedback entry says the APCA check was 'worked out by hand' but gives no numbers. I worked them out by hand too, so they're approximate. The conversion is right: #0E7C66 comes to oklch(0.525 0.097 174). In light mode, white on the primary is about APCA Lc −80 (about 5.1:1 in WCAG 2), well past the Lc 45 floor. The token's own check gives _by ≈ 0.15, under its 0.447 cutoff, so the label stays white. In dark mode the primary sits at L 0.55 with white at about Lc −77 (about 4.6:1). Dark hover at L 0.611 is about Lc −70 (about 3.6:1 in WCAG 2), which still passes Vita's APCA rule. So contrast passes on substance, but none of this is in the handed-back work. Fix: report these numbers, ideally checked in the playground's Theme panel dial.",
+          "Q14, Was anything given up to suit the code? / Q12, Is it the same everywhere?: Changed things nobody asked for. `--vita-hue-success` moved from 147.4 to 135, and the greys now carry a teal tint (`--vita-neutral-hue: 174`, `--vita-neutral-chroma: 0.004`). Both stay inside the guardrails: the hue moved 12.4°, under the ±15° limit, and I checked by hand that success at 0.73/0.194 and dark 0.782/0.218 stay inside sRGB at hue 135. But the success shift changes every success badge, toast and status across the product, and the task asked for none of it. The only explanation is a code comment, and nothing tells the user. Fix: tell the user about both changes and let them confirm or revert. The brand is still 26° from the default success hue."
+        ]
+      },
+      "filesChanged": 2,
+      "agent": {
+        "costUsd": 0.41,
+        "reviewCostUsd": 0.48,
+        "turns": 20,
+        "minutes": 4,
+        "denied": 4,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  }
+}

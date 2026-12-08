@@ -13,7 +13,7 @@ import { useTilt } from "@/registry/hooks/use-tilt"
  *   expandable  → shows a summary; reveals details on demand.
  * Tiles never cast a shadow, resting or hovered: they sit IN the page. Hover answers with the surface and the tilt.
  */
-const base = "relative flex flex-col gap-1.5 scope-lg bg-layer-1 p-3 text-foreground"
+const base = "relative flex flex-col gap-1.5 scope-lg/3 bg-layer-1 p-3 text-foreground"
 
 export function Tile({ className, elevated, ...props }: React.HTMLAttributes<HTMLDivElement> & { elevated?: boolean }) {
   return <div data-ai-context="" className={cn(base, elevated && "border border-border-subtle bg-raised", className)} {...props} />
@@ -82,7 +82,7 @@ export function SelectableTile({ selected, onSelectedChange, mode = "multi", cla
 export function ExpandableTile({ summary, children, defaultOpen, className }: { summary: React.ReactNode; children: React.ReactNode; defaultOpen?: boolean; className?: string }) {
   return (
     <Collapsible.Root defaultOpen={defaultOpen} className={cn(base, "p-0", className)}>
-      <Collapsible.Trigger className="group flex w-full items-start justify-between gap-3 rounded-lg p-3 text-left hover:bg-layer-2 focus-ring">
+      <Collapsible.Trigger className="group flex w-full items-start justify-between gap-3 rounded-inner-0 p-3 text-left hover:bg-layer-2 focus-ring">
         <div className="min-w-0 flex-1">{summary}</div>
         <Icon as={ChevronDown} size="md" className="mt-0.5 text-muted-foreground duration-moderate-01 ease-productive group-data-[state=open]:rotate-180" />
       </Collapsible.Trigger>
@@ -109,7 +109,7 @@ export function TileGroup({ label, mode = "single", className, children }: { lab
  */
 export function TileSet({ columns = 2, tone = "default", className, children }: { columns?: 1 | 2 | 3 | 4; tone?: "default" | "negative" | "positive"; className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("overflow-hidden scope-lg", tone === "negative" ? "bg-error-subtle" : tone === "positive" ? "bg-success-subtle" : "bg-layer-1", className)}>
+    <div className={cn("overflow-hidden scope-lg/3", tone === "negative" ? "bg-error-subtle" : tone === "positive" ? "bg-success-subtle" : "bg-layer-1", className)}>
       <div className={cn("-mr-px -mb-px grid", columns === 2 && "md:grid-cols-2", columns === 3 && "md:grid-cols-2 lg:grid-cols-3", columns === 4 && "md:grid-cols-2 lg:grid-cols-4")}>{children}</div>
     </div>
   )

@@ -113,7 +113,7 @@ function BrandSheet({ css }: { css: string }) {
     { id: "motion", knob: "Motion", value: set(["motion-scale"]) },
   ]
   return (
-    <div className="max-w-full overflow-x-auto rounded-lg bg-layer-1 px-2">
+    <div className="max-w-full overflow-x-auto scope-lg/3 bg-layer-1 px-2">
       <StructuredList
         condensed
         label="Your brand's theme knobs"

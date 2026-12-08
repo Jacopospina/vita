@@ -18,7 +18,7 @@ related: [tabs, radio-button, toggle]
 
 ## Variants
 
-- **Text** (default): short labels, ≤ 2 words each, roughly equal length.
+- **Text** (default): short labels, ≤ 2 words each, roughly equal length. Every segment is as wide as the longest label.
 - **Icon-only** (`iconOnly`): only for universally understood glyphs (list/grid). Each item still has a label, which becomes the tooltip and accessible name.
 - **Sizes:** `sm` / `md` / `lg`, matching adjacent controls.
 

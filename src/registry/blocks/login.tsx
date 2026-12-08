@@ -63,7 +63,7 @@ export function LoginBlock({ productName, onSubmit, onSso, forgotHref = "#", sig
           <TextInput label="Email" type="email" autoComplete="username" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} invalid={emailInvalid} invalidText="Enter an email address like name@company.com" />
         ) : (
           <>
-            <div className="flex items-center justify-between rounded-md bg-layer-1 px-3 py-2 text-body">
+            <div className="flex items-center justify-between scope-md/3 bg-layer-1 px-3 py-2 text-body">
               <span className="truncate">{email}</span>
               <button type="button" onClick={() => setStep("id")} className="rounded-sm text-footnote text-link underline decoration-transparent hover:decoration-current focus-ring">Change</button>
             </div>

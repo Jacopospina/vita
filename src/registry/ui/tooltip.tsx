@@ -38,7 +38,7 @@ export function Tooltip({ content, children, side = "top", align = "center", dis
           collisionPadding={8}
           className={cn(
             // A squircle pill with no pointer: proximity and the 6px offset already say what it belongs to.
-            "z-50 max-w-72 squircle bg-inverse px-2 py-1 text-footnote text-inverse-foreground shadow-floating [--vita-squircle-r:var(--vita-radius-md)]",
+            "z-50 max-w-72 squircle bg-inverse px-2 py-1 text-footnote text-inverse-foreground shadow-floating [--vita-squircle-r:min(var(--vita-radius-md),calc(var(--spacing)*2))]",
             "data-[state=delayed-open]:animate-enter-fade data-[state=instant-open]:animate-enter-fade data-[state=closed]:animate-exit-fade",
           )}
         >

@@ -13,7 +13,7 @@ Everything visual derives from about 10 knobs in `src/styles/vita/theme.css`. **
 |---|---|
 | "Use our brand color #…" | Convert to OKLCH. Set `--vita-brand-hue`, `--vita-brand-chroma` (cap at 0.25) and `--vita-brand-lightness` (0.2 to 0.9) from it. Hover, labels, links, focus and dark mode follow. |
 | "Greys feel cold/warm" | `--vita-neutral-hue` (brand hue for harmony) + `--vita-neutral-chroma` (0–0.02) |
-| "More rounded / sharper" | `--vita-radius` (0 · 0.25rem · 0.5rem · 0.75rem · 1rem) |
+| "More rounded / sharper" | `--vita-radius` (0 · 0.25rem · 0.5rem · 0.75rem · 1.25rem). At 1.25rem (Round) centred squares become circles, and every other corner stops at its content's inset |
 | "Denser for power users" / "bigger for touch" | `--vita-density` (0.8 → 1.2) |
 | "Change the font" | `--vita-font-sans`, `--vita-font-display`, `--vita-font-mono` (load the font too) |
 | "Text too small / too flat" | `--vita-type-base` (0.875rem product, 1rem content) and `--vita-type-ratio` (1.125–1.25) |

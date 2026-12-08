@@ -106,7 +106,7 @@ function SideNavigationDemo({ start = "dashboard" }: { start?: string }) {
   const [page, setPage] = React.useState(start)
   const [theme, setTheme] = React.useState<SideNavigationTheme>("auto")
   return (
-    <div className="h-120 overflow-hidden rounded-lg border border-border-subtle [&>div]:h-full">
+    <div className="h-120 overflow-hidden scope-lg/6.5 border border-border-subtle [&>div]:h-full">
       <Shell>
         <Header productName="Theo" actions={<><HeaderGlobalAction icon={SearchIcon} label="Search" /><HeaderGlobalAction icon={Notification} label="Notifications" /><HeaderGlobalAction icon={Help} label="Help" /></>} />
         <ShellBody>
@@ -214,7 +214,7 @@ function TextToolbarDemo() {
         <ToolbarButton icon={LinkIcon} label="Insert link (⌘K)" />
         <ToolbarButton icon={Code} label="Code" />
       </Toolbar>
-      <div contentEditable suppressContentEditableWarning className="min-h-32 rounded-md border border-border-field bg-field p-3 text-body focus-ring">
+      <div contentEditable suppressContentEditableWarning className="min-h-32 scope-md/3 border border-border-field bg-field p-3 text-body focus-ring">
         <b>Select text</b> and use the toolbar. Tab reaches the toolbar once; arrow keys move between tools.
       </div>
     </Stack>
@@ -593,11 +593,11 @@ patternDemos["components/icon-placeholder"] = [
     description: "Tint (default) on white and raised surfaces. Solid, a white tile, on grey list groups and layers.",
     render: () => (
       <div className="grid gap-4 sm:grid-cols-2">
-        <Stack gap="sm" align="center" className="scope-lg border border-border-subtle bg-background p-6">
+        <Stack gap="sm" align="center" className="scope-lg/6 border border-border-subtle bg-background p-6">
           <Inline gap="md"><IconPlaceholder icon={Bot} size="sm" /><IconPlaceholder icon={Bot} tone="brand" /><IconPlaceholder icon={Bot} tone="brand" size="lg" /></Inline>
           <Text variant="caption" tone="muted">Tint, on a white surface</Text>
         </Stack>
-        <Stack gap="sm" align="center" className="scope-lg bg-layer-2 p-6">
+        <Stack gap="sm" align="center" className="scope-lg/6 bg-layer-2 p-6">
           <Inline gap="md"><IconPlaceholder icon={Bot} surface="solid" size="sm" /><IconPlaceholder icon={Bot} tone="brand" surface="solid" /><IconPlaceholder icon={Bot} tone="brand" surface="solid" size="lg" /></Inline>
           <Text variant="caption" tone="muted">Solid, on a grey surface</Text>
         </Stack>
@@ -637,7 +637,7 @@ function SelectionToolbarDemo({ editable, ai }: { editable?: boolean; ai?: boole
     <SelectionToolbar actions={ai ? editActions : [...editActions, ...theoSelectionActions]} onAsk={ai ? askTheo : undefined}>
       <Text
         as="div"
-        className="max-w-prose rounded-lg border border-border-subtle bg-background p-4"
+        className="max-w-prose scope-lg/4 border border-border-subtle bg-background p-4"
         {...(editable ? { contentEditable: true, suppressContentEditableWarning: true, role: "textbox", "aria-label": "Note" } : {})}
       >
         Support triage reads each new ticket, checks the help center and past resolutions, and answers when it is confident. When the customer asks for a person, it hands the conversation to the Support queue with a summary.

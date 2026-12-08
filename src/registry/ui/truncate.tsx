@@ -41,7 +41,7 @@ export function Truncate({ children, mode = "end", lines = 3, className }: { chi
   }
   return (
     <Tooltip content={children}>
-      <span tabIndex={0} className={cn("block min-w-0 truncate rounded-sm focus-ring", className)}>{children}</span>
+      <span tabIndex={0} className={cn("block min-w-0 truncate scope-sm/0.5 focus-ring", className)}>{children}</span>
     </Tooltip>
   )
 }

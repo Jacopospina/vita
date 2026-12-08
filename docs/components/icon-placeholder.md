@@ -23,7 +23,7 @@ related: [list-item, notification, icons]
 | `lg` | 40px | Notifications and toast banners |
 
 > [!NOTE]
-> The radius is proportional, 22% of the tile, so every size is the same shape. The tile is flat, with no shadow.
+> The radius is proportional, 22% of the tile at the default radius and a circle at Round, so every size is the same shape. The tile is flat, with no shadow.
 
 ## Rules
 

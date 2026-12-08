@@ -37,10 +37,10 @@ Consistency comes from rules, not taste. Run this checklist on every screen, top
 - [ ] One surface step per nesting: `background` → `layer-1` → `layer-2`. No card inside a card.
 - [ ] Borders are used sparingly: whitespace first, `border-border-subtle` second, `border` for fields only.
 - [ ] Only floating layers have shadows (`shadow-floating` / `shadow-overlay`), because a shadow says "this floats": tiles and cards stay flat, resting or hovered.
-- [ ] Radius is concentric: inner = outer − padding. Containers use `scope-*`, children `rounded-inner-{padding}`.
+- [ ] Radius is concentric: inner = outer − padding. Containers use `scope-*`, children `rounded-inner-{padding}`. A corner with content in it stops at that content's radius plus its inset, text counting as 0 (`scope-lg/3 p-3` around a title), so no curve crowds what sits in it.
 - [ ] Every corner follows the theme. A surface, row, tile or picker option is rounded by a Vita radius (`rounded-sm|md|lg|xl`, `scope-*`), so it follows whatever radius the product picks, where `rounded-none` would stay sharp. `rounded-inner-*` only inside a `scope-*` parent: without one it computes radius-md minus the padding, which is often 0 (a sharp corner the theme can't reach).
 - [ ] Buttons keep their squircle. To fit a Button or IconButton to a bar, change its height (`h-8`, `size-8`), because its corners are its own: `rounded-*` or `corner-shape` is dropped, and a test fails.
-- [ ] Check at two radii. Flip the theme radius (Square, Default, Round): every corner must change with it. One that stays sharp at Default is a bug.
+- [ ] Check at two radii. Flip the theme radius (Square, Default, Round): every corner must change with it. One that stays sharp at Default is a bug. At Round a square with its content centred (an icon tile, a swatch) is a circle (`rounded-disc`), and no curve comes closer to text than the text's own inset.
 
 ## 5. Color restraint
 

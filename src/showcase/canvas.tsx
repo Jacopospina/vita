@@ -232,7 +232,7 @@ export function ComponentCanvas() {
                 return (
                   <div key={j} className={cn("flex gap-4", c.hug ? "w-fit" : "w-72")}>
                     <Card order={a} className={cn("w-auto min-w-0 justify-center", !c.hug && "flex-1")}>{c.pair[0]}</Card>
-                    <Card order={b} className="aspect-square w-auto items-center justify-center p-0">{c.pair[1]}</Card>
+                    <Card order={b} className="aspect-square w-auto items-center justify-center rounded-disc p-0">{c.pair[1]}</Card>
                   </div>
                 )
               })

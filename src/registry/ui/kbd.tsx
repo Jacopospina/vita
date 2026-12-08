@@ -15,7 +15,7 @@ export function formatCombo(combo: string) {
 
 export function Kbd({ keys, className }: { keys: string; className?: string }) {
   return (
-    <kbd className={cn("inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-border bg-layer-1 px-1 font-sans text-caption text-muted-foreground", className)}>
+    <kbd className={cn("inline-flex h-5 min-w-5 items-center justify-center scope-sm/1 border border-border bg-layer-1 px-1 font-sans text-caption text-muted-foreground", className)}>
       {formatCombo(keys)}
     </kbd>
   )

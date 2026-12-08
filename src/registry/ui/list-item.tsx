@@ -62,7 +62,7 @@ export function ListItem({ icon, tone = "neutral", media, title, subtitle, value
     disabled && "pointer-events-none text-disabled-foreground",
   )
   return (
-    <li className={cn("group/item list-none", className)}>
+    <li data-lead={icon || media ? "" : undefined} className={cn("group/item list-none", className)}>
       {navigable && href ? (
         <a href={href} aria-current={selected || undefined} className={row}>{body}</a>
       ) : navigable ? (
@@ -77,9 +77,10 @@ export function ListItem({ icon, tone = "neutral", media, title, subtitle, value
 /** ListGroup, rows that belong together, joined into one card. A single row on its own is a group of one. */
 export function ListGroup({ className, children, ...props }: React.HTMLAttributes<HTMLUListElement>) {
   return (
-    // Concentric: the group's radius (lg) minus its 4px padding is the rows' radius (rounded-inner-1), plain rounding on
-    // both, so the curves stay parallel (a squircle outside would read rounder than the formula).
-    <ul role="list" className={cn("flex flex-col scope-lg border border-border-subtle bg-layer-2 p-1", className)} {...props}>
+    // Concentric: the rows take the control radius, the group that plus its 4px padding (rounded-inner-1 gives it back to
+    // the rows), plain rounding on both, so the curves stay parallel (a squircle outside would read rounder than the
+    // formula). A row's radius stops at its text, 8px in; rows led by a 32px tile stop at the tile's circle + 6px.
+    <ul role="list" className={cn("flex flex-col rounded-outer-1/2 border border-border-subtle bg-layer-2 p-1 has-[>[data-lead]]:rounded-outer-1/5.5", className)} {...props}>
       {children}
     </ul>
   )

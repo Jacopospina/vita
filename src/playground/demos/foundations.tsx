@@ -139,7 +139,7 @@ function CharacterDemo() {
   const lane = (label: string, sub: string, cls: string) => (
     <Stack gap="sm" className="flex-1">
       <Stack gap="none"><Text variant="headline">{label}</Text><Text variant="caption" tone="muted">{sub}</Text></Stack>
-      <div className="relative h-40 overflow-hidden scope-lg bg-layer-1 p-3">
+      <div className="relative h-40 overflow-hidden scope-lg/7 bg-layer-1 p-3">
         <div className={cn("rounded-inner-3 bg-primary", cls, on ? "h-full w-full" : "h-10 w-24")} />
         <div className={cn("absolute right-3 bottom-3 size-8 rounded-full bg-primary-subtle", cls, on ? "translate-x-0 opacity-100" : "translate-x-16 opacity-0")} />
       </div>
@@ -173,8 +173,8 @@ function MotionDemo() {
       <Stack gap="sm">
         <Text variant="headline">Easing (duration-moderate-02)</Text>
         {easings.map(([cls, label]) => (
-          <div key={cls} className="relative h-8 rounded-md bg-layer-1">
-            <div className={cn("absolute top-1 left-1 size-6 rounded-sm bg-primary duration-moderate-02", cls, on && "translate-x-64")} />
+          <div key={cls} className="relative h-8 scope-md/2 bg-layer-1">
+            <div className={cn("absolute top-1 left-1 size-6 rounded-inner-1 bg-primary duration-moderate-02", cls, on && "translate-x-64")} />
             <Text variant="caption" tone="muted" className="absolute top-2 right-2">{label}</Text>
           </div>
         ))}
@@ -182,8 +182,8 @@ function MotionDemo() {
       <Stack gap="sm">
         <Text variant="headline">Duration (ease-productive)</Text>
         {durations.map((d) => (
-          <div key={d} className="relative h-8 rounded-md bg-layer-1">
-            <div className={cn("absolute top-1 left-1 size-6 rounded-sm bg-primary ease-productive", d, on && "translate-x-64")} />
+          <div key={d} className="relative h-8 scope-md/2 bg-layer-1">
+            <div className={cn("absolute top-1 left-1 size-6 rounded-inner-1 bg-primary ease-productive", d, on && "translate-x-64")} />
             <Text variant="caption" tone="muted" className="absolute top-2 right-2 font-mono">{d}</Text>
           </div>
         ))}
@@ -214,7 +214,7 @@ function MaterialDemo() {
       </div>
       <div className="absolute inset-0 grid grid-cols-5 gap-3 p-6">
         {tiers.map((t) => (
-          <div key={t.n} className={cn(t.cls, "flex flex-col justify-end scope-lg p-3")}>
+          <div key={t.n} className={cn(t.cls, "flex flex-col justify-end scope-lg/3 p-3")}>
             <Text weight="semibold">glass-{t.n}</Text>
             <Text variant="footnote" tone="muted">{t.label}</Text>
           </div>
@@ -248,7 +248,7 @@ export const foundationDemos: DemoMap = {
     title: g.title,
     description: "One family, one block: swatches that belong together touch.",
     render: () => (
-      <div className="grid grid-cols-2 gap-0 overflow-hidden rounded-lg border border-border-subtle sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-0 overflow-hidden scope-lg/3 border border-border-subtle sm:grid-cols-4">
         {g.tokens.map((t) => (
           <div key={t.name} className={cn("flex h-24 flex-col justify-between p-3", t.cls)}>
             <Text variant="title-3" tone="inherit" className={t.fg ?? "text-foreground"}>Aa</Text>
@@ -353,7 +353,7 @@ export const foundationDemos: DemoMap = {
       title: "Radius & elevation",
       render: () => (
         <Inline gap="lg" wrap align="end">
-          {(["rounded-sm", "rounded-md", "rounded-lg", "rounded-xl", "rounded-full"] as const).map((r) => (
+          {(["rounded-sm", "rounded-md", "rounded-lg", "rounded-xl", "rounded-disc", "rounded-full"] as const).map((r) => (
             <Stack key={r} gap="xs" align="center"><div className={cn("size-16 border border-border bg-layer-2", r)} /><Text variant="caption" className="font-mono">{r}</Text></Stack>
           ))}
           {(["shadow-raised", "shadow-floating", "shadow-overlay"] as const).map((s) => (
@@ -388,7 +388,7 @@ export const foundationDemos: DemoMap = {
             <Column sm={4} md={8} lg={4}><Tile className="h-24">lg 4 · sidebar</Tile></Column>
             <Column sm={4} md={8} lg={12}><Tile className="h-24">lg 12 · content</Tile></Column>
           </Grid>
-          <Grid gutter="condensed" className="overflow-hidden rounded-lg">
+          <Grid gutter="condensed" className="overflow-hidden scope-lg/3">
             {[1, 2, 3, 4].map((i) => <Column key={i} sm={4} md={4} lg={4}><Tile className="h-24">Condensed tile {i}</Tile></Column>)}
           </Grid>
         </Stack>

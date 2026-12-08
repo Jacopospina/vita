@@ -22,7 +22,7 @@ function Preview({ t }: { t: TokenRef }) {
   const v = `var(${t.cssVar})`
   switch (t.kind) {
     case "color":
-      return <span className="block size-8 rounded-md border border-border-subtle" style={{ ["--p" as string]: v, background: "var(--p)" }} />
+      return <span className="block size-8 rounded-disc border border-border-subtle" style={{ ["--p" as string]: v, background: "var(--p)" }} />
     case "type":
       return <span className="leading-none text-foreground" style={{ ["--p" as string]: v, fontSize: "var(--p)" }}>Aa</span>
     case "font":
@@ -30,7 +30,7 @@ function Preview({ t }: { t: TokenRef }) {
     case "radius":
       return <span className="block size-8 border-2 border-primary bg-primary-subtle" style={{ ["--p" as string]: v, borderRadius: "var(--p)" }} />
     case "shadow":
-      return <span className="block size-8 rounded-md bg-raised" style={{ ["--p" as string]: v, boxShadow: "var(--p)" }} />
+      return <span className="block size-8 rounded-disc bg-raised" style={{ ["--p" as string]: v, boxShadow: "var(--p)" }} />
     case "size":
       return <span className="block w-2 rounded-sm bg-primary" style={{ ["--p" as string]: v, height: "min(var(--p), 4rem)" }} />
     default:
@@ -74,7 +74,7 @@ export function TokensTable({ tokens }: { tokens: TokenRef[] }) {
       {Object.entries(groups).map(([kind, list]) => (
         <Stack key={kind} gap="sm">
           <Text variant="headline">{kindLabel[kind as TokenKind]} <Tag size="sm">{list.length}</Tag></Text>
-          <div className="overflow-x-auto rounded-lg border border-border-subtle">
+          <div className="overflow-x-auto scope-lg/4 border border-border-subtle">
             <div className="grid min-w-160 grid-cols-12 bg-layer-2 px-4 py-2 text-footnote font-semibold">
               <span className="col-span-1" />
               <span className="col-span-3">Utility</span>

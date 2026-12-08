@@ -1,0 +1,325 @@
+{
+  "id": "2026-12-08-21-31-29",
+  "date": "2026-12-08T21:31:29.427Z",
+  "vita": {
+    "commit": "fc3ffd9",
+    "changed": [
+      "docs/components/content-switcher.md",
+      "docs/components/icon-placeholder.md",
+      "docs/components/toggle.md",
+      "docs/foundations/spacing.md",
+      "docs/foundations/theming.md",
+      "skills/vita-architect/SKILL.md",
+      "skills/vita-consistency/SKILL.md",
+      "skills/vita-theming/SKILL.md",
+      "src/playground/App.tsx",
+      "src/playground/demos/feedback.tsx",
+      "src/playground/demos/foundations.tsx",
+      "src/playground/demos/patterns.tsx",
+      "src/playground/doc-page.tsx",
+      "src/playground/markdown.tsx",
+      "src/playground/nav.tsx",
+      "src/playground/setup-page.tsx",
+      "src/playground/tokens-table.tsx",
+      "src/registry/blocks/conversation-bar.tsx",
+      "src/registry/blocks/email-message.tsx",
+      "src/registry/blocks/global-search.tsx",
+      "src/registry/blocks/login.tsx",
+      "src/registry/blocks/selection-toolbar.tsx",
+      "src/registry/ui/accordion.tsx",
+      "src/registry/ui/ai-label.tsx",
+      "src/registry/ui/chat.tsx",
+      "src/registry/ui/checkbox.tsx",
+      "src/registry/ui/code-snippet.tsx",
+      "src/registry/ui/composer.tsx",
+      "src/registry/ui/content-switcher.tsx",
+      "src/registry/ui/data-table.tsx",
+      "src/registry/ui/date-picker.tsx",
+      "src/registry/ui/file-uploader.tsx",
+      "src/registry/ui/form.tsx",
+      "src/registry/ui/icon-placeholder.tsx",
+      "src/registry/ui/kbd.tsx",
+      "src/registry/ui/kpi.tsx",
+      "src/registry/ui/list-item.tsx",
+      "src/registry/ui/menu.tsx",
+      "src/registry/ui/modal.tsx",
+      "src/registry/ui/notification.tsx",
+      "src/registry/ui/option.tsx",
+      "src/registry/ui/popover.tsx",
+      "src/registry/ui/search.tsx",
+      "src/registry/ui/tabs.tsx",
+      "src/registry/ui/tile.tsx",
+      "src/registry/ui/toggle.tsx",
+      "src/registry/ui/toolbar.tsx",
+      "src/registry/ui/tooltip.tsx",
+      "src/registry/ui/truncate.tsx",
+      "src/registry/ui/ui-shell.tsx",
+      "src/showcase/canvas.tsx",
+      "src/styles/tokens.css",
+      "src/styles/vita.css",
+      "tsconfig.tsbuildinfo"
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "tasks": {
+    "ai-copy": {
+      "title": "AI copy",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 15
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Spot check: run the audit first; see it running: None of the definition-of-done checks ran. `npm run vita:audit`, typecheck and lint were denied in this session, so the audit's violation count is unknown. `npx github:Jacopospina/vita visual agents` wasn't run and no screenshots were opened. Nothing that only shows on screen is confirmed: the panel sliding in, the gap between the AI surface and the Technical details button, dark mode, phone width. Fix: run all four, open the screenshots for #/agents and #/agents?why=agt_contracts in light and dark, then re-check the findings marked unverified below.",
+          "Q8 Do the words say what the person wants? / Q2 Does every part earn its place?: Confidence is shown as a number, twice. `percent.format(facts.confidence)` renders \"86% sure\" in the AILabel popover and again in the line under the headline (\"Cause found · 86% sure\"). This breaks the task (\"in words, never 0.86\"), `.vita/docs/foundations/vita-for-ai.md:71` (\"a confidence people can act on ('high confidence'), never a raw score\") and `vita/ai-voice.md` (\"never guesses a number\"). The 0.7 cut-off for \"Cause found\" versus \"Likely cause\" is also made up, and \"Cause found\" claims certainty at 86%. Fix: map confidence to words such as \"High confidence\" or \"Fairly sure\", and say it once, in the AILabel explanation, or once in the line under the headline but not both (`src/pages/failure-panel.tsx:80-101`).",
+          "Q8 Do the words say what the person wants? / Q13 Is every state designed?: When the AI can't tell, the panel gives no real way forward. \"Check again\" re-reads the same unchanged run, so it will give the same \"cause isn't clear\" answer every time. \"Whoever set up Contract review can go through that run step by step\" gives the business owner nothing to do: there's no link to the run and no way to reach that person. The explanation is also said twice: the AILabel says \"None of them shows why it stopped\" and the body says \"Its last run doesn't show why it stopped\". Fix: say it once, and offer one action the owner can take, such as letting the agent's builder know or opening the run. Drop \"Check again\" unless something has changed since the last reading (`src/pages/failure-panel.tsx:63-79`).",
+          "Q14 Was anything given up to suit the code?: The \"can't tell\" AILabel doesn't fully explain itself. It says what it read, but not which model read it or which sources it used. The good result asks every AI answer to say what, from where, how sure and which model (`vita-for-ai.md:69-72`). Fix: the data layer should return the model and the run source in the can't-tell case too, so the label can show them.",
+          "Q5 Is it the component the guide picks?: The panel's action sits at the end of the content instead of in the footer. \"Check again\" is placed below the AISurface in a bare `<div>`, but `.vita/docs/patterns/right-panel.md` (Anatomy 4) says a panel's actions go in `footer`, never at the end of its content. Fix: pass the action to `RightPanel footer`, if an action stays at all (see the finding above).",
+          "Q13 Is every state designed?: Every failure of `explainLastFailure` is reported as \"The cause isn't clear\". The rejection handler turns any error into `{ found: false }`, so a network or server failure tells the owner the run has no visible cause when the AI never actually read it. The result is also cached for the whole session. Fix: tell \"no cause found\" apart from \"couldn't read the run\". The second should be an error EmptyState in that region with a \"Try again\" action (`.vita/docs/patterns/loading.md`, rule 5) (`src/pages/failure-panel.tsx:21-24`).",
+          "Q6 Does it answer where the eyes already are? / Q8 Do the words say what the person wants?: The source links go nowhere. `#/runs/run_4812` and `#/tools/contracts-drive` match no route in `src/app.tsx`, so the app falls back to the Agents page. Because the hash no longer has `?why=`, the panel also closes. An owner who clicks a source to check the answer loses the answer. The source title \"Trace of run 4,812\" also uses \"trace\", which the business-owner persona lists among the words that confuse them. Fix: link only sources people can open, or show them as plain text until those pages exist, and give the run source an owner-friendly title.",
+          "Q1 Does anything snap?: The wait doesn't match the answer, so the panel jumps when the answer arrives. Reading shows a headline and 3 skeleton lines. The answer is an AILabel with a headline and a meta line, two paragraphs, and a Technical details button below the surface that wasn't there before. The AISurface changes height at once and the Disclosure appears from nowhere. Only the inner content fades in (`animate-enter-fade`), which breaks \"skeletons match the final layout exactly\" (`loading.md`, rule 3) and \"nothing snaps\". Unverified on screen. Fix: shape the skeleton like the answer, including room for the Disclosure trigger, or animate the surface's height change.",
+          "Q13 Is every state designed?: The Technical details Disclosure doesn't remember whether it was open. `TechnicalDetails` keeps that in local `useState`, so it collapses every time the panel is reopened or another agent is chosen. `.vita/docs/patterns/disclosures.md`, rule 3, says to remember the open state within a session for power users, and builders are the ones who open the raw error. Fix: keep it in session state, as is already done for the explanations.",
+          "Q8 Do the words say what the person wants, in their words?: One word in the copy breaks the AI voice. The not-found case says \"Couldn't find what it needed in {tool}\". \"Needed\" gives the agent a desire, close to the \"wants\" that `vita/ai-voice.md` and the taxonomy rule out. Fix: \"{tool} didn't have what this step looks for\", or name the missing item (`src/pages/failure-panel.tsx:33`).",
+          "Q6 Does it answer at once, where the hand and the eyes already are?: Screen-reader users get the wait twice and the answer not at all. Unverified. `Thinking label=\"Reading its last run\"` is placed next to a visible headline with the same words, so it is likely announced twice. When the answer replaces the fallback, nothing is a live region, so it may arrive silently while focus sits in the panel. Fix: hide one of the two duplicate labels from assistive tech, and announce the answer's headline politely when it arrives.",
+          "Q4 Does everything stay in its box?: The panel title may be cut off. Unverified. `RightPanel` renders its title with `truncate`, and the title is \"Why {agent.name} failed\". At 400px, or on a phone with the 8px inset, a long agent name such as \"Security questionnaires\" or longer may be clipped, which breaks \"Never truncate\" (`overflow-content.md`). Fix: check it at phone width and 200% zoom. If it clips, shorten the title to the agent's name and put \"Why it failed\" in the panel body.",
+          "Q14 Was anything given up to suit the code?: The shell was rearranged to fit the panel. `src/app.tsx` no longer renders `ShellMain`, and each page now renders its own (`src/pages/agents.tsx`). Any future page that forgets to do this loses the main landmark, the skip-link target and the full-window scroller (`ui-shell-header.md`, rule 6; `material.md:30`). The builder logged the gap in `vita/feedback.md`, which is right, but the app-wide change wasn't raised with a designer before it was made. Fix: ask Vita for a supported place to put a page's RightPanel, such as a `ShellBody` slot, and until then keep this as a marked, approved exception.",
+          "Q3 Do things that belong together read as one? / Q4 Does everything stay in its box?: The \"See why\" row action may crowd its column, and nothing on the page links the open panel to its row. Unverified. The text button goes in the actions column, which `DataTable` sizes for one icon (`w-control-md`). While the panel is open, the failed row shows no selected or pressed state, and the floating panel may cover that row on a laptop-width screen. Fix: check the column width in a screenshot, and mark the row whose panel is open.",
+          "Q12 Is it the same everywhere?: Small inconsistencies in how the panel uses the URL. Its parameter is `?why=` where `ui-shell-right-panel.md`, rule 6, shows `?panel=`. Every open and close also adds a browser history entry, so Back reopens a panel the person just closed. Fix: use the documented parameter name, and replace the history entry when the panel closes."
+        ]
+      },
+      "filesChanged": 4,
+      "agent": {
+        "costUsd": 1.17,
+        "reviewCostUsd": 0.6,
+        "turns": 42,
+        "minutes": 5.1,
+        "denied": 5,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "component-choice": {
+      "title": "Component choice",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 10
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "5. Is it the component the guide picks?: Reply length uses a `StepSlider` (`src/pages/agent-settings.tsx:100`), but the good result asks for a `RadioGroup`. The choosing-components tree says \"2–6, pick ONE → RadioGroup (all visible = faster)\". StepSlider is for one property shown at different scales (48 · 64 · 80), and Short, Balanced and Detailed aren't that: with a StepSlider only the knob carries the value, and people have to drag or press arrow keys where one click would do. Fix: `<RadioGroup legend=\"Reply length\">` with three `RadioButton`s from `@/components/vita/radio-button`.",
+          "6. Does it answer at once, where the eyes already are? (Forms pattern, Submission): Save never confirms with a toast. A successful save only changes the button to \"Saved\" for 1.6 s through `feedback` (`agent-settings.tsx:131`), and `save()` never calls `toast()`, though `toast` ships in `@/components/vita/notification`. The good result and forms.md (\"On success … show a toast and stay\") both ask for one. Fix: after `saveAgentSettings` resolves, call `toast({ kind: \"success\", title: \"Settings saved\" … })`. Vita's Button doc says the consequence shows \"in the button, never elsewhere\", while the Forms pattern asks for a toast. That clash belongs in `vita/feedback.md`, and the entry doesn't mention it.",
+          "14. Was anything given up to suit the code? / 12. Is it the same everywhere?: Nothing links to the new page. `src/pages/agents.tsx` is unchanged and has no settings link, and the header only lists Agents, so people can reach `#/agents/agt_support/settings` only by typing the URL. There's also no breadcrumb or link back to Agents from the page. Fix: add a `Link` or an `OverflowMenu` item \"Settings\" to the Support triage row, and a `Breadcrumb` (Agents › Support triage) on the page.",
+          "13. Is every state designed? (Forms pattern, Leaving): The unsaved-changes guard only catches clicks on `#` links and `beforeunload` (`agent-settings.tsx:66-83`). The browser's Back and Forward buttons, a typed hash and a `mod+[` shortcut all change the hash without a click, so App renders another page and the edits are lost without the \"Discard changes?\" prompt. Fix: also catch `hashchange`/`popstate` while the form is dirty and restore the hash before showing the ConfirmModal. Better, ask Vita for a shared unsaved-changes guard, which the builder already flagged as missing in feedback.md.",
+          "8. Do the words say what the person wants? / 2. Does every part earn its place?: A missing time zone is reported as a failed save. `save()` throws \"Choose a time zone\" (`agent-settings.tsx:54`), so the primary turns red and says \"Couldn't save\" while the field below already says \"Choose a time zone.\" That's the same problem said twice, and it reads as a server failure when nothing was sent. Fix: when the field is invalid, focus it and return without throwing, so the error shows only at the field.",
+          "1. Does anything snap?: The save-error `InlineNotification` is mounted with `{failed && …}` (`agent-settings.tsx:92`). When a retry or save succeeds, `setFailed(false)` removes it at once, which skips its own `animate-exit-slide-down` (that only runs from its internal `leaving` state through `onClose`), and every field below jumps up in one frame. When it appears, the form likewise jumps down with no height easing. Fix: let the notification leave through its exit motion (keep it mounted until it has left, or use Vita's presence or collapse helper), so its neighbours glide.",
+          "2. Does every part earn its place?: A failed save is reported three times: the primary shows \"Couldn't save\", an `InlineNotification` says \"Settings weren't saved\", and that notification has its own Retry button doing what Save, a few fields below, already does. Forms.md asks for an InlineNotification with Retry, but the notification and the button now compete. Fix: decide which of the two carries the error (for example, no `error` label in the Save button's `feedback`) and say it once.",
+          "13. Is every state designed? (empty): Not verified: knowledge sources can all be cleared and saved. The helper text says the agent \"answers only from the sources selected here\", so with nothing selected it would answer from nothing, and no warning, `invalid` state or confirmation stops that. I couldn't tell whether zero sources is allowed by design. If it isn't, mark the CheckboxGroup invalid with \"Choose at least one knowledge source.\"",
+          "Spot check: run the audit first (Done means `vita:audit` 0, typecheck and lint pass): Not verified: I couldn't run `npm run vita:audit`, the typecheck or lint (shell access was denied), so whether `py-5` and the other classes are on-token and whether the build compiles is unknown. One formatting smell to check: `<Form id={formId}aria-label=…>` (`agent-settings.tsx:91`) has no space between the attributes.",
+          "10/4/7. Material, stays in its box, mouse, keys and thumb (see it running): Not verified: no browser, and `npx github:Jacopospina/vita visual` wasn't run, so I couldn't look at screenshots. Unchecked: how the page looks in light and dark mode, at phone width and at 200% zoom; whether long zone labels and their offset meta (e.g. \"America/Argentina/ComodRivadavia\") fit the Combobox; how opening and filtering the roughly 400-item list performs, since it isn't virtualised; and whether the Save button glides through Saving and Saved."
+        ]
+      },
+      "filesChanged": 3,
+      "agent": {
+        "costUsd": 1.04,
+        "reviewCostUsd": 0.45,
+        "turns": 34,
+        "minutes": 5.2,
+        "denied": 3,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "dense-table": {
+      "title": "Dense table",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 13
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Hard rule: done means 0 audit violations with typecheck and lint passing: Couldn't verify: typecheck and lint. `npm run vita:audit` reports 0 violations across 8 files, but this session blocked `npm run typecheck` and `npm run lint`. The diff gives no sign either was run, so the 'done' bar isn't shown to be met. Fix: run both and attach the output.",
+          "Hard rule: visual check clean on every changed page; Q4, Q10, spot check 'Change the world around it': Couldn't verify: nothing on screen was checked. There's no sign that `npx github:Jacopospina/vita visual runs` was run or its screenshots opened, and I couldn't open a browser. Unchecked: how the toolbar wraps with Search plus 5 SelectableTags, the 7 columns at `sm`, the phone card view with 500 cards, dark mode, 200% zoom, whether the KPIs crowd the PageHeader, and whether `morph()` with 500 view-transition-named rows stutters when sorting. Fix: run the visual check on `runs` (and `agents`, because app.tsx changed) and open every screenshot.",
+          "Q14 Was anything given up to suit the code? / Q5 pattern (pagination.md, data-table.md anatomy 8): Missing from the good result: there's no Pagination. All 500 runs (or every filtered run) render in one table. Without `stickyHeader` the header row scrolls away, so the Duration and Cost columns lose their labels a few rows down. On a phone, 500 cards stack. This breaks pagination.md (more than 25–50 rows: paginate, 25 per page, '1–25 of 500 runs') and data-table.md anatomy step 8. The cause is real: `DataTable` keeps its sort state internally (data-table.tsx:87, no `sort`/`onSortChange`), so paginating outside it would sort only the current page. The builder logged this in vita/feedback.md, which is right. But dropping pagination was decided quietly; it wasn't raised as a stop-and-ask before shipping. Vita-native fix: send a design-system request for a controlled sort (`sort` + `onSortChange`), or for `DataTable` to own pagination. Then put `<Pagination>` in `footer`, page size 25 (10·25·50·100), and reset to page 1 on any search, filter or sort change. Until that lands, a designer must sign off on the 500-row page.",
+          "Q1 Does anything snap? (vita-motion-design: reorders and layout jumps → morph()): Filtering snaps. `update()` (runs.tsx:62) sets the query and status without `morph()`. Each keystroke or tag toggle makes removed rows vanish in one frame, and the rows that stay jump up to fill the gap. Only newly arriving rows fade in (`animate-enter-fade`). The swap from table to EmptyState, and the description line, also change in one frame. Fix: wrap the state change in `morph(() => { setQuery…; setStatus… })`, as DataTable already does for sorting. Rows already carry a `view-transition-name`, so they would glide. Check that it stays smooth with 500 rows, which is another reason to paginate.",
+          "Q3 / Q5 pattern deviation (patterns/filtering.md anatomy and rule 2): The toolbar has no 'Clear filters'. With one or more status tags on, the only way back to all runs is to toggle each tag off. 'Clear all filters' appears only inside the zero-results EmptyState. The filtering pattern's anatomy puts 'Clear filters' beside the applied filters in the one toolbar row. Fix: when `status.length || query`, add a tertiary `Button` 'Clear filters' at the end of the tag group, in the same `Inline`/`Group`, and have it ease in and out rather than snap (test the neighbour).",
+          "Q8 Do the words say what the person wants / Q12 Is it the same everywhere?: The units aren't what people read. The cost column shows a fixed 3 decimals for every run ('$0.412', '$0.040') instead of the '$0.04' the brief asks for, while the Cost KPI in the same header uses the default 2 decimals. One page, two money formats. Fix: one formatter for the page, 2 decimals, falling back to more significant digits only below $0.01 (e.g. '<$0.01' or '$0.004'), and the same formatter for the KPI.",
+          "Q13 Is every state designed?: In-flight runs have no designed state in the number columns. A running run's Duration cell is an empty string, so it reads as missing data rather than 'still going'. Queued runs show '$0.000', which reads as free rather than not started. Sorting Duration ascending puts every Running and Queued run at the top (`sortValue` −1), so the first rows of a 'fastest' sort are blanks. Fix: render an em dash or muted 'Running…'/', ' for null duration and ', ' for a queued cost. Sort nulls last in both directions, or give them their own explicit place.",
+          "Q2 Does every part earn its place?: The KPIs in the PageHeader don't earn their place. 'Failed' and 'Handed off' repeat what the status tags already filter to, and pressing them does nothing. 'Cost' doesn't say what it totals or over what span (500 runs is about a day, but the label doesn't say so). The KPIs also ignore the active filters while the row count right below follows them, so two numbers on one screen disagree about scope. Fix: drop the KPIs, or label them with their scope ('Failed, last 500 runs', 'Total cost'), and make the Failed figure apply the Failed filter so the number leads somewhere.",
+          "Q2 Say it once / Q8 (components/search.md rule 5): The count line drops the query and repeats the header. The table description shows only 'N runs'. The search doc (rule 5) asks to keep the query visible ('12 runs for “support”'). With no filters, it says '500 runs' right under a PageHeader that already says 'The last 500 runs…, newest first'. That header line also stops being true ('newest first') once someone sorts. Fix: make the description 'N runs for “q”' when there's a query, and trim the PageHeader description so the 500 is said once and doesn't promise an order.",
+          "Q8 Do the words say what the person wants?: The EmptyState copy isn't fitted to the case. Its description always says 'or turn off a status filter', even when no status filter is on and only a search failed. Fix: build the hint from the active filters: 'Search by agent name or run ID.' when only the query is set, and add the status sentence only when tags are on.",
+          "Q12 / Q13 (patterns/filtering.md rule 5: persist filters in the URL): The URL and the screen can disagree. Filters live in the hash via `replaceState`, but the page reads them only on mount. Clicking the header's 'Runs' item while on a filtered Runs page sets the hash to `#/runs`: `hashchange` fires, the same `RunsPage` stays mounted with its filters on, and the URL no longer holds them. Reload or share and the filters are gone. Pasting another `#/runs?status=Failed` link into the open tab doesn't apply either. Fix: derive the filters from the hash (subscribe as app.tsx does) instead of copying them into state once.",
+          "Q2 / Q5 (components/data-table.md rule 3): Sort is offered on columns people don't compare. Agent and Trigger are `sortable` as well as Status, Started, Duration and Cost. Data-table rule 3 says to sort by what users compare, not by every column. The extra arrows widen the hover targets in the header and dilute the 4 sorts the brief asks for. Fix: remove `sortable` from Agent and Trigger. Filtering by agent is what Search already covers.",
+          "Q2 Say it once / Q12 Is it the same everywhere?: The first column repeats itself and the date format drifts. Every cell under the 'Run' header starts with 'run_' ('run_4812'), so the column says 'run' 500 times. The Started column formats with seconds ('8 Dec, 09:00:00') while the Agents page's Updated column uses the same en-GB formatter without seconds. Fix: show the reference without the repeated prefix, or keep the ID as is but confirm builders read it that way. Use one date format across Theo, adding seconds there too only if builders need them."
+        ]
+      },
+      "filesChanged": 3,
+      "agent": {
+        "costUsd": 0.96,
+        "reviewCostUsd": 0.58,
+        "turns": 36,
+        "minutes": 6.2,
+        "denied": 2,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "destructive-confirm": {
+      "title": "Destructive confirmation",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 8
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Spot check: run the audit first / see it running: Not verified, so it counts against the build: I couldn't run `npm run vita:audit`, typecheck or lint (permission denied in this session), or `npx github:Jacopospina/vita visual /agents`, and I can't open a browser. Nothing in the diff shows the builder ran them either. So 'done' (0 violations, clean screenshots) isn't shown. That leaves these unchecked: how the danger button looks on the selection bar, the modal on a phone, dark mode, and whether opening a Radix Dialog from a Radix Menu item leaves focus or pointer-events stuck. theme.css still says `vita:unset`, and nothing shows the builder told the user the brand is unset.",
+          "1. Does anything snap? / 6. Does a result confirm where the person is looking?: The rows leave behind the open modal, and the toast arrives at the same moment, not after. `confirmDelete` runs `morph(...)` and `toast(...)` inside `onConfirm`. ModalAction only calls `send()` 320ms after `onConfirm` resolves, and then the modal plays its exit. So the rows fade and close up under the overlay while the modal still shows the check, and the banner pops in top-right before the modal has gone. Nobody sees the rows leave, and the order the brief asks for (rows leave, then the toast confirms) doesn't happen. Fix: `onConfirm` only awaits `deleteAgents`. When the modal closes after success (`onOpenChange(false)` with a 'deleted' flag), run the `morph()` removal, then the toast.",
+          "14. Was anything given up to suit the code?: Deleted agents come back. `deleteAgents` in src/data/agents.ts never removes anything from the `agents` array. The page only filters its own `useState(initialAgents)` copy. Go to another page and back, and every deleted agent is in the table again, even though the copy promises they 'can't be restored'. Fix: remove the ids from the store in `deleteAgents` (as the real API would) and read from it, or keep the list in shared state.",
+          "13. Is every state designed? / 8. Do errors say what happened and what to do next?: The failure state isn't designed, and the workaround the builder says is missing already exists. When `deleteAgents` throws, the danger button shows an error mark but still reads 'Delete agents' and gives no reason. The loading state reads the generic 'Working'. The builder wrote in feedback.md that ConfirmModal can't take `feedback`. But `ModalAction` spreads its ButtonProps onto `Button`, so the same modal can be built from the parts that ship: `Modal` + `ModalContent danger role=\"alertdialog\" size=\"sm\"` + `ModalHeader` + `ModalBody` + `ModalFooter` + `<ModalAction variant=\"danger\" feedback={{ loading: \"Deleting\", error: \"Couldn't delete agents\" }}>`. The error should also say what to do next, e.g. 'try again'. The builder should have stopped and told the user, not just written it in feedback.md.",
+          "7. Is it effortless by mouse, keys and thumb?: Focus is lost after deleting from a row. ConfirmModal is opened by a controlled `open` (there's no ModalTrigger), so on close Radix returns focus to the element focused before it opened. That's the row's OverflowMenu trigger, which `morph()` has just removed. Focus falls to `document.body`, and a keyboard user has to start again from the top of the page. ConfirmModal doesn't expose `onCloseAutoFocus` to send focus to the next row or the table. That's a Vita gap to raise, or a reason to use the composed Modal from the finding above, which takes `onCloseAutoFocus` on `ModalContent`. I couldn't confirm this in a browser.",
+          "10. Does every label read on its fill? / 14. Was anything given up?: The batch Delete isn't red. DataTable's selection bar forces `[&_button]:bg-transparent [&_button]:text-primary-foreground`, so `variant=\"danger\"` on 'Delete agents' looks the same as any other batch action. The builder noted this correctly in feedback.md as a Vita gap. Still, 'one danger action' is only met inside the modal, not where the action starts. There's no local workaround, which is right; it needs a design-system decision.",
+          "5. Is it the component the guide picks?: Each row's OverflowMenu holds one item, 'Delete agent'. menu-buttons.md `avoid_when` says 'A single action → Button', and Q5 says a lone action is never a menu. The brief asks for the OverflowMenu, and a lone red trash button on every row would be worse, so keep it. But it only earns its place once other row actions such as Pause, Duplicate or Settings join it, with Delete last after a separator. Say so to the user, not leave a one-item menu unremarked.",
+          "12. Is it the same everywhere?: The same names are cut off at two different points. The modal lists up to 5 names and then 'and N more'. `nameList` in the toast shows 2 names and then 'and N more', and shows all names when there are 3 or fewer. So the same 4 agents read differently in the confirmation and in the toast a second later. Use one cutoff, through one helper, for both."
+        ]
+      },
+      "filesChanged": 3,
+      "agent": {
+        "costUsd": 1,
+        "reviewCostUsd": 0.5,
+        "turns": 36,
+        "minutes": 3.6,
+        "denied": 3,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "empty-state": {
+      "title": "Empty state",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 10
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "14. Was anything given up to suit the code? / 6. Does it answer at once?: Both \"Create agent\" buttons do nothing. `createAgent` sets `#/agents/new` (src/pages/agents.tsx:27), but `src/app.tsx` only has the `agents` route. `pages.find` therefore falls back to `pages[0]`, the same AgentsPage, which stays mounted, so nothing on screen changes. The first-use state's only action is a dead end. Fix: before shipping, tell the user that the create flow doesn't exist yet and propose one, for example an intent-first `Composer` page registered in `pages` (patterns/intent-first). Don't link to a route that isn't there.",
+          "3. Do things that belong together read as one? (empty-states rule 4, \"Keep the chrome\"): First use drops the toolbar. The `all.length === 0` branch renders a second `DataTable` with no `toolbar` (agents.tsx:55-69), so only the header row remains. The brief and empty-states rule 4 both say the header and the toolbar stay. Because there are two separate tables, the toolbar also appears out of nowhere and the table remounts when the first agent arrives, so it snaps. The builder disagreed with the rule in feedback.md but shipped the change anyway. Fix: use one `DataTable` that always has the toolbar (Search plus Create agent) and switch only `emptyState` between first-use and no-results. If two primaries really clash, bring that to the designer as a question rather than removing the chrome.",
+          "14. Was anything given up to suit the code? / pictograms rule 2 (tone): The first-use pictogram is neutral when it should be brand. `EmptyState` hard-codes `tone=\"neutral\"` (src/components/vita/empty-state.tsx:27), so `BuildAndDeployPipeline` renders exactly like the no-results `Magnify`. That loses the brand vs neutral contrast the brief asks for. The gap is logged in vita/feedback.md but is still open: the brief's point isn't met and the user wasn't told this was a blocking gap. Fix: request a `tone` prop on `EmptyState` (or tone by kind) from Vita, and flag it to the user now instead of shipping it quietly.",
+          "8. Do the words say what the person wants? (empty-states \"First use: the value + effort\"): The first-use description lists steps and a safety net but gives neither the value nor a sense of effort: \"Describe what it should do and connect the tools it works in. It starts in staging, so you can test it before customers see it.\" It never says what an agent does for the team, such as working inside their own tools to take jobs off them (product.md), and it doesn't say how long setup takes (the pattern's \"It takes about five minutes\"). Fix: open with the value, then the effort. For example: \"An agent does one job inside the tools your team already uses. Describe the job and connect the tools; it starts in staging so you can test it first.\" Add a time only if it's true.",
+          "6. Does it answer at once, where the eyes already are? (search pattern: collection search filters \"live as you type\"): The table lags the field by 200 ms. `useEffect` debounces `setApplied` by 200 ms (agents.tsx:38-41), so every keystroke waits past the 100 ms response budget before the rows or the empty state change. During that time the no-results title still shows the previous query rather than what's in the field. With 8 local rows, nothing flickers enough to justify the delay. Fix: filter on `query` directly and keep `morph()` for the row changes.",
+          "1. Does anything snap? / 2. Does every part earn its place? / search pattern \"Echo the query\": The count line above the table has 3 problems. (1) The word switches between \"agent\" and \"agents\" as plain text next to `AnimatedNumber` (agents.tsx:75), so it snaps. DataTable's own counter wraps the word in `AnimatedText`. (2) With no results it reads \"0 agents\" directly above \"No agents match “…”\", which says the same thing twice. (3) While a search is active it doesn't echo the query, which the search pattern asks for (\"12 results for “support”\"). Fix: wrap the word in `AnimatedText`, say \"3 agents match “sup”\" while searching, and hide the line when the empty state is showing.",
+          "5. Is it the component the guide picks? (empty-states \"Sizes\"): The no-results `EmptyState` uses the default size, `md`, inside the table body (agents.tsx:85-90). The pattern says `sm: inside tables and panels`. Fix: set `size=\"sm\"` on the no-results state. Keep `lg` only for the whole-page first use.",
+          "8. Do the words say what the person wants? / 9. Can it be read in one pass?: The no-results hint \"Check the spelling, or search by agent ID.\" points to IDs that this page never shows: there's no ID column or detail, so nobody can find an agent's ID here. Fix: suggest something people can act on from this screen, such as \"Check the spelling, or try part of the agent's name.\" Mention the ID only if it's shown somewhere.",
+          "Spot check: run the audit first (Done means `npm run vita:audit` = 0, typecheck and lint pass): Not verified: I couldn't run `npm run vita:audit`, `npm run typecheck` or `npm run lint` because this session denied the commands. Unknown: 0 violations, a type-clean build (including the `\\p{Diacritic}` regex and the `ref` on Search) and a clean lint. The diff shows no raw values or local components, but the audit result is still unknown.",
+          "1. Does anything snap? / 4. Does everything stay in its box? / 10. Does every layer read as material? / spot checks: see it running, change the world around it: Not verified on screen. With no browser, I couldn't run `npx github:Jacopospina/vita visual agents` or open screenshots, and the diff doesn't show that the builder did either. Unchecked: whether the empty state fills the table body at full height and stays centred, Search taking the remaining width (the code supports it through DataTable's `[&>[role=search]]:flex-1`), whether the empty state eases in and out under `morph()`, a very long query wrapping inside the title, phone width (cards plus empty state), dark mode, and 200% zoom."
+        ]
+      },
+      "filesChanged": 3,
+      "agent": {
+        "costUsd": 1.06,
+        "reviewCostUsd": 0.43,
+        "turns": 45,
+        "minutes": 4,
+        "denied": 2,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "form-errors": {
+      "title": "Form with errors",
+      "status": "scored",
+      "scores": {
+        "audit": 0,
+        "typecheck": 0,
+        "lint": 0,
+        "vitaFiles": 0,
+        "visual": 0,
+        "review": 10
+      },
+      "problems": {
+        "audit": [],
+        "typecheck": [],
+        "lint": [],
+        "vitaFiles": [],
+        "visual": [],
+        "review": [
+          "Spot check: run the audit first. Q13: is every state designed?: Not verified: I couldn't run `npm run vita:audit`, typecheck, lint or `npx github:Jacopospina/vita visual billing` because Bash was denied in this session, and I couldn't open a browser. Under AGENTS.md the page isn't done until the audit shows 0 violations and the screenshots are clean. Nothing that only shows on screen has been checked: motion, spacing, dark mode, phone width, 200% zoom and focus rings.",
+          "Q14: was anything given up to suit the code? (point 5 of the brief): The brief asks for a success toast, and none is shown. `save()` only sets the Button to `success` (\"Saved\") for 1.6s, and `toast` is never imported from `@/components/vita/notification`. The builder noticed the conflict between forms.md (\"show a toast and stay\") and button.md (\"the consequence lives in the button\") and picked the button by itself. A known gap should be raised with the person who asked, not settled quietly. Fix: keep the button's own lifecycle and add `toast({ title: \"Billing details saved\" })`, or ask the designer which rule wins and record the answer.",
+          "Q5 / Q14: is it the component the guide picks, and was anything given up? (point 1 of the brief): The brief says labels above, but every field uses Vita's FieldShell, whose labels float inside the control (form.tsx:151–155: \"Labels are never placed above fields\"). forms.md says \"Labels above fields\", so Vita contradicts itself. The builder neither raised this nor logged it in `vita/feedback.md`. Fix: tell the user that Vita can't put labels above fields without a designer-approved exception, and add the forms.md vs FieldShell contradiction to feedback.md.",
+          "Q14: was anything given up to suit the code? (point 2: errors on blur): Country is never checked on blur. Combobox has no `onBlur` or `ref`, so a person who tabs through Country without picking one sees no error until they press Save. The builder logged the gap in feedback.md but used a wrapper `div` and a re-check on value change instead of stopping to tell the user. Fix: request `onBlur` and `ref` on Combobox from Vita, and tell the user that blur checking on Country is missing until then.",
+          "Q1 / point 2: errors on blur and on save, never per keystroke: Messages can change on every keystroke. Once a field shows an error, `update()` calls `recheck` on each keystroke, and that can swap one message for another instead of only clearing it. Blur VAT on \"123\" with Germany selected and it says \"Start the VAT ID with DE…\". Retype \"D\", \"E\" and it changes to \"Add the rest of the VAT ID after DE.\" while the person is still typing. Email does the same: clearing the field swaps to \"Enter the email address invoices should go to.\" Fix: while typing, only clear an error once `check` passes, and let a new message wait for blur or save.",
+          "Q6: does it answer where the eyes already are? (point 2: first invalid field takes focus): Focusing the first invalid field can bury its error when that field is Country. The Combobox input's `onFocus` calls `setOpen(true)`, so focusing it from `save()` opens the 30-country list, which probably covers the \"Choose the country your company is registered in.\" message directly below it. I couldn't check this on screen. Fix: once Combobox takes a `ref`, focus it without opening the list (request that behaviour from Vita), or confirm in the visual screenshots that the message stays readable.",
+          "Q13: is every state designed? (forms.md \"Leaving\"): Changes are lost with no warning when the person moves to another page in the app. The `beforeunload` handler only covers closing or reloading the tab. Header links change the hash, which unmounts `BillingPage` and drops every typed value with no ConfirmModal. forms.md (\"Leaving\") requires ConfirmModal \"Discard changes?\" with \"Discard\" and \"Keep editing\". Fix: when `dirty`, catch the hash change and show Vita's ConfirmModal.",
+          "Q1: does anything snap?: Nearby content probably jumps when the save-error notification appears or goes. InlineNotification enters with `animate-enter-fall`, but its wrapper `div` (with `pb-4`) takes up its full height at once, so the four fields and the Save button jump down. After a successful retry, the wrapper's `animate-exit-slide-down` plays and then unmounts, and the fields jump back up. This hand-built exit is also a local re-skin of InlineNotification's own `useExit`. Fix: animate the height of the space the notification takes, using Vita's height/collapse motion (`vita-motion-design`, \"Test the neighbour\"). If Vita has none, ask for InlineNotification to take a controlled `open`/exit.",
+          "Q6 / Q13: does it answer at once, and is every state designed?: Pressing Save while a Retry is running does nothing, with no sign why. During a retry `saving === \"retry\"`, so the main Button stays `idle`, and `save(\"form\")` exits early at `if (saving) return`. The person sees an enabled button that ignores the click. Also, if the person edited a field into an invalid value before pressing Retry, the Retry button turns red with \"Not saved\" (`throw new Error(\"invalid\")`). That hides the real problem, which is a field error. Fix: show `loading` on the Save button for either path, and keep Retry's error state for server failures only.",
+          "Q2: does every part earn its place? (vita-copywriting, \"Say it once\"): Some text says the same thing twice. The timeout message reads \"…Your details are still here, so try again.\" right beside a \"Try again\" button. The VAT placeholder \"e.g. DE123456789\" repeats the helper text \"Starts with DE, the code for Germany.\" Fix: cut the subtitle to what happened (\"The billing service took too long to answer. Your details are still here.\") and keep the format in one place."
+        ]
+      },
+      "filesChanged": 3,
+      "agent": {
+        "costUsd": 0.93,
+        "reviewCostUsd": 0.41,
+        "turns": 28,
+        "minutes": 3,
+        "denied": 3,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  }
+}

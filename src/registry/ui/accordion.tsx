@@ -10,7 +10,7 @@ import { Icon } from "@/registry/ui/icon"
  * Sections belong together: one rounded surface, concentric rounded rows, inset separators (like ListGroup).
  */
 export function Accordion({ className, align = "end", size = "md", ...props }: React.ComponentProps<typeof AccordionPrimitive.Root> & { align?: "start" | "end"; size?: "sm" | "md" | "lg" }) {
-  return <AccordionPrimitive.Root data-align={align} data-size={size} className={cn("group/accordion flex w-full flex-col scope-lg border border-border-subtle bg-layer-2 p-1", className)} {...props} />
+  return <AccordionPrimitive.Root data-align={align} data-size={size} className={cn("group/accordion flex w-full flex-col rounded-outer-1/3 border border-border-subtle bg-layer-2 p-1", className)} {...props} />
 }
 
 export function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {

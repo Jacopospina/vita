@@ -96,7 +96,7 @@ export function EmailMessage({ subject, from, to, cc, bcc, time, draftedBy, acti
     else { setShowBcc(false); onBccChange?.([]) }
   }
   return (
-    <article className={cn("flex flex-col gap-3 scope-lg border border-border-subtle bg-raised p-3", className)} aria-label={typeof subject === "string" ? subject : "Email"}>
+    <article className={cn("flex flex-col gap-3 scope-lg/3 border border-border-subtle bg-raised p-3", className)} aria-label={typeof subject === "string" ? subject : "Email"}>
       {(draftedBy || actions) && (
         <>
           <header className="flex min-h-7 items-center gap-2">

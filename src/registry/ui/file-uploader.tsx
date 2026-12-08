@@ -83,7 +83,7 @@ export function FileUploader({ label, description, accept, multiple = true, maxS
 function FileRow({ file: f, onRemove }: { file: UploadFile; onRemove: (id: string) => void }) {
   const [leaving, exit] = useExit()
   return (
-            <li className={cn("flex flex-col rounded-md bg-layer-1", leaving ? "animate-exit-scale" : "animate-enter-slide-up", f.status === "error" && "outline outline-error")}>
+            <li className={cn("flex flex-col scope-md/3 bg-layer-1", leaving ? "animate-exit-scale" : "animate-enter-slide-up", f.status === "error" && "outline outline-error")}>
               <div className="flex h-control-md items-center gap-2 pr-1 pl-3">
                 <span className="min-w-0 flex-1 truncate text-body">{f.name}</span>
                 {/* Status glyph swaps with an enter, never a pop: orb → drawn check / warning */}

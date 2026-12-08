@@ -29,7 +29,7 @@ export function PopoverContent({
         sideOffset={sideOffset}
         collisionPadding={8}
         className={cn(
-          "z-50 w-72 overflow-hidden scope-lg glass glass-3 p-3 text-foreground outline-none",
+          "z-50 w-72 overflow-hidden scope-lg/3 glass glass-3 p-3 text-foreground outline-none",
           "data-[state=open]:animate-enter-surface data-[state=closed]:animate-exit-scale origin-(--radix-popover-content-transform-origin)",
           className,
         )}
