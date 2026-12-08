@@ -11,11 +11,17 @@ export function StageBadge() {
   return (
     <Tooltip
       side="bottom"
-      content="Vita has just started. Desktop is nearly complete, with foundations, layout and interactions still being refined; mobile isn't stable yet."
+      content={
+        <>
+          <span className="block">You can build on Vita today.</span>
+          <span className="block">Breaking changes come with a note.</span>
+          <span className="block">Phones aren't stable yet.</span>
+        </>
+      }
     >
-      <OperationalTag tone="neutral" aria-label="Inception: where Vita stands today" className="cursor-help pl-1.5">
+      <OperationalTag tone="warning" aria-label="Experimental: where Vita stands today" className="cursor-help pl-1.5">
         <Icon as={Information} size="sm" />
-        Inception
+        Experimental
       </OperationalTag>
     </Tooltip>
   )
