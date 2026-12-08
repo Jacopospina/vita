@@ -90,8 +90,9 @@
 
 /* ── Density/spacing overrides ──
    tokens.css sets --_d: var(--vita-density) on :root (specificity 0,1,0) and
-   --spacing via the max(0.9, …) formula. :root[data-vita-preset] wins (0,2,0)
-   so these bypass both without touching the token file. */
+   vita.css scales --spacing by it. :root[data-vita-preset] wins (0,2,0), so a
+   preset sets its own density, and square its own spacing, without touching
+   the token file. */
 :root[data-vita-preset="square"],
 :root[data-vita-preset="soft"] {
   --_d: 0.82;
