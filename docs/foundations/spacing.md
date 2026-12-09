@@ -46,13 +46,15 @@ avoid_when:
 - **`rounded-lg`.** Tiles and panels.
 - **`rounded-xl`.** Modals.
 - **`rounded-full`.** Pills, avatars, switches.
+- **`rounded-disc`.** A square with its content centred: icon tiles, swatches, a square card around one mark. Square at Square, a circle at Round, in proportion to its side in between.
 
 ## Concentric radius
 
 - **Inner radius = outer radius − padding.** A 20px container with 8px padding gives its children a 12px radius; never below 0.
 - **Mark the container.** Use `scope-sm|md|lg|xl` instead of `rounded-*` on containers that hold rounded children.
+- **Cap a corner that holds content.** After the slash goes the content's own radius plus its inset, in spacing steps, and text counts as 0: `scope-lg/3 p-3` around a title 12px in. The corner never passes the cap, and at Round it reaches it.
 - **Derive the child.** Use `rounded-inner-{padding step}` (e.g. `rounded-inner-2` inside `p-2`); a second level uses `rounded-inner2-*`.
-- **Derive the wrapper.** A container that wraps controls takes its radius from them: `rounded-outer-{padding step}` = control radius + padding (e.g. `rounded-outer-1 p-1` around 8px controls gives 12px).
+- **Derive the wrapper.** A container that wraps controls takes its radius from them: `rounded-outer-{padding step}` = control radius + padding (e.g. `rounded-outer-1 p-1` around 8px controls gives 12px). With a slash, the controls' radius stops at their own cap first: `rounded-outer-1.5/2.5` around rows whose text sits 10px in.
 - **Never sharp.** Every container, row and band is rounded unless a component doc says otherwise.
 - **Built in.** Segmented controls, toolbars, menus, lists, the composer, code snippets and modals already follow it.
 

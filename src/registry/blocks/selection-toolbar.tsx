@@ -375,7 +375,7 @@ export function SelectionToolbar({ actions = editActions, onAsk, askSuggestions,
           className={cn(
             // Centred on its anchor with `translate` (not transform), so the enter and exit scales don't fight it.
             "fixed z-50 -translate-x-1/2 overflow-hidden glass glass-3 text-body",
-            ask ? "rounded-xl" : "rounded-pill",
+            ask ? "scope-xl/2" : "rounded-pill",
             "transition-none data-[settled]:transition-[width,height,border-radius] data-[settled]:duration-moderate-01 data-[settled]:ease-productive",
             leaving ? "animate-exit-scale" : "animate-enter-surface",
           )}

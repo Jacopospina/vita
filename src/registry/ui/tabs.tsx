@@ -37,7 +37,7 @@ export function TabsList({ className, variant = "pill", fullWidth, children, onP
         // Overflow scrolls, bar hidden (it would sit under the pill like a second indicator). Sideways touches
         // stay with the list (hold-and-slide, or a hand pan); up and down stays the page's.
         "group/tabs relative flex overflow-x-auto scrollbar-none touch-pan-y *:touch-pan-y",
-        variant === "pill" && "w-fit max-w-full gap-0.5 scope-md bg-layer-2 p-0.5",
+        variant === "pill" && "w-fit max-w-full gap-0.5 rounded-outer-0.5/2 bg-layer-2 p-0.5",
         variant === "line" && "gap-1 border-b border-border-subtle",
         variant === "contained" && "gap-px",
         fullWidth && "*:flex-1",
@@ -83,7 +83,8 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
         "group-data-[variant=line]/tabs:data-[state=active]:font-medium group-data-[variant=line]/tabs:data-[state=active]:text-foreground",
         // contained
         "group-data-[variant=contained]/tabs:bg-layer-2 group-data-[variant=contained]/tabs:hover:bg-layer-3",
-        "group-data-[variant=contained]/tabs:first:rounded-tl-md group-data-[variant=contained]/tabs:last:rounded-tr-md",
+        // The outer corners stop at the label's inset, so a label never runs into the curve.
+        "group-data-[variant=contained]/tabs:first:rounded-tl-[min(var(--vita-radius-md),var(--vita-inset-lg))] group-data-[variant=contained]/tabs:last:rounded-tr-[min(var(--vita-radius-md),var(--vita-inset-lg))]",
         "group-data-[variant=contained]/tabs:data-[state=active]:bg-layer-1 group-data-[variant=contained]/tabs:data-[state=active]:font-medium group-data-[variant=contained]/tabs:data-[state=active]:text-foreground",
         "group-data-[variant=contained]/tabs:data-[state=active]:shadow-[inset_0_2px_0_var(--vita-primary)]",
         className,

@@ -273,6 +273,10 @@
   --vita-radius-md: var(--vita-radius);
   --vita-radius-lg: calc(var(--vita-radius) * 1.5);
   --vita-radius-xl: calc(var(--vita-radius) * 2);
+  /* Round, the end of the scale: unbounded there, 0 below it. A capped corner reaches its cap, a squircle closes. */
+  --vita-radius-reach: max(0px, calc((var(--vita-radius) - 1.2rem) * 100000));
+  /* A square with centred content: 0 at Square, half its side (a circle) at Round. Without length division, md. */
+  --vita-radius-disc: calc(var(--vita-radius-md) + var(--vita-radius-reach));
 
   /* density-driven control sizes, desktop-native density (xs 20 · sm 24 · md 28 · lg 32 · xl 36) */
   --vita-control-xs: calc(1.25rem * var(--_d));
@@ -300,6 +304,10 @@
   --vita-text-title-1: calc(var(--_t) * pow(var(--_r), 4));
   --vita-text-large-title: calc(var(--_t) * pow(var(--_r), 5));
   --vita-text-display: calc(var(--_t) * pow(var(--_r), 7));
+}
+/* With length division: in proportion to the square's side, 22% at the default radius, a circle (50%) at Round. */
+@supports (width: calc(1px * (1px / 1px))) {
+  :root { --vita-radius-disc: min(50%, calc(44% * (var(--vita-radius) / 1rem))); }
 }
 
 /*

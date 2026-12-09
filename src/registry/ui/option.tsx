@@ -11,9 +11,10 @@ import { Icon, DrawnMark } from "@/registry/ui/icon"
  * Actions (verbs) belong in a Menu item, not an Option.
  */
 
-// Menu-style list surface: 6px inset, rows 28px with 10px side padding, concentric 6px row radius (12 − 6).
+// Menu-style list surface: 6px inset, rows 28px with 10px side padding. Rows take the control radius (at most their
+// 10px side padding), and the list that plus its 6px inset.
 export const listClasses = cn(
-  "z-50 max-h-80 min-w-(--radix-select-trigger-width) overflow-hidden scope-lg glass glass-3 p-1.5 text-foreground",
+  "z-50 max-h-80 min-w-(--radix-select-trigger-width) overflow-hidden rounded-outer-1.5/2.5 glass glass-3 p-1.5 text-foreground",
   // Slides in from below the field (no scale, no width growth) and sinks back out.
   "data-[state=open]:animate-enter-list data-[state=closed]:animate-exit-list",
 )
@@ -90,5 +91,5 @@ Option.displayName = "Option"
 
 /** OptionList, the list surface, for static/in-page use (dropdowns render their own floating one). */
 export function OptionList({ multiple, label = "Options", className, ...props }: React.HTMLAttributes<HTMLDivElement> & { multiple?: boolean; label?: string }) {
-  return <div role="listbox" aria-label={label} aria-multiselectable={multiple || undefined} className={cn("flex w-64 flex-col scope-lg glass glass-3 p-1.5 text-foreground", className)} {...props} />
+  return <div role="listbox" aria-label={label} aria-multiselectable={multiple || undefined} className={cn("flex w-64 flex-col rounded-outer-1.5/2.5 glass glass-3 p-1.5 text-foreground", className)} {...props} />
 }

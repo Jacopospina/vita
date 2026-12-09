@@ -25,7 +25,7 @@ const REPO = "github:Jacopospina/vita"
 
 function Stage({ demo, hero }: { demo: Demo; hero?: boolean }) {
   return (
-    <div className={cn("stagger", hero ? "rounded-xl bg-layer-1 p-5 md:p-8" : "rounded-lg border border-border-subtle bg-background p-5")}>
+    <div className={cn("stagger", hero ? "scope-xl/5 bg-layer-1 p-5 md:p-8" : "scope-lg/5 border border-border-subtle bg-background p-5")}>
       <DemoBoundary>{demo.render()}</DemoBoundary>
     </div>
   )

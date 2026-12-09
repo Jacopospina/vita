@@ -16,8 +16,9 @@ export const MenuSub = MenuPrimitive.Sub
 export const MenuRadioGroup = MenuPrimitive.RadioGroup
 
 const contentClasses = cn(
-  // Menu: 6px inset, 28px rows, 10px side padding, concentric 6px row radius (12 − 6), accent highlight.
-  "z-50 min-w-48 overflow-hidden scope-lg glass glass-3 p-1.5 text-foreground",
+  // Menu: 6px inset, 28px rows, 10px side padding, accent highlight. Rows take the control radius (at most their 10px
+  // side padding), and the menu that plus its 6px inset.
+  "z-50 min-w-48 overflow-hidden rounded-outer-1.5/2.5 glass glass-3 p-1.5 text-foreground",
   "data-[state=open]:animate-enter-surface data-[state=closed]:animate-exit-scale origin-(--radix-dropdown-menu-content-transform-origin)",
 )
 const itemClasses = cn(

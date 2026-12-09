@@ -111,7 +111,7 @@ export function AILabel({ size = "md", children, title = "AI explained", classNa
 export function AISurface({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <InSurface.Provider value={true}>
-      <div data-ai-context="" className={cn("scope-lg ai-gradient-border p-3", className)} {...props} />
+      <div data-ai-context="" className={cn("scope-lg/3 ai-gradient-border p-3", className)} {...props} />
     </InSurface.Provider>
   )
 }

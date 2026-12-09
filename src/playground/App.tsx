@@ -145,7 +145,7 @@ export function App() {
         <ShellBody>
           {(
           <LeftPanel label="Documentation">
-            <Search ref={filterRef} size="md" variant="toolbar" label="Filter pages" placeholder="Filter" shortcut="mod+f" value={filter} onValueChange={setFilter} className="glass glass-2 rounded-md shadow-none" />
+            <Search ref={filterRef} size="md" variant="toolbar" label="Filter pages" placeholder="Filter" shortcut="mod+f" value={filter} onValueChange={setFilter} className="glass glass-2 shadow-none" />
             {/* Both stay mounted, so the swap fades each way and clearing returns to the level that was open. */}
             <div className="relative mt-2 flex min-h-0 flex-1 flex-col">
               <div inert={shown !== "pages" || undefined} className={cn("flex min-h-0 flex-1 flex-col", fade(shown === "pages"))}>

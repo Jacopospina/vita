@@ -11,7 +11,7 @@ import { Group } from "@/registry/ui/layout"
 /* Shared field styling. Every text-like control uses these classes.   */
 /* ------------------------------------------------------------------ */
 export const fieldClasses = cn(
-  "w-full min-w-0 rounded-md border border-border-field bg-field text-body text-foreground",
+  "w-full min-w-0 scope-md/2 border border-border-field bg-field text-body text-foreground",
   "duration-moderate-02 ease-productive",
   // The floating label owns the empty state; placeholders (examples, formats) appear only while focused.
   "placeholder:text-transparent focus:placeholder:text-placeholder",

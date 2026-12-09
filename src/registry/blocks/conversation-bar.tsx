@@ -65,7 +65,7 @@ export function ConversationBar({ agent, state, onStart, onEnd, mic, agentLevel,
     <section aria-label={`Voice conversation with ${agent}`} className={cn(
       // The right edge matches the space above and below the trailing controls (Sofia lg 48 vs a control-md), so the
       // Start button and the call controls sit evenly inset on every side.
-      "flex w-full items-center gap-2 glass glass-2 scope-xl p-2 pr-[calc(var(--spacing)*2+(var(--spacing)*12-var(--vita-control-md))/2)]",
+      "flex w-full items-center gap-2 glass glass-2 scope-xl/8 p-2 pr-[calc(var(--spacing)*2+(var(--spacing)*12-var(--vita-control-md))/2)]",
       className,
     )}>
       <Thinking

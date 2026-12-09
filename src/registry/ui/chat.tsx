@@ -67,15 +67,16 @@ export function ChatBubble({ role, children, author, time, position = "single", 
   const showMeta = position === "single" || position === "last"
   // Joined corners: the side facing the author tightens where bubbles meet.
   const corners = agent
-    ? { single: "rounded-xl rounded-bl-sm", first: "rounded-xl rounded-bl-sm", middle: "rounded-xl rounded-l-sm", last: "rounded-xl rounded-tl-sm" }[position]
-    : { single: "rounded-xl rounded-br-sm", first: "rounded-xl rounded-br-sm", middle: "rounded-xl rounded-r-sm", last: "rounded-xl rounded-tr-sm" }[position]
+    ? { single: "rounded-bl-sm", first: "rounded-bl-sm", middle: "rounded-l-sm", last: "rounded-tl-sm" }[position]
+    : { single: "rounded-br-sm", first: "rounded-br-sm", middle: "rounded-r-sm", last: "rounded-tr-sm" }[position]
   return (
     <div className={cn("flex items-end gap-2", agent ? "justify-start" : "justify-end", className)}>
       <div className={cn("flex max-w-[80%] flex-col gap-1", agent ? "items-start" : "items-end")}>
         <div
           data-bubble=""
           className={cn(
-            "px-3.5 py-2 text-body",
+            // The corners stop at the text's side padding: a long message never runs into the curve.
+            "scope-xl/3.5 px-3.5 py-2 text-body",
             corners,
             agent ? "origin-bottom-left bg-layer-2 text-foreground" : "origin-bottom-right bg-primary text-primary-foreground",
             status === "sending" && "opacity-70",
@@ -345,9 +346,9 @@ export function MiniChat({ agent, status = "Online", messages, typing, onSend, o
     return () => ro.disconnect()
   }, [])
   return (
-    <section aria-label={`Chat with ${agent}`} className={cn("relative h-120 w-full max-w-sm overflow-hidden glass scope-xl", className)}>
-      {/* Floating header, like the global nav: 8px inset, concentric radius (16 − 8). The panel is already glass, so
-          the header takes the LOWER tier (glass inside glass never stacks up). */}
+    <section aria-label={`Chat with ${agent}`} className={cn("relative h-120 w-full max-w-sm overflow-hidden glass scope-xl/5", className)}>
+      {/* Floating header, like the global nav: 8px inset, concentric radius (the panel's − 8). The panel is already
+          glass, so the header takes the LOWER tier (glass inside glass never stacks up). */}
       <header ref={headerRef} className="absolute inset-x-2 top-2 z-10 flex items-center gap-3 glass glass-1 rounded-inner-2 p-2">
         <IconPlaceholder icon={Bot} tone="brand" size="md" />
         <div className="flex min-w-0 flex-1 flex-col">

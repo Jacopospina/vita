@@ -40,7 +40,7 @@ export function CodeSnippet({ type = "single", children, maxCollapsedLines = 12,
   if (type === "inline") {
     return (
       <Tooltip content="Copy">
-        <button type="button" onClick={() => copy(children)} className={cn("rounded-sm bg-layer-2 px-1 font-mono text-[0.92em] text-foreground hover:bg-layer-3 focus-ring", className)}>
+        <button type="button" onClick={() => copy(children)} className={cn("scope-sm/1 bg-layer-2 px-1 font-mono text-[0.92em] text-foreground hover:bg-layer-3 focus-ring", className)}>
           {children}
         </button>
       </Tooltip>
@@ -49,7 +49,7 @@ export function CodeSnippet({ type = "single", children, maxCollapsedLines = 12,
   const lines = children.split("\n").length
   const collapsible = type === "multi" && lines > maxCollapsedLines
   return (
-    <div className={cn("relative flex scope-md bg-layer-1 font-mono text-footnote text-foreground", type === "single" ? "w-fit max-w-full items-center" : "w-full items-start", className)}>
+    <div className={cn("relative flex scope-md/3 bg-layer-1 font-mono text-footnote text-foreground", type === "single" ? "w-fit max-w-full items-center" : "w-full items-start", className)}>
       <pre className={cn("min-w-0 flex-1 overflow-x-auto px-3", type === "single" ? "py-1.5 whitespace-pre" : "py-2.5", collapsible && !expanded && "max-h-72 overflow-y-hidden")}>
         <code>{children}</code>
       </pre>

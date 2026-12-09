@@ -90,7 +90,7 @@ export function KpiGroup({ children, bare, className }: { children: React.ReactN
       className={cn(
         // A row of equals; on a phone, two per row with a gap instead of dividers.
         "grid auto-cols-fr grid-flow-col divide-x divide-divider max-sm:grid-flow-row max-sm:grid-cols-2 max-sm:gap-y-3 max-sm:divide-x-0",
-        bare ? "*:px-4 *:first:pl-0 *:last:pr-0" : "scope-lg bg-layer-1 py-3 *:px-4",
+        bare ? "*:px-4 *:first:pl-0 *:last:pr-0" : "scope-lg/4 bg-layer-1 py-3 *:px-4",
         className,
       )}
     >

@@ -130,7 +130,8 @@ export function DataTable<T extends { id: string }>({
   const name = typeof title === "string" ? title : label
 
   return (
-    <section className={cn("flex w-full flex-col overflow-clip scope-xl bg-layer-1 [--vita-inset-r:max(0px,calc(var(--vita-scope-r)-var(--spacing)*2.5))]", className)} aria-label={name}>
+    // The corner stops before it crowds what sits in it: the title (12px in), or a band's text (12px into a band 10px in).
+    <section className={cn("flex w-full flex-col overflow-clip bg-layer-1 [--vita-inset-r:max(0px,calc(var(--vita-scope-r)-var(--spacing)*2.5))]", title || description ? "scope-xl/3" : "scope-xl/5.5", className)} aria-label={name}>
       {(title || description) && (
         <header className={cn("flex flex-col gap-1 px-3 pt-3", toolbar || batchActions ? "pb-0" : "pb-3")}>
           {title && <h3 className="text-title-3">{title}</h3>}

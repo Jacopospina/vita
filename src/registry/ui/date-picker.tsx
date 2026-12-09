@@ -286,7 +286,7 @@ export const rangePresets: RangePreset[] = [
 /** Presets as ONE blended group: joined rows on a single rounded surface (belonging), current one highlighted. */
 function PresetList({ items, activeIndex, onPick }: { items: { label: string }[]; activeIndex: number; onPick: (i: number) => void }) {
   return (
-    <div role="group" aria-label="Presets" className="flex w-36 shrink-0 flex-col self-start scope-md bg-layer-2 p-1">
+    <div role="group" aria-label="Presets" className="flex w-36 shrink-0 flex-col self-start rounded-outer-1/2.5 bg-layer-2 p-1">
       {items.map((p, i) => (
         <button
           key={p.label}

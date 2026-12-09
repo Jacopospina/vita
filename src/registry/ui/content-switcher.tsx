@@ -70,7 +70,8 @@ export function ContentSwitcher({
       onPointerDown={drag.onPointerDown}
       className={cn(
         // Sideways touches stay with the control (hold-and-slide); up and down stays the page's.
-        "relative inline-flex w-fit touch-pan-y items-center gap-0.5 scope-md bg-layer-2 p-0.5 select-none *:touch-pan-y",
+        // Equal columns as wide as the longest label, so no label runs into its padding or the corner.
+        "relative inline-grid w-fit touch-pan-y auto-cols-fr grid-flow-col items-center gap-0.5 rounded-outer-0.5/3 bg-layer-2 p-0.5 select-none *:touch-pan-y",
         size === "sm" ? "h-control-sm" : size === "lg" ? "h-control-lg" : "h-control-md",
         className,
       )}
@@ -91,7 +92,7 @@ export function ContentSwitcher({
             disabled={it.disabled}
             aria-label={iconOnly ? it.label : undefined}
             className={cn(
-              "relative z-10 inline-flex h-full min-w-0 flex-1 items-center justify-center gap-2 rounded-inner-0.5 px-3 text-body text-muted-foreground whitespace-nowrap",
+              "relative z-10 inline-flex h-full min-w-0 items-center justify-center gap-2 rounded-inner-0.5 px-3 text-body text-muted-foreground whitespace-nowrap",
               " duration-fast-02 ease-productive focus-ring hover:text-foreground",
               "data-[state=on]:font-medium data-[state=on]:text-foreground",
               "disabled:text-disabled-foreground",

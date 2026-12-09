@@ -236,7 +236,7 @@ function NestedList({ list }: { list: Tokens.List }) {
 
 function Table({ table }: { table: Tokens.Table }) {
   return (
-    <div className="max-w-full overflow-x-auto rounded-lg bg-layer-1 px-2">
+    <div className="max-w-full overflow-x-auto scope-lg/3 bg-layer-1 px-2">
       <StructuredList
         condensed
         label={table.header.map((h) => h.text).join(", ")}

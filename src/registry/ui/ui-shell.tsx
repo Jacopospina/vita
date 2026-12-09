@@ -107,7 +107,7 @@ export function Header({ productName, prefix, logo, badge, href = "/", children,
       className={cn(
         // Never wider than 1024px: on a wide screen the bar stays a compact, centred object, not a strip edge to edge.
         // 12px (sm) from the top of the window; everything below it starts at top-17 (12 + 48 + 8).
-        "absolute inset-x-2 top-3 z-40 mx-auto flex h-12 max-w-5xl items-center gap-1 glass glass-2 scope-xl p-2",
+        "absolute inset-x-2 top-3 z-40 mx-auto flex h-12 max-w-5xl items-center gap-1 glass glass-2 rounded-outer-2 p-2",
         // Arrives first, before the page: drops in from above (rises from below on a phone, where it sits at the
         // bottom). Movement only, no blur: a filter on the glass bar would cut it off from its backdrop.
         "animate-drop-in max-sm:animate-enter-list",
@@ -218,9 +218,10 @@ export function LeftPanel({ children, rail, mobileOnly, className, label = "Side
         data-rail={rail || undefined}
         className={cn(
           // Floating sidebar: frosted glass, inset from the window, rounded; rows inside are concentric (rounded-inner-2).
+          // Its radius is the rows' plus its 8px padding, the rows' at most their 10px side padding.
           // The frost lives on a layer behind the rows, not on the nav itself: an element that blurs its backdrop hides
           // its own content from any glass inside it, so a sticky glass control (a filter) could not frost the rows.
-          "group/nav z-30 flex shrink-0 flex-col overflow-hidden glass glass-1 backdrop-filter-none! scope-xl",
+          "group/nav z-30 flex shrink-0 flex-col overflow-hidden glass glass-1 backdrop-filter-none! rounded-outer-2/2.5",
           // Floats over the scrolling page, below the header (top-17 = 12 above it + 48 tall + 8 below), inset 8px at the sides.
           // On a phone the header is at the bottom, so the sheet keeps clear of it there instead.
           "absolute top-17 bottom-2 left-2 w-60 -translate-x-[calc(100%+1rem)] duration-moderate-02 ease-productive max-sm:top-2 max-sm:bottom-16",
@@ -407,10 +408,10 @@ export function RightPanel({ open, onOpenChange, title, children, footer, size =
       aria-label={title}
       onAnimationEnd={(e) => { if (!open && e.target === e.currentTarget) setMounted(false) }}
       className={cn(
-        // Floating, like the left panel: the same 8px inset from the window, the same radius (scope-xl) and
-        // 8px padding, so everything inside is concentric (rounded-inner-2 = 16 − 8). It sits on the TOP shell
-        // layer (above the side nav and header), so it gets the matching, stronger glass tier.
-        "absolute top-17 right-2 bottom-2 left-2 z-50 flex flex-col glass glass-3 scope-xl p-2 outline-none max-sm:top-2 max-sm:bottom-16 sm:left-auto",
+        // Floating, like the left panel: the same 8px inset from the window and 8px padding, so everything inside is
+        // concentric (rounded-inner-2 = the panel's radius − 8). The radius stops at the title's 18px inset. It sits
+        // on the TOP shell layer (above the side nav and header), so it gets the matching, stronger glass tier.
+        "absolute top-17 right-2 bottom-2 left-2 z-50 flex flex-col glass glass-3 scope-xl/4.5 p-2 outline-none max-sm:top-2 max-sm:bottom-16 sm:left-auto",
         size === "sm" ? "sm:w-80" : size === "lg" ? "sm:w-140" : "sm:w-100",
         open ? "animate-enter-panel-right" : "pointer-events-none animate-exit-panel-right",
         className,
@@ -422,7 +423,7 @@ export function RightPanel({ open, onOpenChange, title, children, footer, size =
         <IconButton icon={Close} label="Close panel" shortcut="escape" onClick={() => onOpenChange(false)} className="size-8 px-0" />
       </div>
       {/* The body is its own surface: full height between header and footer, scrolling on its own, solid (no blur)
-          so what you read never shimmers over the page. A subtle border defines its edge on the glass. Concentric with the panel (rounded-inner-2 = 16 − 8). */}
+          so what you read never shimmers over the page. A subtle border defines its edge on the glass. Concentric with the panel (rounded-inner-2 = the panel's − 8). */}
       <div className="mt-2 min-h-0 flex-1 overflow-y-auto rounded-inner-2 border border-border-subtle bg-background p-3">{children}</div>
       {footer && <ActionBar className="mt-2 overflow-hidden rounded-inner-2 border-t-0">{footer}</ActionBar>}
     </aside>

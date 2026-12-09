@@ -147,7 +147,7 @@ function ModalDemo() {
 export function ShellDemo({ rail, right, edit }: { rail?: boolean; right?: boolean; edit?: boolean }) {
   const [open, setOpen] = React.useState(!!right || !!edit)
   return (
-    <div className="h-120 overflow-hidden rounded-lg border border-border-subtle [&>div]:h-full">
+    <div className="h-120 overflow-hidden scope-lg/6.5 border border-border-subtle [&>div]:h-full">
       <Shell>
         <Header productName="Theo" actions={<><HeaderGlobalAction icon={SearchIcon} label="Search" /><HeaderGlobalAction icon={Notification} label="Notifications" badge active={open && !edit} onClick={() => setOpen((o) => !o)} /><HeaderGlobalAction icon={Help} label="Help" /><HeaderGlobalAction icon={UserAvatar} label="Account" /></>}>
           <HeaderNavItem href="#" active>Agents</HeaderNavItem>
@@ -230,7 +230,7 @@ export const feedbackDemos: DemoMap = {
     {
       title: "On a primary surface",
       render: () => (
-        <div className="flex flex-wrap items-center gap-8 rounded-lg bg-primary p-6 text-primary-foreground">
+        <div className="flex flex-wrap items-center gap-8 scope-lg/6 bg-primary p-6 text-primary-foreground">
           <Thinking mode="generating" size="xl" tone="on-primary" label="Generating" />
           <Thinking mode="retrieving" size="lg" tone="on-primary" label="Retrieving" />
           <Thinking mode="talking" size="lg" tone="on-primary" label="Talking" />
@@ -239,7 +239,7 @@ export const feedbackDemos: DemoMap = {
       ),
     },
     { title: "Sizes", render: () => <Inline gap="xl" align="end" wrap><Thinking mode="generating" size="sm" /><Thinking mode="generating" size="md" /><Thinking mode="generating" size="lg" /><Thinking mode="generating" size="xl" /><Thinking mode="generating" size="2xl" /></Inline> },
-    { title: "Overlay (blocks a region)", render: () => <div className="relative h-40 rounded-md bg-layer-1 p-4"><Text tone="muted">Region content</Text><Loading overlay mode="retrieving" label="Loading report" /></div> },
+    { title: "Overlay (blocks a region)", render: () => <div className="relative h-40 scope-md/4 bg-layer-1 p-4"><Text tone="muted">Region content</Text><Loading overlay mode="retrieving" label="Loading report" /></div> },
     { title: "Skeleton (preferred)", render: () => <Stack gap="md" className="max-w-md"><Inline gap="sm"><Skeleton shape="circle" className="size-10" /><Stack gap="xs" className="flex-1"><Skeleton shape="text" className="w-1/2" /><Skeleton shape="text" className="w-1/3" /></Stack></Inline><SkeletonText lines={4} /><Skeleton className="h-32" /></Stack> },
   ],
   "components/inline-loading": [{ title: "Save lifecycle", render: () => <InlineLoadingDemo /> }],

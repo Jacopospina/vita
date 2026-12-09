@@ -78,7 +78,7 @@ function Notice({ icon, kind, eyebrow, source, title, subtitle, children, action
       data-ai-context=""
       role={role}
       className={cn(
-        "group/notice pointer-events-auto relative flex w-full items-start gap-3 squircle p-3 text-body text-foreground [--vita-squircle-r:var(--vita-radius-lg)]",
+        "group/notice pointer-events-auto relative flex w-full items-start gap-3 squircle p-3 text-body text-foreground [--vita-squircle-r:min(var(--vita-radius-lg),calc(var(--spacing)*3))]",
         surface === "glass" ? "glass glass-5" : "border border-border-subtle bg-raised",
         glow && "isolate overflow-hidden", // the glow sits at z -1: above the card, beneath its words
         motion,
