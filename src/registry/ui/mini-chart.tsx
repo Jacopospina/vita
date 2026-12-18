@@ -145,8 +145,8 @@ function Frame({ label, size = "md", face, glow, open, className, art, control, 
       style={glow ? { backgroundImage: `radial-gradient(circle at 50% 75%, color-mix(in oklch, ${toneVar[glow]} 45%, transparent), transparent 70%)` } : undefined}
     >
       {/* The optical shift moves the drawing inside the tile, never the tile: a chart stays within its own box. */}
-      {art && <svg viewBox="0 0 100 100" aria-hidden="true" className={cn("absolute inset-0 size-full overflow-visible", open && "translate-y-[6.5%]")}>{art}</svg>}
-      <div aria-hidden="true" className={cn("absolute inset-0 flex flex-col items-center justify-center leading-none", open && "translate-y-[6.5%]")}>{children}</div>
+      {art && <svg viewBox="0 0 100 100" aria-hidden="true" className={cn("absolute inset-0 size-full overflow-visible", open && "translate-y-[round(6.5cqw,1px)]")}>{art}</svg>}
+      <div aria-hidden="true" className={cn("absolute inset-0 flex flex-col items-center justify-center leading-none", open && "translate-y-[round(6.5cqw,1px)]")}>{children}</div>
     </div>
   )
 }
@@ -161,7 +161,7 @@ const Big = ({ children, className }: { children: string; className?: string }) 
 const Small = ({ children, className }: { children: string; className?: string }) => (
   <span className={cn("text-[1.11em] font-medium text-muted-foreground", className)}><AnimatedText face="inherit">{children}</AnimatedText></span>
 )
-const Glyph = ({ icon, className }: { icon: IconType; className?: string }) => <SwapIcon as={icon} className={cn(FILL, "size-[22cqw]", className)} />
+const Glyph = ({ icon, className }: { icon: IconType; className?: string }) => <SwapIcon as={icon} className={cn(FILL, "size-[round(22cqw,1px)]", className)} />
 
 /** A morphing icon fills the box it is sized to, centred (its glyph would otherwise stay 16px in a corner). */
 const FILL = "items-center justify-center [&>span]:size-full [&_svg]:size-full"
@@ -212,7 +212,7 @@ export function MiniStat({ label, size, icon, tone = "primary", value, caption }
 }) {
   return (
     <Frame label={label} size={size} face>
-      <SwapIcon as={icon} className={cn(FILL, value ? "mb-[3cqw] size-[18cqw]" : "mb-[5cqw] size-[30cqw]", toneText[tone])} />
+      <SwapIcon as={icon} className={cn(FILL, value ? "mb-[3cqw] size-[round(18cqw,1px)]" : "mb-[5cqw] size-[round(30cqw,1px)]", toneText[tone])} />
       {value && <Big>{value}</Big>}
       {caption && <Small className="mt-[3cqw]">{caption}</Small>}
     </Frame>
@@ -266,7 +266,7 @@ export function MiniGauge({ label, size, value, fill = "success", icon, display,
  * say the mode in the chart's `label`.
  */
 export function MiniBadge({ icon, tone = "success" }: { icon: IconType; tone?: MiniTone }) {
-  return <SwapIcon as={icon} className={cn(FILL, "size-[17cqw]", toneText[tone])} />
+  return <SwapIcon as={icon} className={cn(FILL, "size-[round(17cqw,1px)]", toneText[tone])} />
 }
 
 /** Range: a setpoint between a low and a high (a thermostat), on a gradient arc. */
@@ -284,7 +284,7 @@ export function MiniRange({ label, size, value, min, max, icon, display, gradien
   const angle = GAUGE.a0 + clamp01(value) * (GAUGE.a1 - GAUGE.a0)
   return (
     <Frame open label={label} size={size} art={<><GradientArc r={GAUGE.r} a0={GAUGE.a0} a1={GAUGE.a1} stops={gradient} width={GAUGE.width} /><Knob r={GAUGE.r} angle={angle} /></>}>
-      {icon && <Glyph icon={icon} className="mb-[2cqw] size-[16cqw]" />}
+      {icon && <Glyph icon={icon} className="mb-[2cqw] size-[round(16cqw,1px)]" />}
       <span className="text-[2.22em] font-medium [font-variant-numeric:tabular-nums]"><AnimatedText face="inherit">{display}</AnimatedText></span>
       {/* Low and high sit in the arc's opening, between its two ends: never on the arc, never outside the tile. */}
       <span className="absolute inset-x-[28cqw] bottom-[10cqw] flex justify-between text-[1.11em] font-medium [font-variant-numeric:tabular-nums]">
@@ -338,7 +338,7 @@ export function MiniArc({ label, size, value, icon, display, gradient = miniGrad
       }
     >
       <Big className="absolute top-[14cqw]">{display}</Big>
-      {icon && <SwapIcon as={icon} className={cn(FILL, "absolute bottom-[14cqw] size-[18cqw]", toneText[tone])} />}
+      {icon && <SwapIcon as={icon} className={cn(FILL, "absolute bottom-[14cqw] size-[round(18cqw,1px)]", toneText[tone])} />}
     </Frame>
   )
 }
@@ -368,8 +368,8 @@ export function MiniMedia({ label, size, cover, progress, badge, badgeTone = "su
     >
       <span className="absolute inset-[12cqw] overflow-hidden rounded-full [&>*]:size-full [&>*]:object-cover">{cover}</span>
       {badge && (
-        <span className={cn("absolute bottom-[14cqw] flex size-[24cqw] items-center justify-center rounded-full border-[2cqw] border-layer-2", badgeTone === "primary" ? "text-primary-foreground" : "text-on-color")} style={{ backgroundColor: toneVar[badgeTone] }}>
-          <Icon as={badge} className="size-[13cqw]" />
+        <span className={cn("absolute bottom-[14cqw] flex size-[round(24cqw,1px)] items-center justify-center rounded-full border-[2cqw] border-layer-2", badgeTone === "primary" ? "text-primary-foreground" : "text-on-color")} style={{ backgroundColor: toneVar[badgeTone] }}>
+          <Icon as={badge} className="size-[round(13cqw,1px)]" />
         </span>
       )}
     </Frame>
@@ -427,7 +427,7 @@ export function MiniLevels({ label, size, levels = 9, active, tone = "info", ico
   return (
     // A thumb can still scroll the page; sideways drags and taps pick a step (decision: touch).
     <Frame label={label} size={size} face control={control} rootRef={ref} className={onChange ? cn("touch-pan-y", drag && "cursor-grabbing") : undefined}>
-      {icon && <SwapIcon as={icon} className={cn(FILL, "mb-[5cqw] size-[18cqw]", toneText[tone])} />}
+      {icon && <SwapIcon as={icon} className={cn(FILL, "mb-[5cqw] size-[round(18cqw,1px)]", toneText[tone])} />}
       <span className="mb-[5cqw] flex h-[14cqw] items-center gap-[3.5cqw]">
         {Array.from({ length: levels }, (_, i) => (
           <span
@@ -615,10 +615,10 @@ export function MiniColor({ label, size, hue, brightness = 0, icon, center, oute
       <circle cx={50} cy={50} r={29} fill="var(--vita-layer-2)" />
     </svg>
   )
-  const middle = center ?? (icon && <SwapIcon as={icon} className={cn(FILL, "size-[20cqw]")} />)
+  const middle = center ?? (icon && <SwapIcon as={icon} className={cn(FILL, "size-[round(20cqw,1px)]")} />)
   // Below the halves, in the gap they leave: clear of both arcs and the wheel, inside the tile.
   const flagged = flag && (
-    <span onPointerDown={(e) => e.stopPropagation()} className="absolute top-[94%] left-1/2 flex size-[11cqw] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+    <span onPointerDown={(e) => e.stopPropagation()} className="absolute top-[94%] left-1/2 flex size-[round(11cqw,2px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
       {flag}
     </span>
   )
@@ -685,7 +685,7 @@ export function MiniColor({ label, size, hue, brightness = 0, icon, center, oute
           onClick={onPress}
           onPointerDown={(e) => e.stopPropagation()}
           // A sun and moon swap orbits inside this circle (motion.css): its 28cqw radius is 140% of the 20cqw glyph.
-          className="absolute inset-[22%] flex items-center justify-center rounded-full bg-layer-2 focus-ring duration-fast-02 ease-productive hover:bg-layer-3 active:scale-95 active:duration-fast-01 motion-reduce:active:scale-100 [--vita-orbit-window:140%] [&>span]:size-[20cqw] [&>span]:items-center [&>span]:justify-center [&>span>span]:size-full [&_svg]:size-full"
+          className="absolute inset-[22%] flex items-center justify-center rounded-full bg-layer-2 focus-ring duration-fast-02 ease-productive hover:bg-layer-3 active:scale-95 active:duration-fast-01 motion-reduce:active:scale-100 [--vita-orbit-window:140%] [&>span]:size-[round(20cqw,1px)] [&>span]:items-center [&>span]:justify-center [&>span>span]:size-full [&_svg]:size-full"
         >
           {middle}
         </button>
@@ -723,7 +723,7 @@ export function MiniGlow({ label, size, icon, tone = "success", display, caption
   }
   return (
     <Frame label={label} size={size} face glow={tone} control={control}>
-      {icon && <SwapIcon as={icon} className={cn(FILL, "mb-[3cqw] size-[16cqw]", toneText[tone])} />}
+      {icon && <SwapIcon as={icon} className={cn(FILL, "mb-[3cqw] size-[round(16cqw,1px)]", toneText[tone])} />}
       <span className="text-[1.55em] font-medium [font-variant-numeric:tabular-nums]"><AnimatedText face="inherit">{display}</AnimatedText></span>
       {caption && <Small className="mt-[3cqw]">{caption}</Small>}
     </Frame>
@@ -779,8 +779,8 @@ export function MiniDial({ label, size, icon, tone = "success", display, offset 
       }
     >
       {/* The pointer marks now: a Vita glyph, set under the middle of the ruler. */}
-      <Icon as={TriangleSolid} className={cn("absolute bottom-[10cqw] size-[9cqw]", toneText[tone])} />
-      {icon && <SwapIcon as={icon} className={cn(FILL, "mb-[3cqw] size-[18cqw]", toneText[tone])} />}
+      <Icon as={TriangleSolid} className={cn("absolute bottom-[10cqw] size-[round(9cqw,1px)]", toneText[tone])} />
+      {icon && <SwapIcon as={icon} className={cn(FILL, "mb-[3cqw] size-[round(18cqw,1px)]", toneText[tone])} />}
       <span className="mb-[14cqw] text-[1.4em] font-medium [font-variant-numeric:tabular-nums]"><AnimatedText face="inherit">{display}</AnimatedText></span>
     </Frame>
   )

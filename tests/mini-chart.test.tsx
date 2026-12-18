@@ -117,7 +117,7 @@ describe("MiniStat", () => {
         for (const [value, caption] of [["800", "rpm"], ["800", undefined], [undefined, "QW"], [undefined, undefined]] as const) {
           const { container } = sound(<MiniStat label="Spin" size={size} icon={FlashFilled} tone={tone} value={value} caption={caption} />, "Spin", size)
           // Alone, the icon is the reading and grows.
-          expect(container.querySelector(value ? "[class*='size-[18cqw]']" : "[class*='size-[30cqw]']")).toBeTruthy()
+          expect(container.querySelector(value ? "[class*='size-[round(18cqw']" : "[class*='size-[round(30cqw']")).toBeTruthy()
           if (value) expect(container.textContent).toContain(value)
           if (caption) expect(container.textContent).toContain(caption)
           cleanup()

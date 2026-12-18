@@ -37,6 +37,8 @@ avoid_when:
 - **Field heights.** `h-field-sm` 36 · `md` 40 · `lg` 44, a step taller to hold the floating label.
 - **Control insets.** `px-inset-sm` 6 · `px-inset` 8 · `px-inset-lg` 12.
 - **One knob.** `--vita-density` scales the control sizes and the whole spacing scale (padding, margin, gap) together. The gaps are as much a part of density as the controls, so Compact tightens both.
+- **Whole pixels at any density.** Each size and spacing step rounds to a whole pixel after density scales it (`p-3` at 0.9 is 11px, not 10.8px), because a fraction blurs edges and icons and renders equal gaps a pixel apart. Only steps on the scale round, so stay on it.
+- **Move by whole pixels.** A translate or scale is never snapped to the pixel grid, so an icon, edge or 1px line moved by a fraction blurs: centre with flex or grid, and size a moving part from its measured box (`100cqw - 100%`, `h-full`) instead of summing steps.
 - **Touch floors it at 1.1.** Under a finger (`pointer: coarse`) every size above, and the spacing with it, reads as if density were at least 1.1: `h-control-md` 31 · `h-field-md` 44. Small standalone controls add a 44px hit area with `tap`.
 
 ## Radius
