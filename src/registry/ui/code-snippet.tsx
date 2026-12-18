@@ -40,7 +40,7 @@ export function CodeSnippet({ type = "single", children, maxCollapsedLines = 12,
   if (type === "inline") {
     return (
       <Tooltip content="Copy">
-        <button type="button" onClick={() => copy(children)} className={cn("scope-sm/1 bg-layer-2 px-1 font-mono text-[0.92em] text-foreground hover:bg-layer-3 focus-ring", className)}>
+        <button type="button" onClick={() => copy(children)} className={cn("scope-sm/1 bg-layer-2 px-1 font-mono text-[0.92em] leading-[round(1.45em,1px)] text-foreground hover:bg-layer-3 focus-ring", className)}>
           {children}
         </button>
       </Tooltip>

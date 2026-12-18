@@ -61,20 +61,21 @@ export function SwatchPicker({ label, items, value, defaultValue, onValueChange,
               value={item.value}
               aria-label={item.label}
               className={cn(
-                "group tap relative shrink-0 rounded-full p-0.5 focus-ring",
+                "group tap relative grid shrink-0 place-items-center rounded-full p-0.5 focus-ring",
                 size === "sm" ? "size-6" : "size-8",
               )}
             >
               {/* The ring is the circle's own outline, so ring and colour always share one centre (a ring on the
                   button and a scaled circle inside it snap to different pixels at fractional sizes). A hairline on
-                  hover; on the chosen circle it grows, with a gap, as the circle steps in. aria-checked, not
+                  hover; on the chosen circle it grows, with a gap, as the circle steps in. It steps in by size, not scale,
+                  so the circle and both rings stay on whole pixels. aria-checked, not
                   data-state: the Tooltip trigger writes its own data-state on the same element. */}
               <span
                 aria-hidden
                 className={cn(
                   "block size-full rounded-full shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--vita-foreground)_12%,transparent)] duration-moderate-02 ease-expressive",
                   "outline-[1.5px] outline-offset-[0.5px] outline-transparent group-hover:outline-(--vita-border-strong)",
-                  "group-aria-checked:scale-90 group-aria-checked:outline-[2.25px] group-aria-checked:outline-offset-[1.25px] group-aria-checked:outline-(--vita-foreground)",
+                  "group-aria-checked:size-[calc(100%-2px)] group-aria-checked:outline-2 group-aria-checked:outline-offset-1 group-aria-checked:outline-(--vita-foreground)",
                 )}
                 style={{ backgroundColor: item.color }}
               />

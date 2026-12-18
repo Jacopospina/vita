@@ -44,7 +44,7 @@ export function AILabel({ size = "md", children, title = "AI explained", classNa
    */
   tone?: "auto" | "water" | "spectrum" | "muted" | "on-primary"
 }) {
-  const s = { xs: "h-4 px-1 text-[0.625rem]", sm: "h-5 px-1.5 text-caption", md: "h-6 px-2 text-caption" }[size]
+  const s = { xs: "h-4 px-1 text-[0.625rem] leading-none", sm: "h-5 px-1.5 text-caption", md: "h-6 px-2 text-caption" }[size]
   const inSurface = React.useContext(InSurface)
   const inPrimary = React.useContext(OnPrimaryContext)
   const onPrimary = tone === "on-primary" || (tone === "auto" && inPrimary)
