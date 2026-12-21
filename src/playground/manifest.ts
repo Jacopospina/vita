@@ -5,7 +5,15 @@ export type Section = "getting-started" | "identity" | "foundations" | "componen
 export interface NavEntry {
   slug: string
   title: string
+  /** The day the page was added (YYYY-MM-DD). The docs nav marks it New for `NEW_FOR_DAYS` after, then on its own stops. */
+  added?: string
 }
+
+export const NEW_FOR_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** Added within the last `NEW_FOR_DAYS`. */
+export const isNew = (entry: NavEntry, now = Date.now()) => !!entry.added && now - Date.parse(entry.added) < NEW_FOR_DAYS * DAY_MS
 
 export const manifest: Record<Section, NavEntry[]> = {
   "getting-started": [
@@ -52,7 +60,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "counter", title: "Counter" },
     { slug: "data-table", title: "Data table" },
     { slug: "date-picker", title: "Date picker" },
-    { slug: "document-tabs", title: "Document tabs" },
+    { slug: "document-tabs", title: "Document tabs", added: "2026-12-21" },
     { slug: "dropdown", title: "Dropdown" },
     { slug: "file-uploader", title: "File uploader" },
     { slug: "form", title: "Form" },
@@ -99,13 +107,13 @@ export const manifest: Record<Section, NavEntry[]> = {
   ],
   patterns: [
     { slug: "agent-conversation", title: "Agent conversation" },
-    { slug: "bulk-actions", title: "Bulk actions" },
+    { slug: "bulk-actions", title: "Bulk actions", added: "2026-12-21" },
     { slug: "cards", title: "Cards" },
     { slug: "common-actions", title: "Common actions" },
     { slug: "dialogs", title: "Dialogs" },
     { slug: "disabled-states", title: "Disabled states" },
     { slug: "disclosures", title: "Disclosures" },
-    { slug: "drag-and-drop", title: "Drag and drop" },
+    { slug: "drag-and-drop", title: "Drag and drop", added: "2026-12-21" },
     { slug: "email-message", title: "Email message" },
     { slug: "empty-states", title: "Empty states" },
     { slug: "filtering", title: "Filtering" },
@@ -118,7 +126,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "loading", title: "Loading" },
     { slug: "login", title: "Login" },
     { slug: "mic-selector", title: "Mic selector" },
-    { slug: "new-tab", title: "New tab" },
+    { slug: "new-tab", title: "New tab", added: "2026-12-21" },
     { slug: "notifications", title: "Notifications" },
     { slug: "overflow-content", title: "Overflow content" },
     { slug: "read-only-states", title: "Read-only states" },
@@ -144,7 +152,7 @@ export const manifest: Record<Section, NavEntry[]> = {
     { slug: "touch", title: "Touch adapts by itself" },
     { slug: "the-name", title: "The name is Vita" },
     { slug: "components-and-patterns", title: "Components and patterns" },
-    { slug: "document-tabs", title: "Tabs and document tabs" },
+    { slug: "document-tabs", title: "Tabs and document tabs", added: "2026-12-21" },
     { slug: "release-stages", title: "Release stages" },
     { slug: "the-slogan", title: "The slogan" },
     { slug: "agent-debriefs", title: "Agents debrief" },
