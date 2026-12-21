@@ -75,6 +75,64 @@ describe("Liquid: a button becomes the overlay it opens", () => {
   })
 })
 
+describe("Liquid: a menu over its own button", () => {
+  it("opens on a quick click and stays open: the release that ends the press picks nothing, a later click does", async () => {
+    const picked = vi.fn()
+    render(
+      <Popover>
+        <PopoverTrigger>Display</PopoverTrigger>
+        <PopoverContent aria-label="Display">
+          <Menu>
+            <MenuTrigger>Order by</MenuTrigger>
+            <MenuContent>
+              <MenuItem onSelect={() => picked("updated")}>Last updated</MenuItem>
+              <MenuItem onSelect={() => picked("created")}>Created</MenuItem>
+            </MenuContent>
+          </Menu>
+        </PopoverContent>
+      </Popover>,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Display" }))
+    const order = await screen.findByRole("button", { name: "Order by" })
+    // A real click: the menu opens on the press and covers the button, so the release lands on its first item.
+    fireEvent.pointerDown(order, { button: 0, pointerType: "mouse" })
+    const first = await screen.findByRole("menuitem", { name: "Last updated" })
+    fireEvent.pointerUp(first, { button: 0, pointerType: "mouse" })
+    fireEvent.click(first)
+    expect(picked).not.toHaveBeenCalled()
+    expect(screen.queryByRole("menu")).not.toBeNull()
+    // The next click is the person's choice.
+    const created = screen.getByRole("menuitem", { name: "Created" })
+    fireEvent.pointerDown(created, { button: 0, pointerType: "mouse" })
+    fireEvent.pointerUp(created, { button: 0, pointerType: "mouse" })
+    fireEvent.click(created)
+    expect(picked).toHaveBeenCalledWith("created")
+  })
+
+  it("lets the morph read as one surface: the button's label fades first, the overlay's content shows after", async () => {
+    render(
+      <Popover>
+        <PopoverTrigger>Share</PopoverTrigger>
+        <PopoverContent aria-label="Share">
+          <p>Who can see it</p>
+        </PopoverContent>
+      </Popover>,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Share" }))
+    await screen.findByRole("dialog", { name: "Share" })
+    await waitFor(() => expect(played.some((frames) => frames.some((f) => f.clipPath))).toBe(true))
+    const fades = played.filter((frames) => frames.every((f) => "opacity" in f))
+    const goneAt = (frames: Keyframe[]) => frames.find((f) => f.opacity === 0)?.offset ?? 1
+    const shownFrom = (frames: Keyframe[]) => frames.filter((f) => f.opacity === 0).at(-1)?.offset ?? 0
+    const outs = fades.filter((frames) => frames[0].opacity === 1)
+    const ins = fades.filter((frames) => frames[0].opacity === 0)
+    expect(outs.length).toBeGreaterThanOrEqual(2)
+    expect(ins.length).toBeGreaterThanOrEqual(1)
+    // Everything of the button is on its way out before any of the overlay's own content starts to show.
+    expect(Math.min(...ins.map(shownFrom))).toBeGreaterThanOrEqual(Math.min(...outs.map(goneAt)))
+  })
+})
+
 describe("Liquid: a modal opened from a button's own click", () => {
   it("grows from the button just pressed, though no Trigger names it", async () => {
     const { useState } = await import("react")

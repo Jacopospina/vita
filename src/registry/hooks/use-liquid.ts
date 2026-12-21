@@ -1,5 +1,5 @@
 import * as React from "react"
-import { EASE_PRODUCTIVE, motionMs } from "@/registry/lib/utils"
+import { motionMs } from "@/registry/lib/utils"
 
 /**
  * useLiquid, an overlay that a button opens grows out of that button and flows back into it when it closes: one
@@ -25,7 +25,15 @@ export function useLiquid<T extends HTMLElement>(enabled = true): React.RefCallb
 /** How far past its edges the open overlay's clip reaches, so its shadow is never cut. */
 const SHADOW_ROOM = 64
 /** The share of the morph that shapes the surface; the rest lets its shadow out, so the corners never balloon. */
-const SHAPED = 0.85
+const SHAPED = 0.8
+/**
+ * One surface, never two: the button's label goes first, its fill turns into the overlay's, and the overlay's own
+ * content shows only once the shape is mostly there (fractions of the morph). Closing plays the same, mirrored.
+ */
+const LABEL_GONE = 0.3
+const FILL_GONE = 0.6
+const CONTENT_FROM = 0.3
+const CONTENT_SHOWN = 0.8
 
 function liquefy(content: HTMLElement): (() => void) | undefined {
   const wrapper = content.parentElement?.hasAttribute("data-radix-popper-content-wrapper") ? content.parentElement : null
@@ -36,9 +44,13 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
   content.dataset.liquid = wrapper ? "cover" : ""
   // Unseen until it is placed and starts from the button, so no frame shows it anywhere else.
   content.style.opacity = "0"
+  // A menu opens on the press, and it covers its button: the release that ends the same press lands on its first item.
+  // That release (and its click) belongs to the button, so it never picks anything.
+  const releaseGuard = wrapper ? guardRelease(content, button) : undefined
 
   let running: Animation[] = []
   let face: HTMLElement | null = null
+  const ownParts = () => [...content.children].filter((el): el is HTMLElement => el instanceof HTMLElement && !el.hasAttribute("data-liquid-face"))
   let shown = false
   let closing = false
   let restoreButton: (() => void) | null = null
@@ -57,16 +69,24 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     content.style.opacity = ""
     restoreButton ??= hide(button)
     const shape = shapes(content, button)
-    const duration = motionMs(240)
+    // A covering overlay changes shape in place; a Modal also travels to the centre, so it takes a modal's time.
+    const duration = motionMs(wrapper ? 240 : 400)
     if (!duration || !shape) {
       running = [content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs(), easing: "linear" })]
       return
     }
     face = faceOf(button, shape)
     content.append(face)
+    const label = face.firstElementChild as HTMLElement
+    // Standard easing: it starts and lands gently, so the surface never jumps from the button's size to the overlay's.
+    const ease = token("--vita-ease-productive", "cubic-bezier(0.2, 0, 0.38, 0.9)")
     running = [
-      content.animate([shape.asButton, { ...shape.asOverlay, offset: SHAPED }, shape.withShadow], { duration, easing: token("--vita-ease-expressive-enter", "cubic-bezier(0.16, 1, 0.3, 1)") }),
-      face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * 0.45, easing: "linear", fill: "forwards" }),
+      content.animate([shape.asButton, { ...shape.asOverlay, offset: SHAPED }, shape.withShadow], { duration, easing: ease }),
+      face.animate([{ opacity: 1 }, { opacity: 0, offset: FILL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
+      label.animate([{ opacity: 1 }, { opacity: 0, offset: LABEL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
+      ...ownParts().map((part) =>
+        part.animate([{ opacity: 0 }, { opacity: 0, offset: CONTENT_FROM }, { opacity: 1, offset: CONTENT_SHOWN }, { opacity: 1 }], { duration, easing: "linear" }),
+      ),
     ]
     void running[0].finished.then(() => {
       face?.remove()
@@ -93,9 +113,14 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     face = faceOf(button, shape)
     face.style.opacity = "0"
     content.append(face)
+    const label = face.firstElementChild as HTMLElement
+    const ease = token("--vita-ease-productive", "cubic-bezier(0.2, 0, 0.38, 0.9)")
+    // The morph run backwards: the content goes first, the fill comes back as the shape closes, the label lands last.
     running = [
-      content.animate([shape.withShadow, { ...shape.asOverlay, offset: 1 - SHAPED }, shape.asButton], { duration, easing: token("--vita-ease-productive-exit", EASE_PRODUCTIVE), fill: "forwards" }),
-      face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.6, delay: duration * 0.4, easing: "linear", fill: "forwards" }),
+      ...ownParts().map((part) => part.animate([{ opacity: 1 }, { opacity: 0, offset: 1 - CONTENT_SHOWN }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" })),
+      content.animate([shape.withShadow, { ...shape.asOverlay, offset: 1 - SHAPED }, shape.asButton], { duration, easing: ease, fill: "forwards" }),
+      face.animate([{ opacity: 0 }, { opacity: 0, offset: 1 - FILL_GONE }, { opacity: 1 }], { duration, easing: "linear", fill: "forwards" }),
+      label.animate([{ opacity: 0 }, { opacity: 0, offset: 1 - LABEL_GONE }, { opacity: 1 }], { duration, easing: "linear", fill: "forwards" }),
     ]
   }
 
@@ -111,9 +136,48 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
 
   return () => {
     observer.disconnect()
+    releaseGuard?.()
     stop()
     restoreButton?.()
   }
+}
+
+/** A press held longer than this and released on an item picks it (press, drag, release). */
+const PRESS_HELD = 400
+/** The last press, so a menu that opened on it knows the release that follows is the same gesture. */
+let lastPress: { target: EventTarget | null; at: number } | null = null
+if (typeof document !== "undefined") {
+  document.addEventListener("pointerdown", (event) => (lastPress = { target: event.target, at: performance.now() }), true)
+}
+
+/**
+ * When the overlay opened on a press of its button (a menu opens on pointerdown) and now covers it, the release of
+ * that press must not reach the item under it. Stops that one release and its click, before anything else hears them.
+ */
+function guardRelease(content: HTMLElement, button: HTMLElement): (() => void) | undefined {
+  const target = lastPress?.target
+  if (!lastPress || performance.now() - lastPress.at > PRESS_OPENS_WITHIN || !(target instanceof Node) || !button.contains(target)) return undefined
+  const swallow = (event: Event) => {
+    if (!(event.target instanceof Node) || !content.contains(event.target)) return
+    event.stopImmediatePropagation()
+    event.preventDefault()
+  }
+  const done = () => {
+    window.removeEventListener("pointerup", swallowRelease, true)
+    window.removeEventListener("click", swallow, true)
+    window.removeEventListener("pointerdown", done, true)
+  }
+  const swallowRelease = (event: Event) => {
+    // A long press dragged onto an item and released there is a choice; only the quick click is the button's.
+    if (lastPress && performance.now() - lastPress.at < PRESS_HELD) swallow(event)
+    window.removeEventListener("pointerup", swallowRelease, true)
+    // Its click, if any, follows in the same task.
+    setTimeout(done, 0)
+  }
+  window.addEventListener("pointerup", swallowRelease, true)
+  window.addEventListener("click", swallow, true)
+  window.addEventListener("pointerdown", done, true)
+  return done
 }
 
 /**

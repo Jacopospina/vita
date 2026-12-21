@@ -50,12 +50,13 @@ avoid_when:
 4. **Built in.** `PopoverContent`, `MenuContent` and `ModalContent` do it whenever their Trigger opened them (`useLiquid`). A modal opened from a button's own click handler grows from that button too, Trigger or not. Opened any other way (a shortcut, a timer, a right-click) there's no button to flow from, and they play their own enter and exit.
 5. **Fields keep their place.** A field that opens a list (Select, Dropdown, Combobox, Date picker) stays on screen, because it's where people read and type the value; its list grows from it instead.
 6. **Same rule, bigger scale.** Variants of one component already morph (*Nothing snaps*, 2); a component and its overlay are variants of one thing too.
-7. **Off only with a designer's approval.** `liquid={false}` fails the audit (`liquid-off`) unless a `vita-allow` line gives the reason.
+7. **A click is one gesture.** A menu opens on the press and covers its button, so the release of that same click lands on an item: it picks nothing. A press held on the button, dragged onto an item and released there does pick it.
+8. **Off only with a designer's approval.** `liquid={false}` fails the audit (`liquid-off`) unless a `vita-allow` line gives the reason.
 
 | Phase | Duration and easing | What moves |
 |---|---|---|
-| Flow out | `duration-moderate-02`, `ease-expressive-enter` | The surface takes its shape in the first 85% and lets its shadow out in the rest; the button's face fades over the first 45% |
-| Flow back | `duration-moderate-01`, `ease-productive-exit` | The same in reverse, faster: the button's face returns in the last 60% |
+| Flow out | `duration-moderate-02` (a modal, which travels: `duration-slow-01`), `ease-productive` | The surface takes its shape in the first 80% and lets its shadow out in the rest. The button's label fades over the first 30% and its fill over the first 60%; the overlay's own content fades in from 30% to 80%. Never both at full strength at once |
+| Flow back | `duration-moderate-01`, `ease-productive` | The same, mirrored: the content goes first, the fill returns as the shape closes, the label lands last |
 | Reduced motion | `duration-fast-02` fade | Nothing changes shape: the overlay fades in over the button's place and out again |
 
 The surface is never resized while it flows: it's laid out at its final size from its first frame and revealed from the button's shape (a clip), so nothing inside it reflows.
