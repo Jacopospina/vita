@@ -1,13 +1,16 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
+import { useLiquid } from "@/registry/hooks/use-liquid"
 import { Information } from "@/registry/icons"
-import { cn } from "@/registry/lib/utils"
+import { cn, composeRefs } from "@/registry/lib/utils"
 import { ActionBar } from "@/registry/ui/button"
 import { Icon } from "@/registry/ui/icon"
 
 /**
  * Popover, non-modal floating layer anchored to a trigger, opened by CLICK.
  * Holds rich or interactive content (a short form, filters, details). If it needs >1 decision or blocks the page, use Modal.
+ * Liquid: opened by its PopoverTrigger, it grows out of that button over the button's place and flows back into it
+ * (`useLiquid`); `liquid={false}` only with a designer's approval (the audit's `liquid-off`).
  */
 export const Popover = PopoverPrimitive.Root
 export const PopoverTrigger = PopoverPrimitive.Trigger
@@ -19,14 +22,20 @@ export function PopoverContent({
   align = "start",
   sideOffset = 6,
   caret = false,
+  liquid = true,
+  ref,
+  style,
   children,
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Content> & { caret?: boolean }) {
+}: React.ComponentProps<typeof PopoverPrimitive.Content> & { caret?: boolean; liquid?: boolean }) {
+  const liquefy = useLiquid<HTMLDivElement>(liquid)
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
+        ref={composeRefs(ref, liquefy)}
         align={align}
         sideOffset={sideOffset}
+        style={{ "--vita-liquid-gap": `${sideOffset}px`, ...style } as React.CSSProperties}
         collisionPadding={8}
         className={cn(
           "z-50 w-72 overflow-hidden scope-lg/3 glass glass-3 p-3 text-foreground outline-none",
@@ -36,7 +45,8 @@ export function PopoverContent({
         {...props}
       >
         {children}
-        {caret && <PopoverPrimitive.Arrow className="fill-raised" width={12} height={6} />}
+        {/* A caret points at a trigger that stays; a liquid popover is its trigger, so it has none. */}
+        {caret && !liquid && <PopoverPrimitive.Arrow className="fill-raised" width={12} height={6} />}
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )

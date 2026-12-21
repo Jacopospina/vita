@@ -1,0 +1,229 @@
+import * as React from "react"
+import { EASE_PRODUCTIVE, motionMs } from "@/registry/lib/utils"
+
+/**
+ * useLiquid, an overlay that a button opens grows out of that button and flows back into it when it closes: one
+ * surface changing shape like water, never a button and an overlay side by side.
+ *
+ * Give the overlay's content element its ref. Radix names the overlay on the button that opens it (`aria-controls`),
+ * so every Popover, Menu and Modal opened by its Trigger finds its button. Opened any other way (a shortcut, state, a
+ * field it anchors to) it has no button to grow from, and it plays its own enter and exit instead.
+ *
+ *   in:  the surface starts as the button (its place, size, corners and colour, its label on top) and widens into the
+ *        overlay while the button's face fades out. The button itself hides: the overlay is the button now.
+ *   out: the overlay flows back into the button's shape and the face fades back in; the button returns as it goes.
+ *
+ * A Popover or Menu covers its button (`data-liquid="cover"`): the button's place is the overlay's first place, so
+ * nothing is left behind. A Modal travels from the button to the centre of the screen.
+ * Under reduced motion nothing moves or changes shape: the overlay fades in over the button's place and out again.
+ */
+export function useLiquid<T extends HTMLElement>(enabled = true): React.RefCallback<T> {
+  return React.useCallback((content: T | null) => (enabled && content ? liquefy(content) : undefined), [enabled])
+}
+
+/** How far past its edges the open overlay's clip reaches, so its shadow is never cut. */
+const SHADOW_ROOM = 64
+/** The share of the morph that shapes the surface; the rest lets its shadow out, so the corners never balloon. */
+const SHAPED = 0.85
+
+function liquefy(content: HTMLElement): (() => void) | undefined {
+  const button = buttonOf(content)
+  if (!button || typeof content.animate !== "function" || !onScreen(button)) return undefined
+  const wrapper = content.parentElement?.hasAttribute("data-radix-popper-content-wrapper") ? content.parentElement : null
+  content.dataset.liquid = wrapper ? "cover" : ""
+  // Unseen until it is placed and starts from the button, so no frame shows it anywhere else.
+  content.style.opacity = "0"
+
+  let running: Animation[] = []
+  let face: HTMLElement | null = null
+  let shown = false
+  let closing = false
+  let restoreButton: (() => void) | null = null
+  const stop = () => {
+    running.forEach((a) => a.cancel())
+    running = []
+    face?.remove()
+    face = null
+  }
+  const placed = () => !wrapper || !wrapper.style.transform.includes("-200%")
+
+  const open = () => {
+    stop()
+    shown = true
+    closing = false
+    content.style.opacity = ""
+    restoreButton ??= hide(button)
+    const shape = shapes(content, button)
+    const duration = motionMs(240)
+    if (!duration || !shape) {
+      running = [content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs(), easing: "linear" })]
+      return
+    }
+    face = faceOf(button, shape)
+    content.append(face)
+    running = [
+      content.animate([shape.asButton, { ...shape.asOverlay, offset: SHAPED }, shape.withShadow], { duration, easing: token("--vita-ease-expressive-enter", "cubic-bezier(0.16, 1, 0.3, 1)") }),
+      face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * 0.45, easing: "linear", fill: "forwards" }),
+    ]
+    void running[0].finished.then(() => {
+      face?.remove()
+      face = null
+    }, () => undefined)
+  }
+
+  const close = () => {
+    stop()
+    closing = true
+    // A Modal whose action succeeded sends itself away (`data-exit="send"`); everything else flows back.
+    const sent = content.dataset.exit === "send"
+    const shape = !sent && button.isConnected && onScreen(button) ? shapes(content, button) : null
+    const duration = motionMs(150)
+    if (sent) {
+      restoreButton?.()
+      restoreButton = null
+      return
+    }
+    if (!duration || !shape) {
+      running = [content.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs(), easing: "linear", fill: "forwards" })]
+      return
+    }
+    face = faceOf(button, shape)
+    face.style.opacity = "0"
+    content.append(face)
+    running = [
+      content.animate([shape.withShadow, { ...shape.asOverlay, offset: 1 - SHAPED }, shape.asButton], { duration, easing: token("--vita-ease-productive-exit", EASE_PRODUCTIVE), fill: "forwards" }),
+      face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.6, delay: duration * 0.4, easing: "linear", fill: "forwards" }),
+    ]
+  }
+
+  const settle = () => {
+    if (!shown && placed()) open()
+    else if (shown && !closing && content.dataset.state === "closed") close()
+    else if (closing && content.dataset.state === "open") open()
+  }
+  const observer = new MutationObserver(settle)
+  if (wrapper) observer.observe(wrapper, { attributes: true, attributeFilter: ["style"] })
+  observer.observe(content, { attributes: true, attributeFilter: ["data-state", "data-exit"] })
+  settle()
+
+  return () => {
+    observer.disconnect()
+    stop()
+    restoreButton?.()
+  }
+}
+
+/** The button that opened this overlay: Radix gives it `aria-controls` with the overlay's id. */
+function buttonOf(content: HTMLElement): HTMLElement | null {
+  if (!content.id) return null
+  return document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(content.id)}"]`)
+}
+
+function onScreen(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect()
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth
+}
+
+/** The button stays in its place but unseen while it is the overlay; focus still returns to it when it closes. */
+function hide(button: HTMLElement): () => void {
+  const { opacity, transition } = button.style
+  button.style.transition = "none"
+  button.style.opacity = "0"
+  return () => {
+    // Back at once, then its own transitions again: the overlay's last frame already wore the button's face.
+    button.style.opacity = opacity
+    void button.offsetWidth
+    requestAnimationFrame(() => {
+      button.style.transition = transition
+    })
+  }
+}
+
+interface Shape {
+  asButton: Keyframe
+  /** The overlay's own outline: the corners settle into its radius before its shadow is let out. */
+  asOverlay: Keyframe
+  withShadow: Keyframe
+  /** Where the button sits inside the overlay at the start, in the overlay's own coordinates. */
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+/**
+ * The overlay drawn as its button and as itself. When the button lies inside the overlay's box (a Popover or Menu
+ * covering it), the clip opens from the button's own place; when it lies outside (a Modal), the overlay also travels
+ * from the button to where it belongs.
+ */
+function shapes(content: HTMLElement, button: HTMLElement): Shape | null {
+  const b = button.getBoundingClientRect()
+  const c = content.getBoundingClientRect()
+  if (!c.width || !c.height) return null
+  const dx = b.left < c.left ? b.left - c.left : b.right > c.right ? b.right - c.right : 0
+  const dy = b.top < c.top ? b.top - c.top : b.bottom > c.bottom ? b.bottom - c.bottom : 0
+  const x = b.left - c.left - dx
+  const y = b.top - c.top - dy
+  const buttonCorner = getComputedStyle(button).borderTopLeftRadius || "0px"
+  const overlayCorner = getComputedStyle(content).borderTopLeftRadius || "0px"
+  return {
+    asButton: {
+      transform: `translate(${dx}px, ${dy}px)`,
+      clipPath: `inset(${y}px ${c.width - x - b.width}px ${c.height - y - b.height}px ${x}px round ${buttonCorner})`,
+    },
+    asOverlay: { transform: "translate(0px, 0px)", clipPath: `inset(0px round ${overlayCorner})` },
+    withShadow: { transform: "translate(0px, 0px)", clipPath: `inset(-${SHADOW_ROOM}px round calc(${overlayCorner} + ${SHADOW_ROOM}px))` },
+    x,
+    y,
+    width: b.width,
+    height: b.height,
+  }
+}
+
+/** The button's look laid over the overlay: its fill across the surface, its label where the button was. */
+function faceOf(button: HTMLElement, shape: Shape): HTMLElement {
+  const look = getComputedStyle(button)
+  const face = document.createElement("div")
+  face.setAttribute("aria-hidden", "true")
+  face.dataset.liquidFace = ""
+  Object.assign(face.style, {
+    position: "absolute",
+    inset: "0",
+    zIndex: "1",
+    pointerEvents: "none",
+    backgroundColor: look.backgroundColor,
+    backgroundImage: look.backgroundImage,
+  })
+  const label = button.cloneNode(true) as HTMLElement
+  label.removeAttribute("id")
+  label.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"))
+  label.setAttribute("inert", "")
+  Object.assign(label.style, {
+    position: "absolute",
+    left: `${shape.x}px`,
+    top: `${shape.y}px`,
+    width: `${shape.width}px`,
+    height: `${shape.height}px`,
+    margin: "0",
+    opacity: "1",
+    transform: "none",
+    translate: "none",
+    transition: "none",
+    animation: "none",
+    boxShadow: "none",
+    backgroundColor: "transparent",
+    backgroundImage: "none",
+    color: look.color,
+  })
+  face.append(label)
+  return face
+}
+
+/** Under reduced motion the overlay still fades (colour and opacity stay); with motion switched off it just appears. */
+function fadeMs(): number {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 110 : 0
+}
+
+function token(name: string, fallback: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+}

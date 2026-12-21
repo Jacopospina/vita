@@ -1,6 +1,6 @@
 ---
 title: Motion
-summary: Choreography is everything. Nothing snaps, every change transitions, variants morph like liquid, numbers roll and text reveals.
+summary: Choreography is everything. Nothing snaps, every change transitions, variants morph like liquid, a button flows into the overlay it opens, numbers roll and text reveals.
 status: stable
 use_when:
   - Always, motion is on by default for every property change
@@ -39,6 +39,26 @@ avoid_when:
 4. **Lists re-flow.** Re-sorting a table glides each row to its new place (View Transitions via `morph()`).
 5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in from blur, 70ms apart (`usePageTransition`, below).
 6. **Everything enters and leaves.** Components mount with an entrance (rise, scale or slide) and play an exit before they disappear, dismissed notifications, removed tags, deleted files.
+
+## Liquid
+
+> [!IMPORTANT] A component and the overlay it opens are one thing in two states. Between them it flows like water: it changes shape, it never swaps.
+
+1. **A button becomes what it opens.** Clicking a button that opens a popover, a menu or a modal turns the button into that overlay. Its surface widens out of the button's place, size, corners and colour, the button's label fades as the overlay's content shows, and the button is gone while the overlay is open. Only one of them is ever on screen.
+2. **It flows back.** Closing (Escape, a click outside, ×, choosing an item) pours the overlay back into the button's shape and colour, and the button is there again as it lands.
+3. **The button's place is the overlay's first place.** A popover or menu covers its button instead of opening beside it, so nothing is left behind. A modal travels from the button to the centre of the screen while it grows. A modal whose action succeeded still flies up and away (*Modal → Exit choreography*): the work went somewhere, so it doesn't come back.
+4. **Built in.** `PopoverContent`, `MenuContent` and `ModalContent` do it whenever their Trigger opened them (`useLiquid`). Opened any other way (a shortcut, state, a right-click) there's no button to flow from, and they play their own enter and exit.
+5. **Fields keep their place.** A field that opens a list (Select, Dropdown, Combobox, Date picker) stays on screen, because it's where people read and type the value; its list grows from it instead.
+6. **Same rule, bigger scale.** Variants of one component already morph (*Nothing snaps*, 2); a component and its overlay are variants of one thing too.
+7. **Off only with a designer's approval.** `liquid={false}` fails the audit (`liquid-off`) unless a `vita-allow` line gives the reason.
+
+| Phase | Duration and easing | What moves |
+|---|---|---|
+| Flow out | `duration-moderate-02`, `ease-expressive-enter` | The surface takes its shape in the first 85% and lets its shadow out in the rest; the button's face fades over the first 45% |
+| Flow back | `duration-moderate-01`, `ease-productive-exit` | The same in reverse, faster: the button's face returns in the last 60% |
+| Reduced motion | `duration-fast-02` fade | Nothing changes shape: the overlay fades in over the button's place and out again |
+
+The surface is never resized while it flows: it's laid out at its final size from its first frame and revealed from the button's shape (a clip), so nothing inside it reflows.
 
 ## Text choreography
 
@@ -86,8 +106,8 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 | Field message | `animate-drop-in` |
 
 - **Gravity layer.** `vita-gravity` animates the independent `translate` property, so it stacks on any enter that moves with `transform`. Don't use it on elements positioned with `translate` utilities; build the fall into their keyframes instead.
-- **Nothing travels on arrival.** A surface appears where it belongs, on its first frame; it never glides in from a corner or from where it was measured. Floating positions never animate, and size changes glide only once it's on screen.
-- **What you open shows at once.** Dropdown lists, menus and popovers are visible on the first frame and only settle into place; they never fade in from transparent.
+- **Nothing travels on arrival.** A surface appears where it belongs, on its first frame; it never glides in from a corner or from where it was measured. Floating positions never animate, and size changes glide only once it's on screen. The one journey is *Liquid*'s: an overlay that a button opened starts as that button.
+- **What you open shows at once.** Dropdown lists, menus and popovers are visible on the first frame and only settle into place; they never fade in from transparent. Opened by a button, their first frame is the button itself (*Liquid*).
 - **Productive UI never bounces.** Dialogs, menus, tooltips, popovers, reflow and page transitions stay straight.
 
 ## Durations
@@ -112,7 +132,7 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 
 1. **Exit faster than enter.**
 2. **Distance sets duration.**
-3. **Origin matters.** Popovers grow from their trigger; panels slide from their edge.
+3. **Origin matters.** Popovers, menus and modals grow out of the button that opened them (*Liquid*); field lists grow from their field; panels slide from their edge.
 4. **Stagger, don't swarm.** 35ms between digits or words, at most 6 items in a group.
 
 ### Page transition
@@ -139,11 +159,14 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 
 ```tsx
 import { morph } from "@/components/vita/hooks/use-morph"
+import { useLiquid } from "@/components/vita/hooks/use-liquid"
 import { usePageTransition } from "@/components/vita/hooks/use-page-transition"
 import { AnimatedNumber, AnimatedText } from "@/components/vita/animated"
 import { Pending, SkeletonText } from "@/components/vita/loading"
 
 morph(() => setSort(next))            // rows with view-transition-name glide
+<PopoverContent>…</PopoverContent>    // opened by its PopoverTrigger, the button flows into it (built in)
+const liquefy = useLiquid()           // your own Radix-built overlay: ref={liquefy} on its content
 <AnimatedNumber value={runs} />       // 1,284 → 1,302 rolls
 <AnimatedText>{status}</AnimatedText> // "Deploying" → "Live" reveals
 const [shown, leaving] = usePageTransition(path) // the old page leaves, then the new one enters

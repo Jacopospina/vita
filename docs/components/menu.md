@@ -30,5 +30,5 @@ Trigger → content (surface `raised`, `shadow-floating`) → items (icon? · la
 
 ## Behavior
 
-- Opens with `animate-enter-scale` from the trigger's origin (`duration-moderate-01`) and closes faster.
+- **Liquid** (*Motion → Liquid*): opened by its MenuTrigger, the button flows into the menu over the button's place, and the menu flows back into it when it closes. Opened any other way (a right-click, a shortcut), it scales in from its origin and closes faster.
 - Full keyboard support: arrows, typeahead, Enter, Escape, and Right/Left for sub-menus.
