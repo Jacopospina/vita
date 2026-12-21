@@ -5,7 +5,7 @@
  */
 
 /* Tactical: olive neutrals, red primary (#FE5344), mono uppercase, Inter headings.
-   Sharp, dense, fast — a military-grade control surface. Metro full-bleed spacing. */
+   Sharp, dense, fast: a military-grade control surface. Metro full-bleed spacing. */
 [data-vita-preset="square"] {
   --vita-brand-hue: 29;
   --vita-brand-chroma: 0.21;
@@ -38,7 +38,7 @@
 }
 
 /* Signal: neutral greys, lime-green primary, IBM Plex Sans throughout.
-   Clean, precise, industrial — a signals-intelligence readout. */
+   Clean, precise, industrial: a signals-intelligence readout. */
 [data-vita-preset="soft"] {
   --vita-brand-hue: 131;
   --vita-brand-chroma: 0.24;
@@ -62,7 +62,7 @@
 }
 
 /* Rams: Braun orange (#FF611A), warm neutrals, Inter throughout.
-   Generous, clean, functional — Dieter Rams' ten principles made digital. */
+   Generous, clean, functional: Dieter Rams' ten principles made digital. */
 [data-vita-preset="mono"] {
   --vita-brand-hue: 40;
   --vita-brand-chroma: 0.21;

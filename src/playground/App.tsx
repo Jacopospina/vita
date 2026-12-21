@@ -11,7 +11,8 @@ import { VitaMark } from "@/brand/vita-mark"
 import { Toaster } from "@/registry/ui/notification"
 import { Counter } from "@/registry/ui/counter"
 import { Search } from "@/registry/ui/search"
-import { manifest, sectionIcons, sectionTitles, type Section } from "./manifest"
+import { Tag } from "@/registry/ui/tag"
+import { isNew, manifest, sectionIcons, sectionTitles, type Section } from "./manifest"
 import { isPublished, parts, pending } from "./setup"
 import { listed } from "./installed"
 import { globalNav, navHref, searchPages, HOME_URL, MAKE_URL } from "./nav"
@@ -55,7 +56,8 @@ const navSections: SideNavigationSection[] = [
       items: [
         // Identity opens with About Vita, the overview of everything.
         ...(s === "identity" ? [{ id: "guidelines", label: "About Vita", href: "#/guidelines" }] : []),
-        ...listed(s).map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}` })),
+        // A page added in the last month says so at the row's end: Tag's brand tone, a highlighted category.
+        ...listed(s).map((e) => ({ id: `${s}/${e.slug}`, label: e.title, href: `#/${s}/${e.slug}`, badge: isNew(e) ? <Tag tone="brand" size="sm">New</Tag> : undefined })),
       ],
     })),
   },

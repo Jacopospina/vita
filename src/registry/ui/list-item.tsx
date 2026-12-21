@@ -64,10 +64,13 @@ export function ListItem({ icon, tone = "neutral", media, title, subtitle, value
     "before:absolute before:right-2.5 before:left-1.5 before:top-0 before:h-px before:bg-divider before:duration-fast-02 group-first/item:before:opacity-0",
     navigable && "duration-fast-02 hover:bg-hover hover:before:opacity-0 active:bg-active focus-ring-inset",
     selected && "bg-selected text-selected-foreground before:opacity-0 hover:bg-selected active:bg-selected [--vita-ring:var(--vita-selected-foreground)]",
+    // Selected rows next to each other read as one selection: a run keeps its top corners on its first row and its
+    // bottom corners on its last, and rows inside it are square where they meet.
+    selected && "[li[data-selected]:has(+li[data-selected])>&]:rounded-b-none [li[data-selected]+li[data-selected]>&]:rounded-t-none",
     disabled && "pointer-events-none text-disabled-foreground",
   )
   return (
-    <li data-lead={icon || media ? "" : undefined} className={cn("group/item list-none", className)}>
+    <li data-lead={icon || media ? "" : undefined} data-selected={selected ? "" : undefined} className={cn("group/item list-none", className)}>
       {navigable && href ? (
         <a href={href} aria-current={selected || undefined} className={row}>{body}</a>
       ) : navigable ? (
