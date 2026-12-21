@@ -5,6 +5,7 @@ import { BulkActions, type BulkAction } from "@/registry/blocks/bulk-actions"
 import { useRowSelection } from "@/registry/hooks/use-row-selection"
 import { isMac } from "@/registry/hooks/use-shortcut"
 import { TooltipProvider } from "@/registry/ui/tooltip"
+import { ListGroup, ListItem } from "@/registry/ui/list-item"
 
 afterEach(cleanup)
 
@@ -130,5 +131,22 @@ describe("BulkActions", () => {
     render(bar({ actions: [{ id: "archive", label: "Archive", icon: Archive, onSelect }] }))
     fireEvent.click(screen.getByRole("button", { name: "Archive" }))
     expect(onSelect).toHaveBeenCalledOnce()
+  })
+})
+
+describe("Selected rows next to each other", () => {
+  it("mark themselves on the row's list item, so a run can square the corners where it meets", () => {
+    const { container } = render(
+      <ListGroup>
+        <ListItem title="One" selected />
+        <ListItem title="Two" selected />
+        <ListItem title="Three" />
+      </ListGroup>,
+    )
+    const items = [...container.querySelectorAll("li")]
+    expect(items.map((li) => li.hasAttribute("data-selected"))).toEqual([true, true, false])
+    const row = items[0].firstElementChild as HTMLElement
+    expect(row.className).toContain("[li[data-selected]:has(+li[data-selected])>&]:rounded-b-none")
+    expect(row.className).toContain("[li[data-selected]+li[data-selected]>&]:rounded-t-none")
   })
 })

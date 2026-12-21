@@ -437,7 +437,9 @@ export function DragSource({ resource, icon, disabled, className, children }: { 
  */
 export function DragChip({ icon, label, detail, className }: { icon?: IconType; label: string; detail?: string; className?: string }) {
   return (
-    <div className={cn("flex w-fit max-w-72 -rotate-2 items-center gap-2.5 squircle border border-border-subtle bg-raised py-2 pr-3 pl-2 text-foreground shadow-floating", className)}>
+    // Tilted, its text is placed by its exact outlines in greyscale: snapped to the pixel grid as if level, a tilted
+    // line's glyphs step unevenly. The browser already covers its edges exactly; a page cannot choose more samples.
+    <div className={cn("flex w-fit max-w-72 -rotate-2 items-center gap-2.5 squircle border border-border-subtle bg-raised py-2 pr-3 pl-2 text-foreground shadow-floating antialiased [text-rendering:geometricPrecision]", className)}>
       <IconPlaceholder icon={icon ?? Add} tone="brand" size="sm" />
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-footnote font-semibold">{label}</span>
