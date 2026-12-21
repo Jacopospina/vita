@@ -28,6 +28,7 @@ avoid_when:
 5. **Far right on buttons.** A button's icon always sits at its right edge, after the label.
 6. **Icon-only needs a label.** `IconButton` requires it and shows it as a tooltip.
 7. **Disclosure chevrons: down when closed, up when open.** A chevron that reveals content below always points down while closed and rotates up once open. Sideways chevrons mean "go to" or "open to the side" only.
+8. **A way back is one chevron.** A back row or link leads with a single ‹ (`ChevronLeft`), never a double one: ‹‹ reads as a jump to the very start. The audit fails `DoubleChevronLeft` and `DoubleChevronRight` (`double-chevron`).
 
 ## Common mapping
 
@@ -42,4 +43,7 @@ avoid_when:
 | Export | `Download` |
 | External link | `Launch` |
 | Close | `Close` |
+| Back | `ChevronLeft` |
+| Open in a side panel | `Maximize` |
+| Give a side panel back | `Minimize` |
 | Status | `CheckmarkFilled` · `WarningAltFilled` · `ErrorFilled` · `InformationFilled` |

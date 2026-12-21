@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from "vitest"
 import { render, cleanup, fireEvent, screen, within } from "@testing-library/react"
-import { Dashboard, Settings } from "@/registry/icons"
+import { Dashboard, Document } from "@/registry/icons"
 import { SideNavigation, type SideNavigationSection } from "@/registry/blocks/side-navigation"
 import { Counter } from "@/registry/ui/counter"
 import { Shell, Header, LeftPanel } from "@/registry/ui/ui-shell"
@@ -13,12 +13,12 @@ const sections: SideNavigationSection[] = [
     items: [
       { id: "dashboard", label: "Dashboard", href: "#dashboard", icon: Dashboard },
       {
-        id: "settings",
-        label: "Settings",
-        icon: Settings,
+        id: "knowledge",
+        label: "Knowledge",
+        icon: Document,
         items: [
-          { id: "general", label: "General", href: "#general" },
-          { id: "billing", label: "Billing", href: "#billing" },
+          { id: "sources", label: "Sources", href: "#sources" },
+          { id: "collections", label: "Collections", href: "#collections" },
         ],
       },
       { id: "help", label: "Help", items: [{ id: "docs", label: "Docs", href: "#docs" }] },
@@ -26,16 +26,16 @@ const sections: SideNavigationSection[] = [
   },
 ]
 
-const backRow = () => screen.getByRole("button", { name: "Settings, back to main menu" })
-const groupRow = () => screen.getByRole("link", { name: "Settings" })
+const backRow = () => screen.getByRole("button", { name: "Knowledge, back to main menu" })
+const groupRow = () => screen.getByRole("link", { name: "Knowledge" })
 const isShown = (el: HTMLElement) => el.closest("[inert]") === null
 
 describe("SideNavigation", () => {
   it("opens on the level that holds the current page", () => {
-    render(<SideNavigation sections={sections} current="billing" />)
+    render(<SideNavigation sections={sections} current="collections" />)
     expect(isShown(backRow())).toBe(true)
     expect(isShown(screen.getByRole("link", { name: "Dashboard" }))).toBe(false)
-    expect(screen.getByRole("link", { name: "Billing" }).getAttribute("aria-current")).toBe("page")
+    expect(screen.getByRole("link", { name: "Collections" }).getAttribute("aria-current")).toBe("page")
   })
 
   it("opens a group in place and moves focus there and back", () => {
@@ -51,7 +51,7 @@ describe("SideNavigation", () => {
   })
 
   it("never marks a group, even the one that holds the current page", () => {
-    render(<SideNavigation sections={sections} current="general" />)
+    render(<SideNavigation sections={sections} current="sources" />)
     fireEvent.click(backRow())
     expect(groupRow().getAttribute("aria-current")).toBeNull()
     expect(groupRow().className).not.toContain("bg-active")
@@ -60,18 +60,18 @@ describe("SideNavigation", () => {
   it("opens a group's first page with its level, and leaves modified clicks to the browser", () => {
     const onNavigate = vi.fn()
     render(<SideNavigation sections={sections} current="dashboard" onNavigate={onNavigate} />)
-    expect(groupRow().getAttribute("href")).toBe("#general")
+    expect(groupRow().getAttribute("href")).toBe("#sources")
     expect(fireEvent.click(groupRow(), { metaKey: true })).toBe(true)
     expect(onNavigate).not.toHaveBeenCalled()
     expect(isShown(backRow())).toBe(false)
     expect(fireEvent.click(groupRow())).toBe(false)
-    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: "general" }))
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: "sources" }))
     expect(isShown(backRow())).toBe(true)
   })
 
   it("only opens the level when the group's first page is already open", () => {
     const onNavigate = vi.fn()
-    render(<SideNavigation sections={sections} current="general" onNavigate={onNavigate} />)
+    render(<SideNavigation sections={sections} current="sources" onNavigate={onNavigate} />)
     fireEvent.click(backRow())
     expect(fireEvent.click(groupRow())).toBe(false)
     expect(onNavigate).not.toHaveBeenCalled()
@@ -89,12 +89,12 @@ describe("SideNavigation", () => {
         </Shell>
       </TooltipProvider>
     )
-    const { rerender } = render(app("general"))
+    const { rerender } = render(app("sources"))
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }))
     fireEvent.click(backRow())
     fireEvent.click(groupRow())
     expect(screen.getByRole("button", { name: "Close menu" })).toBeTruthy()
-    rerender(app("billing"))
+    rerender(app("collections"))
     fireEvent.click(backRow())
     fireEvent.click(groupRow())
     expect(screen.queryByRole("button", { name: "Close menu" })).toBeNull()
@@ -102,7 +102,7 @@ describe("SideNavigation", () => {
 
   it("follows the current page", () => {
     const { rerender } = render(<SideNavigation sections={sections} current="dashboard" />)
-    rerender(<SideNavigation sections={sections} current="general" />)
+    rerender(<SideNavigation sections={sections} current="sources" />)
     expect(isShown(backRow())).toBe(true)
   })
 

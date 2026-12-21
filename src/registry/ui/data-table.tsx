@@ -160,7 +160,7 @@ export function DataTable<T extends { id: string }>({
               // wraps to the next line, the search always first on its own line's left.
               <div
                 inert={selecting || undefined}
-                className={cn("flex flex-wrap items-center justify-end gap-2 motion-expressive [grid-area:bar] [&>[role=search]]:min-w-40 [&>[role=search]]:flex-1 [&>[role=search]]:basis-40", selecting ? "pointer-events-none scale-98 opacity-0 blur-xs" : "opacity-100")}
+                className={cn("flex flex-wrap items-center justify-end gap-2 motion-expressive [grid-area:bar] [&>[role=search]]:min-w-40 [&>[role=search]]:flex-1 [&>[role=search]]:basis-40", selecting ? "pointer-events-none scale-98 opacity-0" : "opacity-100")}
               >
                 {toolbar}
               </div>
@@ -168,7 +168,7 @@ export function DataTable<T extends { id: string }>({
             {batchActions && (
               <div
                 inert={!selecting || undefined}
-                className={cn("flex flex-wrap items-center gap-2 motion-expressive [grid-area:bar]", selecting ? "opacity-100" : "pointer-events-none scale-98 opacity-0 blur-xs")}
+                className={cn("flex flex-wrap items-center gap-2 motion-expressive [grid-area:bar]", selecting ? "opacity-100" : "pointer-events-none scale-98 opacity-0")}
               >
                 <span className="inline-flex items-baseline gap-1 pl-2 text-body" aria-live="polite">
                   <AnimatedNumber value={selected.length} /> <AnimatedText>{selected.length === 1 ? "item selected" : "items selected"}</AnimatedText>

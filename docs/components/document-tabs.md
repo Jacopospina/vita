@@ -11,15 +11,16 @@ avoid_when:
   - Moving between the product's areas (Inbox, Agents, Settings) → side navigation
   - One thing at a time, opened from a list → the list and its page, no tabs
   - Steps the user completes in order → ProgressIndicator
-related: [tabs, new-tab, side-navigation, status-indicators, icon-placeholder, menu]
+related: [tabs, new-tab, side-navigation, app-column, status-indicators, icon-placeholder, menu]
 ---
 
 > [!NOTE] Tabs switch views of one object; document tabs hold the set of things a person has open. See [Tabs and document tabs](#/decisions/document-tabs) for where the line sits.
 
 ## Anatomy
 
-- **Tab.** The app's icon in a small tile, the thing's title, a status glyph while it works, and × at the end.
-- **Front tab.** It takes the sheet's colour and grows down into it, with flared corners: one object, never a tab floating over a card.
+- **Tab.** The app's icon in a small tile, the thing's title, a status glyph while it works, and × at the end. Every tab is the same box, as tall as the front one, and the tabs touch.
+- **×.** A square as tall as the tab, flush with its end, its corners the tab's own; the title stops where it starts.
+- **Front tab.** It takes the sheet's colour and opens its bottom edge into it, with flared corners: one object, never a tab floating over a card.
 - **New tab.** + after the last tab (⌘T) opens a blank tab that holds the [New tab](#/patterns/new-tab) pattern.
 - **All open tabs.** When the row overflows, a count at the end opens the list of every tab, the front one checked.
 - **Actions.** Icon buttons at the strip's end, for the whole sheet (split the view, share).
@@ -33,6 +34,8 @@ related: [tabs, new-tab, side-navigation, status-indicators, icon-placeholder, m
 5. **Tabs shrink, then scroll.** Each tab is 208px and gives way down to 120px; past that the row scrolls sideways and the count appears.
 6. **Status in the tab, words to the reader.** A running or waiting thing shows its status glyph after the title; the word joins the tab's name for screen readers and its tooltip.
 7. **One strip per window owns the shortcuts.** Pass `shortcuts={false}` to any other.
+8. **One box in every state.** Coming forward, hovering or working changes a tab's fill, border and weight, never its size or place, so the strip never shifts under the pointer.
+9. **× fills its corner.** Its target is the tab's full height, so it is as easy to hit as the tab itself.
 
 ## Keyboard
 
@@ -49,16 +52,17 @@ related: [tabs, new-tab, side-navigation, status-indicators, icon-placeholder, m
 ## Motion
 
 - **A new tab grows from nothing** while its neighbours make room (240ms, `ease-productive`).
-- **A closed tab fades and closes its space,** gap included (`collapseOut`, 220ms), and its neighbour rises to the front at the same time.
-- **The front tab rises into the sheet.** Height, colour, border and the flares change together on the default transition.
+- **A closed tab fades and closes its space** (`collapseOut`, 220ms), and its neighbour rises to the front at the same time.
+- **The front tab joins the sheet.** Colour, border and the flares change together on the default transition; its box stays put, and its weight changes at once.
 - **Dragging is direct.** The held tab follows the pointer with no lag; the others slide aside on the spring, and on release it glides into its slot (`duration-fast-02`, `ease-spring`). A keyboard move glides every tab from where it was.
 - **The count fades and gives back its width** (`reveal-x`) as the row stops overflowing.
+- **Two tabs of one app share one column.** Switching between two tabs of the same app keeps the [App column](#/patterns/app-column) exactly as it stands: no fold, no grow, no rows arriving again. Only the selection slides to the new tab's row and the page changes.
 - **Reduced motion.** Nothing grows, shrinks or slides: tabs appear and leave, and colour still fades.
 
 ## States
 
 - **Tab.** Rest (muted title), hover (`bg-hover`, × shows), keyboard focus (inset ring, × shows), front (sheet colour, medium weight, × shows), held (lifted above the row, grabbing cursor), leaving (fading, its space closing).
-- **×.** Hidden at rest on quiet tabs; on hover `bg-hover`, pressed `bg-active`. Always shown under a finger.
+- **×.** A square as tall as the tab. Hidden at rest on quiet tabs; on hover `bg-hover`, pressed `bg-active`. Always shown under a finger.
 - **+ and the count.** The IconButton and Button states; the count's chevron turns up while its menu is open.
 
 ## Touch

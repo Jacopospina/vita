@@ -31,6 +31,7 @@ export const manifest: Record<Section, NavEntry[]> = {
   ],
   foundations: [
     { slug: "accessibility", title: "Accessibility" },
+    { slug: "app-icons", title: "App icons", added: "2026-12-21" },
     { slug: "color", title: "Color" },
     { slug: "content", title: "Content, personae & taxonomy" },
     { slug: "vita-for-ai", title: "Vita for AI" },
@@ -107,7 +108,10 @@ export const manifest: Record<Section, NavEntry[]> = {
   ],
   patterns: [
     { slug: "agent-conversation", title: "Agent conversation" },
+    { slug: "app-column", title: "App column", added: "2026-12-21" },
+    { slug: "app-loading", title: "App loading", added: "2026-12-21" },
     { slug: "bulk-actions", title: "Bulk actions", added: "2026-12-21" },
+    { slug: "card-deck", title: "Card deck", added: "2026-12-21" },
     { slug: "cards", title: "Cards" },
     { slug: "common-actions", title: "Common actions" },
     { slug: "dialogs", title: "Dialogs" },

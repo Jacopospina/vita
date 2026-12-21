@@ -37,7 +37,7 @@ avoid_when:
 2. **Variants morph.** Changing a button from secondary to primary, sm to lg, or light to dark transforms the same element; nothing is swapped.
 3. **Indicators slide.** The tab underline and the segmented-control pill travel between options.
 4. **Lists re-flow.** Re-sorting a table glides each row to its new place (View Transitions via `morph()`).
-5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in from blur, 70ms apart (`usePageTransition`, below).
+5. **Pages choreograph, never fade as a whole.** On navigation the page's major containers sink out in sequence (fast), then the new page's containers rise in, 70ms apart (`usePageTransition`, below).
 6. **Everything enters and leaves.** Components mount with an entrance (rise, scale or slide) and play an exit before they disappear, dismissed notifications, removed tags, deleted files.
 
 ## Liquid
@@ -52,6 +52,10 @@ avoid_when:
 6. **Same rule, bigger scale.** Variants of one component already morph (*Nothing snaps*, 2); a component and its overlay are variants of one thing too.
 7. **A click is one gesture.** A menu opens on the press and covers its button, so the release of that same click lands on an item: it picks nothing. A press held on the button, dragged onto an item and released there does pick it.
 8. **Off only with a designer's approval.** `liquid={false}` fails the audit (`liquid-off`) unless a `vita-allow` line gives the reason.
+9. **Between places, one material.** A morph between places of one surface (a launcher, a card, a side panel) keeps one material in all of them. The travelling box carries the fill, frost, rim, corner and shadow through the change, and each element's own surface steps aside in both pictures, so the glass never fades or doubles.
+10. **Contents hand over at once.** Inside the box, the old contents give way to the new with no blur (text never blurs) and no empty box between. A part both places share, such as an agent's mark, is pinned so it never jumps.
+11. **Shrinking never overshoots.** Flowing into a smaller control eases out, so the box never dips under the control's own height, and the control's picture slides home with the box instead of snapping at the end.
+12. **Name it only while it moves.** A `view-transition-name` makes an element a backdrop root, so glass inside it loses its frost. Name elements only for the transition and take the names off after.
 
 | Phase | Duration and easing | What moves |
 |---|---|---|
@@ -63,8 +67,10 @@ The surface is never resized while it flows: it's laid out at its final size fro
 
 ## Text choreography
 
-- **Numbers swap, never clipped.** `AnimatedNumber`: the old digit and the new one move together, one line apart, like a conveyor, up when the value grows, down when it shrinks, blurring and fading as they leave and arrive. Digit positions stagger from the last digit. No box ever cuts them off.
-- **Text reveals.** `AnimatedText`: letter by letter, each sliding up from below and de-blurring, 18ms apart (capped so long labels finish in ~0.6s).
+- **Numbers swap, never clipped.** `AnimatedNumber`: the old digit and the new one move together, one line apart, like a conveyor, up when the value grows, down when it shrinks, fading as they leave and arrive. Digit positions stagger from the last digit. No box ever cuts them off.
+- **Text reveals.** `AnimatedText`: letter by letter, each sliding up from below and fading in, 18ms apart (capped so long labels finish in ~0.6s).
+- **Text never blurs.** Letters, digits and every region that holds words move and fade, and never pass through a blur, which reads as the weight swelling and thinning. Only shapes with no words (a radio's dot) may sharpen in.
+- **Weight changes at once.** A label going regular to medium (a row becoming current, a tab coming forward) takes its new weight in one frame: a font's faces between the two would show as steps, so `font-weight` is in no transition list.
 - **Where it's built in.** Every `Text`, `Button` and `Tag` label, toggle state text, dropdown values, counts, slider values, loading messages, validation messages and status labels. Icons that swap (menu ↔ close, show ↔ hide) scale in.
 
 ## State changes never snap
@@ -75,7 +81,7 @@ The surface is never resized while it flows: it's laid out at its final size fro
 4. **Static layout never moves.** Nothing glides into place on load or reflow. Lists that gain, lose or reorder items glide them instead (`Stack flip`, chat threads, toast stacks, chips, filtered options).
 5. **Controls that come and go keep their slot.** Clear buttons, shortcut hints, counts and batch bars fade and scale, then give their space back smoothly.
 6. **The space closes with the item.** A dismissed tag shrinks out of its row (`collapseOut`), gap included, so a search field that fills the row widens with it instead of snapping.
-7. **Messages drop in and drop out.** Every field reserves one line for its message; the message slides down, its letters cascade in one after another (blur → sharp) and its icon draws its path, the exit reverses it, letters staggering downward and the icon un-drawing.
+7. **Messages drop in and drop out.** Every field reserves one line for its message; the message slides down, its letters cascade in one after another and its icon draws its path, the exit reverses it, letters staggering downward and the icon un-drawing.
 8. **Branches expand.** Tree and disclosure content open and close with `reveal` / `reveal-open`.
 9. **Focus settles in.** Focus rings arrive over 400ms, from wide and transparent to tight and solid.
 10. **Colour moves as one.** The element that sets a colour transitions it; the text and glyphs inside (labels, letters, icon paths) follow in the same frame instead of each lagging a transition behind, so a button turning red is never red with blue letters.
@@ -132,18 +138,24 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 
 ## Choreography
 
-1. **Exit faster than enter.**
+1. **Exit faster than enter.** What leaves takes about half the time of what arrives (`duration-fast-01` or `fast-02` out, on `ease-productive-exit`; `moderate-01` or more in), so the next thing never waits on the last one.
 2. **Distance sets duration.**
 3. **Origin matters.** Popovers, menus and modals grow out of the button that opened them (*Liquid*); field lists grow from their field; panels slide from their edge.
 4. **Stagger, don't swarm.** 35ms between digits or words, at most 6 items in a group.
+5. **Leave, then enter, never both.** Two contents that take turns in one place (two pages, two tabs, two app columns) never show at once: the old one has gone before the new one shows.
+6. **A frame never stands empty.** A column or panel with nothing to hold folds away while its content leaves, and grows again before new content arrives ([App column](#/patterns/app-column)).
+7. **What's already open replays nothing.** Coming back to a tab, a column or a page that was already shown shows it as it was: no entrance, no loader, no stagger.
 
 ### Page transition
 
-`usePageTransition` runs it: `leaving` goes on the page's container as `data-leaving`, around a `stagger` that holds the page's major regions. The header and side nav sit outside it and stay still, so people keep their place.
+`usePageTransition` runs it: `leaving` goes on the page's container as `data-leaving`, around a `stagger` that holds the page's major regions; given that container, the hook sets `data-waiting` on it while the new page waits. The header and side nav sit outside it and stay still, so people keep their place.
 
 1. **The old page leaves first.** Its regions sink out in reading order, `duration-fast-02` each and 20ms apart, so the eye lets go of them before anything new arrives.
-2. **The new page rises in.** 200ms after the change it takes the old one's place at the top of the scroll, its regions rising from blur 70ms apart, so people read it in the order it arrives.
-3. **The latest page wins.** A second change during the leave skips the page in between, so a quick double click never flashes a page nobody asked for.
+2. **Nothing in between.** Once the old page has gone, the new one takes its place at the top of the scroll; until then no part of it shows, content drawn late included.
+3. **A page still loading waits unseen.** While the new page still shows Skeletons or a waiting `Pending`, it holds at its first frame (`data-waiting`) and rises whole once its content is in, so nobody sees its placeholders rise and then turn into content. The wait ends at 1.5s (`PAGE_WAIT_MS`) whatever is left, so a slow page still shows.
+4. **The new page rises in.** Its regions rise 70ms apart, so people read it in the order it arrives.
+5. **The latest page wins.** A second change during the leave skips the page in between, so a quick double click never flashes a page nobody asked for.
+6. **What counts as a page.** Any change of the address that changes the content beside the navigation, a second path segment included (`/mail/:mailbox/:folder`). A list and its chosen item on one page are one page: choosing an item plays the item's own motion, not a page change.
 
 ### Page loading
 
@@ -152,8 +164,12 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 1. **The frame first.** The page header and everything already known enter with the page, so people see where they are at once.
 2. **Nothing for short waits.** For its first 300ms a waiting region shows nothing yet keeps its space, so a fast answer never flashes a placeholder and nothing shifts when it fills.
 3. **Placeholders arrive like content.** Its Skeletons, in the content's shape, rise in like the page's other regions, never a spinner or an orb over the whole page.
-4. **Content takes their place.** It rises in from blur while the placeholder fades out under it, fast, so the eye stays where it lands.
+4. **Content takes their place.** It rises in while the placeholder fades out under it, fast, so the eye stays where it lands.
 5. **Content that goes leaves first.** A new query sinks the old content out like a page leaving, then the wait starts again.
+
+### App loading
+
+Before a product's or an app's frame exists, its name stands under a line that only moves forward, once; then the interface arrives left to right: the rail, the app's column, the page's content, the far right last, 70ms apart ([App loading](#/patterns/app-loading)).
 
 > [!NOTE] Reduced motion keeps color and opacity fades but removes movement, morphs and staggers. Feedback still happens.
 
@@ -171,7 +187,7 @@ morph(() => setSort(next))            // rows with view-transition-name glide
 const liquefy = useLiquid()           // your own Radix-built overlay: ref={liquefy} on its content
 <AnimatedNumber value={runs} />       // 1,284 → 1,302 rolls
 <AnimatedText>{status}</AnimatedText> // "Deploying" → "Live" reveals
-const [shown, leaving] = usePageTransition(path) // the old page leaves, then the new one enters
-<main data-leaving={leaving || undefined}><Page path={shown} /></main>
+const [shown, leaving] = usePageTransition(path, { container: main }) // the old page leaves, then the new one enters
+<main ref={main} data-leaving={leaving || undefined}><Page path={shown} /></main>
 <Pending ready={!!runs} placeholder={<SkeletonText lines={3} />}>{runs && <Runs runs={runs} />}</Pending>
 ```

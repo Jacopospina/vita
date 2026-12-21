@@ -26,7 +26,7 @@ export interface KpiProps {
   helperText?: React.ReactNode
   /** sm: in page headers and strips · md: cards (default) · lg: a hero number. */
   size?: "sm" | "md" | "lg"
-  /** The value is on its way: digits change one by one in the value's own type (each blurs out as the next blurs in), then the real number lands in random order. */
+  /** The value is on its way: digits change one by one in the value's own type (each fades out as the next fades in), then the real number lands in random order. */
   loading?: boolean
   /** Digits to scramble while loading, about as many as the value will have. Default: the current value's length. */
   loadingLength?: number

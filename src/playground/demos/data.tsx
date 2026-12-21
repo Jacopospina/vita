@@ -226,7 +226,7 @@ export const dataDemos: DemoMap = {
     },
     {
       title: "Loading",
-      description: "Press Reload: each value scrambles in its own type, blurred, then locks into the number. The trend line keeps its place.",
+      description: "Press Reload: each value scrambles in its own type, then locks into the number. The trend line keeps its place.",
       render: () => <KpiLoadingDemo />,
     },
   ],

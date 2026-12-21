@@ -11,7 +11,7 @@ avoid_when:
   - Comparing many attributes, sorting or bulk actions → DataTable
   - Pure text bullets → List
   - Lists with a titled header and a list-level action → ContainedList
-related: [list-item, contained-list, structured-list, data-table, toggle]
+related: [list-item, contained-list, structured-list, data-table, toggle, card-deck]
 ---
 
 ## Anatomy

@@ -3,11 +3,11 @@ import { cn } from "@/registry/lib/utils"
 
 /**
  * Text choreography, values never snap.
- *   AnimatedNumber: each changed digit swaps quickly, the old one lifts and blurs away, the new one rises
- *                   and sharpens (downward when decreasing), staggered from the last digit. Never clipped.
+ *   AnimatedNumber: each changed digit swaps quickly, the old one lifts and fades away, the new one rises
+ *                   and fades in (downward when decreasing), staggered from the last digit. Never clipped.
  *                   Numbers are always regular weight.
  *   RollingText:    the same digits for ANY value string ("$1,200", "40%", "20 – 80").
- *   AnimatedText:   when text CHANGES, letters reveal in a stagger, sliding up and de-blurring,
+ *   AnimatedText:   when text CHANGES, letters reveal in a stagger, sliding up and fading in (never a blur),
  *                   unless the change is a number, which always rolls.
  *                   First render is static, so pages don't shimmer on load.
  * Screen readers get the plain value; the animated glyphs are hidden from them.
@@ -20,8 +20,8 @@ const DIGIT_SWAP = "440ms cubic-bezier(0.22, 1, 0.36, 1)"
 /* ---------------- AnimatedNumber ---------------- */
 
 /**
- * One digit. On change the old digit lifts a little and blurs away while the new one rises from just below,
- * blurred, and sharpens (reversed when the value drops). It travels a fraction of a line, so nothing needs
+ * One digit. On change the old digit lifts a little and fades away while the new one rises from just below and
+ * fades in (reversed when the value drops). It travels a fraction of a line, so nothing needs
  * clipping, no digit is ever cut off by its box. The invisible "0" holds width and baseline.
  */
 function Digit({ value, index }: { value: number; index: number }) {
@@ -146,7 +146,7 @@ export function AnimatedText({ children, className, enter = "change", direction 
   enter?: "change" | "mount"
   /** Letters come from below (up) or drop in from above (down). */
   direction?: "up" | "down"
-  /** Play the exit: letters stagger out downward and blur away. */
+  /** Play the exit: letters stagger out downward and fade away. */
   leaving?: boolean
 }) {
   const [first] = React.useState(children)

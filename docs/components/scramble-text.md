@@ -1,6 +1,6 @@
 ---
 title: Scramble text
-summary: Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each blurring out as the next blurs in, then the real text lands in random order.
+summary: Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each fading out as the next fades in, then the real text lands in random order.
 status: inception
 import: "import { ScrambleText } from \"@/components/vita/scramble-text\""
 use_when:
@@ -16,8 +16,8 @@ related: [loading, thinking, inline-loading]
 
 ## How it behaves
 
-1. **Loading.** The line is set in its real size and weight, sharp, about as long as the text will be (`length`). Each glyph changes on its own random clock, in place like a lock-screen clock: the old one blurs out while the new one unblurs in, never a snap.
-2. **Arriving.** The real letters land in random order, each with the same blur-out, blur-in; the width glides to the real text.
+1. **Loading.** The line is set in its real size and weight, sharp, about as long as the text will be (`length`). Each glyph changes on its own random clock, in place like a lock-screen clock: the old one fades out while the new one fades in, never a snap or a blur.
+2. **Arriving.** The real letters land in random order, each with the same fade out, fade in; the width glides to the real text.
 3. **Settled.** Plain text again: nothing left running.
 
 ## Rules
@@ -25,7 +25,7 @@ related: [loading, thinking, inline-loading]
 - **Set the style, not a shape.** Pass the same text classes the final text will have, so nothing moves when it arrives.
 - **Guess the length.** `length` is the expected number of characters: a name about 14, a value about 6.
 - **Pick the charset by content.** `letters` for words, `digits` for numbers, `mixed` for IDs and codes.
-- **Never clipped.** A changing glyph's blur reaches past it; nothing around it may cut it flat.
+- **Never clipped.** A glyph cut flat at its edge reads as broken; nothing around it may clip it.
 - **Values use it too.** `Kpi loading` scrambles its digits in the numeric face, and the real number locks in digit by digit at the same size.
 - **Text present on mount never scrambles.** Static content never animates on load; only text that arrives later resolves.
 

@@ -3,8 +3,8 @@ import { cn } from "@/registry/lib/utils"
 
 /**
  * ScrambleText, text that is on its way. Instead of a grey bar, the line is already set in its real typeface, size
- * and weight, sharp. Each glyph keeps its own random clock: when it changes, the old one blurs out as the new one
- * unblurs in, in the same place (a lock-screen clock), so the reader sees "words are coming, about this long, in this
+ * and weight, sharp. Each glyph keeps its own random clock: when it changes, the old one fades out as the new one
+ * fades in, in the same place (a lock-screen clock), so the reader sees "words are coming, about this long, in this
  * style". When the text arrives, the real letters land in random order, the same way.
  *
  *   <ScrambleText text={agent?.name} length={14} className="text-title-2" />   → shuffles while text is undefined
@@ -64,7 +64,7 @@ export function ScrambleText({ text, loading, length = 12, charset = "letters", 
   const [width, setWidth] = React.useState<number | null>(null)
 
   // Shuffle while busy, and keep shuffling the still-unlocked tail while resolving. Only on screen, never with
-  // reduced motion (then the blurred line holds still).
+  // reduced motion (then the line holds still).
   const resolving = !busy && text !== undefined && locked < text.length
   React.useEffect(() => {
     if (!busy && !resolving) return
@@ -132,8 +132,10 @@ export function ScrambleText({ text, loading, length = 12, charset = "letters", 
     <span
       ref={ref}
       aria-busy={busy || undefined}
-      // Never clipped: a blur needs room past the glyphs, and a cut edge reads as broken. During the short width glide the
-      // letters may reach a hair past the box; that is invisible, a flat-cut blur is not.
+      // While it scrambles it stands in for content not here yet, so a page waits for it like for a Skeleton.
+      data-skeleton={busy ? "" : undefined}
+      // Never clipped: a cut edge reads as broken. During the short width glide the letters may reach a hair past the
+      // box; that is invisible, a flat-cut glyph is not.
       className={cn(
         "relative inline-block max-w-full align-bottom whitespace-nowrap motion-productive",
         className,
@@ -151,13 +153,13 @@ export function ScrambleText({ text, loading, length = 12, charset = "letters", 
           const was = frame.prev[i]
           const changed = frame.n > 1 && was !== undefined && was !== c
           return (
-            // One slot, sharp at rest: when its glyph changes, the old one blurs out while the new one unblurs in, in the
+            // One slot, sharp at rest: when its glyph changes, the old one fades out while the new one fades in, in the
             // same place (a lock-screen clock). A locked letter arrives the same way, in the text colour.
             <span
               key={i}
               className={cn(
                 c === " " ? "" : "inline-grid",
-                "transition-[filter,opacity,color] duration-moderate-02 ease-productive",
+                "transition-[opacity,color] duration-moderate-02 ease-productive",
                 isLocked ? "text-current" : "text-muted-foreground",
               )}
             >

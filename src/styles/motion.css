@@ -3,6 +3,8 @@
  * Productive vs expressive durations & easings, plus a physical spring.
  * Every duration is multiplied by --vita-motion-scale. Reduced motion swaps
  * movement for opacity (cross-fade instead of movement), never removes feedback.
+ * Text keeps its weight and its focus: no keyframe blurs, and font-weight never transitions (a label changes weight
+ * at once), because a blur or a weight stepping through its faces reads as the letters swelling and thinning.
  */
 :root {
   --_m: var(--vita-motion-scale);
@@ -31,7 +33,7 @@
 @keyframes vita-fade-out { to { opacity: 0 } }
 @keyframes vita-scale-in { from { opacity: 0; transform: scale(0.96) } }
 @keyframes vita-scale-out { to { opacity: 0; transform: scale(0.96) } }
-@keyframes vita-slide-up-in { from { opacity: 0; transform: translateY(1rem) scale(0.98); filter: blur(8px) } }
+@keyframes vita-slide-up-in { from { opacity: 0; transform: translateY(1rem) scale(0.98) } }
 @keyframes vita-slide-down-out { to { opacity: 0; transform: translateY(0.5rem) } }
 /* Dropdown lists: slide in from below (productive, no scale, no width growth) and sink back out. */
 /* Floating surfaces you asked for (dropdown lists, menus, popovers) are visible on their first frame and only settle
@@ -56,19 +58,12 @@
 @keyframes vita-spin { to { transform: rotate(360deg) } }
 @keyframes vita-shimmer { from { background-position: 150% 0 } to { background-position: -50% 0 } }
 @keyframes vita-indeterminate { from { transform: translateX(-100%) } to { transform: translateX(250%) } }
-/* A glyph changing in place (ScrambleText): the old one blurs out while the new one unblurs in, same spot, like a
-   lock-screen clock. No movement, no scale: only focus and presence. */
-@keyframes vita-glyph-in { from { opacity: 0; filter: blur(6px) } to { opacity: 1; filter: none } }
-@keyframes vita-glyph-out { from { opacity: 1; filter: none } to { opacity: 0; filter: blur(6px) } }
-/* On touch the glyphs only fade: a loading line is a continuous animation, and phones get no per-frame filters
-   (decision: Touch adapts by itself). */
-@media (pointer: coarse) {
-  :root {
-    --animate-glyph-in: vita-fade-in var(--vita-duration-moderate-02) var(--vita-ease-productive) both;
-    --animate-glyph-out: vita-fade-out var(--vita-duration-moderate-02) var(--vita-ease-productive) both;
-  }
-}
-@keyframes vita-text-in { from { opacity: 0; transform: translateY(0.6em); filter: blur(8px) } to { opacity: 1; transform: none; filter: blur(0) } }
+/* A glyph changing in place (ScrambleText): the old one fades out while the new one fades in, same spot, like a
+   lock-screen clock. No movement, no scale, no blur: text never passes through a blur, which reads as its weight
+   swelling and thinning. */
+@keyframes vita-glyph-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes vita-glyph-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes vita-text-in { from { opacity: 0; transform: translateY(0.6em) } to { opacity: 1; transform: none } }
 /*
  * GRAVITY, expressive arrivals are briefly subject to gravity: they FALL in (accelerating), dip a hair below
  * their resting place, and settle back (decelerating). Lowest point at 60%. Productive UI (menus, tooltips,
@@ -77,14 +72,14 @@
 /* Dialogs arrive productively: a short rise with a slight scale-up, quick and straight, no gravity. */
 @keyframes vita-dialog-rise { from { opacity: 0; transform: translateY(0.5rem) scale(0.98) } }
 @keyframes vita-dialog-in {
-  0% { opacity: 0; transform: translateY(-1.5rem) scale(0.96); filter: blur(12px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6) }
-  60% { opacity: 1; transform: translateY(0.3rem) scale(1); filter: blur(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1) }
-  100% { opacity: 1; transform: none; filter: none }
+  0% { opacity: 0; transform: translateY(-1.5rem) scale(0.96); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6) }
+  60% { opacity: 1; transform: translateY(0.3rem) scale(1); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1) }
+  100% { opacity: 1; transform: none }
 }
 @keyframes vita-fall-in {
-  0% { opacity: 0; transform: translateY(-0.75rem) scale(0.98); filter: blur(8px); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6) }
-  60% { opacity: 1; transform: translateY(0.2rem); filter: blur(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1) }
-  100% { opacity: 1; transform: none; filter: none }
+  0% { opacity: 0; transform: translateY(-0.75rem) scale(0.98); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6) }
+  60% { opacity: 1; transform: translateY(0.2rem); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1) }
+  100% { opacity: 1; transform: none }
 }
 /* Gravity as a LAYER on the independent `translate` property, stacks on any enter that moves via transform. */
 @keyframes vita-gravity {
@@ -124,35 +119,35 @@
   68%, 80% { stroke-dasharray: 100 100; stroke-dashoffset: 0 }
   92%, 100% { stroke-dasharray: 100 100; stroke-dashoffset: -100 }
 }
-@keyframes vita-text-in-down { from { opacity: 0; transform: translateY(-0.55em); filter: blur(6px) } to { opacity: 1; transform: none; filter: blur(0) } }
-@keyframes vita-text-out-down { from { opacity: 1; transform: none; filter: blur(0) } to { opacity: 0; transform: translateY(0.55em); filter: blur(6px) } }
-/* A chip arriving (attachments, tokens): springs in from small and blurred. */
-/* A digit swapping (AnimatedNumber): old and new travel together, one line apart, like a conveyor, blurring
-   and fading as they leave/arrive, so no clipping window is needed. */
-@keyframes vita-digit-in-up { from { opacity: 0; transform: translateY(1em); filter: blur(3px) } }
-@keyframes vita-digit-out-up { to { opacity: 0; transform: translateY(-1em); filter: blur(3px) } }
-@keyframes vita-digit-in-down { from { opacity: 0; transform: translateY(-1em); filter: blur(3px) } }
-@keyframes vita-digit-out-down { to { opacity: 0; transform: translateY(1em); filter: blur(3px) } }
-@keyframes vita-chip-in { from { opacity: 0; transform: scale(0.6) translateY(0.25rem); filter: blur(4px) } }
+@keyframes vita-text-in-down { from { opacity: 0; transform: translateY(-0.55em) } to { opacity: 1; transform: none } }
+@keyframes vita-text-out-down { from { opacity: 1; transform: none } to { opacity: 0; transform: translateY(0.55em) } }
+/* A chip arriving (attachments, tokens): springs in from small. */
+/* A digit swapping (AnimatedNumber): old and new travel together, one line apart, like a conveyor, fading as they
+   leave and arrive, so no clipping window is needed. */
+@keyframes vita-digit-in-up { from { opacity: 0; transform: translateY(1em) } }
+@keyframes vita-digit-out-up { to { opacity: 0; transform: translateY(-1em) } }
+@keyframes vita-digit-in-down { from { opacity: 0; transform: translateY(-1em) } }
+@keyframes vita-digit-out-down { to { opacity: 0; transform: translateY(1em) } }
+@keyframes vita-chip-in { from { opacity: 0; transform: scale(0.6) translateY(0.25rem) } }
 /* Canvas drift: a slow sideways sway that suggests the canvas goes on beyond the edges. */
 @keyframes vita-drift { from { translate: -3rem 0 } to { translate: 3rem 0 } }
 /* Calendar month change: the new month slides in, the old one slides out (direction follows navigation). */
-@keyframes vita-month-in-right { from { opacity: 0; transform: translateX(60%); filter: blur(4px) } }
-@keyframes vita-month-in-left { from { opacity: 0; transform: translateX(-60%); filter: blur(4px) } }
-@keyframes vita-month-out-left { to { opacity: 0; transform: translateX(-60%); filter: blur(4px) } }
-@keyframes vita-month-out-right { to { opacity: 0; transform: translateX(60%); filter: blur(4px) } }
+@keyframes vita-month-in-right { from { opacity: 0; transform: translateX(60%) } }
+@keyframes vita-month-in-left { from { opacity: 0; transform: translateX(-60%) } }
+@keyframes vita-month-out-left { to { opacity: 0; transform: translateX(-60%) } }
+@keyframes vita-month-out-right { to { opacity: 0; transform: translateX(60%) } }
 @keyframes vita-drop-in {
   0% { opacity: 0; transform: translateY(-0.35rem); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6) }
   60% { opacity: 1; transform: translateY(0.1rem); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1) }
   100% { opacity: 1; transform: none }
 }
-@keyframes vita-banner-in { from { opacity: 0; transform: translateX(110%) scale(0.96); filter: blur(8px) } }
-@keyframes vita-banner-out { to { opacity: 0; transform: translateX(110%) scale(0.96); filter: blur(6px) } }
+@keyframes vita-banner-in { from { opacity: 0; transform: translateX(110%) scale(0.96) } }
+@keyframes vita-banner-out { to { opacity: 0; transform: translateX(110%) scale(0.96) } }
 /* Capsule: productive, a straight slide down from outside the viewport with a fade. No bounce. */
-@keyframes vita-island-in { from { opacity: 0; transform: translateY(calc(-100% - 2rem)) scale(0.96); filter: blur(8px) } }
-@keyframes vita-island-out { to { opacity: 0; transform: translateY(calc(-100% - 2rem)) scale(0.96); filter: blur(6px) } }
-@keyframes vita-rise-in { from { opacity: 0; transform: translateY(1.25rem); filter: blur(10px) } }
-@keyframes vita-sink-out { to { opacity: 0; transform: translateY(-0.5rem); filter: blur(4px) } }
+@keyframes vita-island-in { from { opacity: 0; transform: translateY(calc(-100% - 2rem)) scale(0.96) } }
+@keyframes vita-island-out { to { opacity: 0; transform: translateY(calc(-100% - 2rem)) scale(0.96) } }
+@keyframes vita-rise-in { from { opacity: 0; transform: translateY(1.25rem) } }
+@keyframes vita-sink-out { to { opacity: 0; transform: translateY(-0.5rem) } }
 @keyframes vita-pulse { 50% { opacity: 0.55 } }
 @keyframes vita-status-dot { 0%, 100% { opacity: 0.25 } 40% { opacity: 1 } }
 @keyframes vita-status-turn { to { transform: rotate(360deg) } }
@@ -244,7 +239,7 @@
   :where(*, *::before, *::after) {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
       box-shadow, opacity, transform, translate, scale, rotate, border-radius, width, height, min-height, max-height, max-width,
-      padding, margin, gap, font-size, line-height, letter-spacing, font-weight, outline-offset, outline-width,
+      padding, margin, gap, font-size, line-height, letter-spacing, outline-offset, outline-width,
       grid-template-rows, grid-template-columns, filter, backdrop-filter, visibility, stroke-dashoffset, fill-opacity, stroke-opacity;
     transition-behavior: allow-discrete;
     transition-duration: var(--vita-duration-moderate-01);
@@ -257,7 +252,7 @@
   :where(:is(span, svg, path, g, circle, rect, polygon, polyline, ellipse, line, use):not([class*="text-"])) {
     transition-property: background-color, border-color, outline-color, text-decoration-color, box-shadow, opacity,
       transform, translate, scale, rotate, border-radius, width, height, min-height, max-height, max-width, padding, margin,
-      gap, font-size, line-height, letter-spacing, font-weight, outline-offset, outline-width, grid-template-rows,
+      gap, font-size, line-height, letter-spacing, outline-offset, outline-width, grid-template-rows,
       grid-template-columns, filter, backdrop-filter, visibility, stroke-dashoffset, fill-opacity, stroke-opacity;
   }
   /* Positioning layers are measured, not animated, the WRAPPER only. Everything inside a popover, menu or

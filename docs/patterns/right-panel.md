@@ -28,6 +28,8 @@ related: [ui-shell-right-panel, ui-shell-left-panel, global-header, dialogs, fil
 - **Concentric inside.** Everything inside follows inner radius = 16 − 8: the × and the footer are both 8px.
 - **One panel at a time.** Opening another replaces it, and the header action that opened it shows as pressed.
 - **Non-modal.** The page stays usable; no scrim. Use a Modal when the page must wait.
+- **Docked, it floats on glass.** A panel docked beside the page floats over it on glass, and the page runs on underneath, never cut off at the panel's edge.
+- **The dock button shows where it goes.** Expand arrows (`Maximize`) where it opens content into the side panel, collapse arrows (`Minimize`) where it gives it back.
 - **Productive motion.** It slides in from fully off-screen and out faster, with no bounce. Reduced motion fades.
 - **Focus goes in and comes back.** Opening moves focus into the panel; closing returns it to what opened it.
 - **× and Escape close it.** The × tooltip shows the Esc shortcut.

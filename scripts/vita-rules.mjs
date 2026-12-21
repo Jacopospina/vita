@@ -105,6 +105,11 @@ export function createRules({ alias = "@/components/vita" } = {}) {
     test: (line) => /from\s+["'](?:lucide-react|@heroicons\/[^"']+|react-icons\/[^"']*|@mui\/icons-material[^"']*|@tabler\/icons-react|@phosphor-icons\/react|@radix-ui\/react-icons|@carbon\/[^"']+)["']/.exec(line),
     msg: `Import icons/pictograms from "${ALIAS}/icons" / "${ALIAS}/pictograms" and render with <Icon>/<Pictogram>.`,
   },
+  {
+    id: "double-chevron",
+    test: (line) => /\bDoubleChevron(?:Left|Right)\b/.exec(line),
+    msg: "A way back is one chevron (ChevronLeft), and a way forward one (ChevronRight): a double chevron reads as a jump to the very start or end.",
+  },
   // Deprecated props: a WARNING until the version that removes them (docs/decisions/how-we-decide.md).
   ...deprecations.map((d) => ({
     id: "deprecated",

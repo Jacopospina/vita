@@ -191,10 +191,11 @@ export function SideNavigation({ sections, current, onNavigate, account, theme =
                 type="button"
                 aria-label={`${g.label}, back to main menu`}
                 onClick={() => back(g.id)}
-                className={cn("group/back mb-1 font-semibold", row)}
+                // It hugs its words: hover and press reach only as far as ‹ and the name, never across the nav.
+                className={cn("group/back mb-1 font-semibold", sideNavRow, "w-fit max-w-full text-left")}
               >
                 <Icon as={ChevronLeft} className="text-muted-foreground duration-fast-02 group-hover/back:-translate-x-0.5" />
-                <Truncate mode="ticker" className="flex-1">{g.label}</Truncate>
+                <Truncate mode="ticker" className="min-w-0">{g.label}</Truncate>
               </button>
             </Beat>
             <div className="flex flex-col gap-px">

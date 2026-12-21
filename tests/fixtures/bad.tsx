@@ -19,3 +19,4 @@ export const Pitch = () => <p title="It's not just a dashboard, it&apos;s missio
 // vita-allow hype: a partner's product is called Seamless, approved by @jacopo
 export const Partner = () => <p>Seamless</p>
 export const Stiff = () => <PopoverContent liquid={false}>Opens beside its button</PopoverContent>
+export const Back = () => <Icon as={DoubleChevronLeft} />
