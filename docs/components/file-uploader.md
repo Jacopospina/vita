@@ -8,7 +8,7 @@ use_when:
   - button, attaching as one field among others in a form
 avoid_when:
   - Importing structured data with mapping → a dedicated import flow (pattern), with FileUploader as step 1
-related: [form, progress-bar, inline-loading]
+related: [form, progress-bar, inline-loading, drag-and-drop]
 ---
 
 ## Rules
@@ -19,3 +19,4 @@ related: [form, progress-bar, inline-loading]
 4. **Removal** is always possible except mid-upload (cancel instead).
 5. **Drop zone copy:** "Browse files or drag and drop here". The browse part is the link-styled word.
 6. **Don't auto-submit** the form after upload. Uploading and submitting are separate decisions.
+7. **Only files light the drop zone up.** A record or a thread carried from elsewhere in the product passes over it; those land on a [Drag and drop](#/patterns/drag-and-drop) zone.
