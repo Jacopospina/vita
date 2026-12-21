@@ -84,17 +84,8 @@ const theoNav: SideNavigationSection[] = [
     title: "Workspace",
     items: [
       { id: "members", label: "Members", href: "#members", icon: UserMultiple },
-      {
-        id: "settings",
-        label: "Settings",
-        icon: Settings,
-        items: [
-          { id: "general", label: "General", href: "#general" },
-          { id: "billing", label: "Billing", href: "#billing" },
-          { id: "connections", label: "Connections", href: "#connections" },
-          { id: "security", label: "Security", href: "#security" },
-        ],
-      },
+      // Settings is an app with its own column, never a level here: its row opens it.
+      { id: "settings", label: "Settings", href: "#settings", icon: Settings },
     ],
   },
 ]
@@ -267,8 +258,8 @@ function LoadingPatternDemo() {
                 ready={loaded}
                 placeholder={
                   <Stack gap="xs">
-                    <Text variant="footnote" as="div"><Skeleton shape="text" className="inline-block w-1/3 align-middle" /></Text>
-                    <Text variant="title-1" as="div"><Skeleton className="inline-block h-6 w-1/2 align-middle" /></Text>
+                    <Text variant="footnote"><Skeleton inline shape="text" className="w-1/3" /></Text>
+                    <Text variant="title-1" as="div"><Skeleton inline className="h-6 w-1/2" /></Text>
                   </Stack>
                 }
               >
@@ -281,7 +272,7 @@ function LoadingPatternDemo() {
           </Column>
         ))}
       </Grid>
-      <Pending ready={loaded} placeholder={<Text as="div"><Skeleton shape="text" className="inline-block w-64 max-w-full align-middle" /></Text>}>
+      <Pending ready={loaded} placeholder={<Text><Skeleton inline shape="text" className="w-64 max-w-full" /></Text>}>
         <Text tone="muted">Content loaded, layout didn't shift.</Text>
       </Pending>
     </Stack>
@@ -540,13 +531,13 @@ export const patternDemos: DemoMap = {
   "patterns/side-navigation": [
     {
       title: "Groups go deeper in place",
-      description: "Open Agents, Knowledge or Settings: its pages slide in and the first one opens. The top row takes you back, Finish setting up counts what's left, and your name at the foot opens the account menu.",
+      description: "Open Agents or Knowledge: its pages slide in and the first one opens. The top row takes you back, Finish setting up counts what's left, and your name at the foot opens the account menu.",
       render: () => <SideNavigationDemo />,
     },
     {
       title: "Opens where you are",
-      description: "Billing is in Settings, so the nav starts on that level. Back on the main list, nothing is marked: a group isn't a page.",
-      render: () => <SideNavigationDemo start="billing" />,
+      description: "Collections is in Knowledge, so the nav starts on that level. Back on the main list, nothing is marked: a group isn't a page.",
+      render: () => <SideNavigationDemo start="collections" />,
     },
   ],
   "patterns/selection-toolbar": [

@@ -78,7 +78,7 @@ export function ConversationBar({ agent, state, onStart, onEnd, mic, agentLevel,
 
       {/* Middle: who and what, or the text field while typing. Swaps cross-fade in place. */}
       <div className="grid min-w-0 flex-1 items-center">
-        <div className={cn("col-start-1 row-start-1 flex min-w-0 items-center gap-3 motion-productive", typing && live ? "pointer-events-none opacity-0 blur-xs" : "opacity-100")}>
+        <div className={cn("col-start-1 row-start-1 flex min-w-0 items-center gap-3 motion-productive", typing && live ? "pointer-events-none opacity-0" : "opacity-100")}>
           <div className="flex min-w-0 shrink flex-col">
             <span className="truncate text-body font-semibold">{agent}</span>
             <span className="truncate text-caption text-muted-foreground" aria-live="polite"><AnimatedText>{status}</AnimatedText></span>
@@ -98,7 +98,7 @@ export function ConversationBar({ agent, state, onStart, onEnd, mic, agentLevel,
         </div>
         {onSendText && (
           <form
-            className={cn("col-start-1 row-start-1 flex items-center gap-2 motion-productive [&_[data-message]]:hidden", typing && live ? "opacity-100" : "pointer-events-none opacity-0 blur-xs")}
+            className={cn("col-start-1 row-start-1 flex items-center gap-2 motion-productive [&_[data-message]]:hidden", typing && live ? "opacity-100" : "pointer-events-none opacity-0")}
             onSubmit={(e) => { e.preventDefault(); send() }}
             aria-hidden={!(typing && live)}
           >

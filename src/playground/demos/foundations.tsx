@@ -241,8 +241,8 @@ function DemoPage({ name, wait }: { name: PageName; wait: number }) {
                 ready={ready}
                 placeholder={
                   <Stack gap="xs">
-                    <Text variant="footnote" as="div"><Skeleton shape="text" className="inline-block w-1/3 align-middle" /></Text>
-                    <Text variant="title-2" as="div"><Skeleton className="inline-block h-5 w-1/2 align-middle" /></Text>
+                    <Text variant="footnote"><Skeleton inline shape="text" className="w-1/3" /></Text>
+                    <Text variant="title-2" as="div"><Skeleton inline className="h-5 w-1/2" /></Text>
                   </Stack>
                 }
               >
@@ -255,7 +255,7 @@ function DemoPage({ name, wait }: { name: PageName; wait: number }) {
           </Column>
         ))}
       </Grid>
-      <Pending ready={ready} placeholder={<Stack gap="xs">{page.recent.map((r) => <Text key={r} as="div"><Skeleton shape="text" className="inline-block w-64 max-w-full align-middle" /></Text>)}</Stack>}>
+      <Pending ready={ready} placeholder={<Stack gap="xs">{page.recent.map((r) => <Text key={r}><Skeleton inline shape="text" className="w-64 max-w-full" /></Text>)}</Stack>}>
         <Stack gap="xs">{page.recent.map((r) => <Text key={r}>{r}</Text>)}</Stack>
       </Pending>
     </Stack>

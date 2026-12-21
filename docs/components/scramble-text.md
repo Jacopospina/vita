@@ -1,6 +1,6 @@
 ---
 title: Scramble text
-summary: Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each blurring out as the next blurs in, then the real text lands in random order.
+summary: Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each fading out as the next fades in, then the real text lands in random order.
 status: inception
 import: "import { ScrambleText } from \"@/components/vita/scramble-text\""
 use_when:
@@ -16,8 +16,8 @@ related: [loading, thinking, inline-loading]
 
 ## How it behaves
 
-1. **Loading.** The line is set in its real size and weight, sharp, about as long as the text will be (`length`). Each glyph changes on its own random clock, in place like a lock-screen clock: the old one blurs out while the new one unblurs in, never a snap.
-2. **Arriving.** The real letters land in random order, each with the same blur-out, blur-in; the width glides to the real text.
+1. **Loading.** The line is set in its real size and weight, sharp, about as long as the text will be (`length`). Each glyph changes on its own random clock, in place like a lock-screen clock: the old one fades out while the new one fades in, never a snap or a blur.
+2. **Arriving.** The real letters land in random order, each with the same fade out, fade in; the width glides to the real text.
 3. **Settled.** Plain text again: nothing left running.
 
 ## Rules

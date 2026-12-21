@@ -182,7 +182,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Radio button](docs/components/radio-button.md): Exactly one choice from 2–6 visible options. Showing all options makes decisions faster.
   - use: One choice from 2–6 options the user should compare; Options need helper text explaining consequences (price, speed)
   - avoid: More than 6 options → Dropdown / Select; Rich visual options → SelectableTile (single); Switching a view instantly → ContentSwitcher; On/off → Toggle / Checkbox
-- [Scramble text](docs/components/scramble-text.md): Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each blurring out as the next blurs in, then the real text lands in random order.
+- [Scramble text](docs/components/scramble-text.md): Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each fading out as the next fades in, then the real text lands in random order.
   - use: A title, name, value or sentence is loading and its style is known; Numbers or IDs are on their way (charset digits or mixed); Refreshing text in place (loading with the old text present)
   - avoid: Avatars, images, cards and other shapes → Skeleton; A region whose layout is unknown → Loading (Thinking); Known progress → ProgressBar
 - [Search](docs/components/search.md): Find items in a collection by query. Always labelled, instantly clearable, and scoped to what it searches.
@@ -245,9 +245,18 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Agent conversation](docs/patterns/agent-conversation.md): How people and agents talk in Vita, the mini chat, thinking states, suggested replies and hand-offs to a person.
   - use: A product lets people talk to an agent (support, onboarding, internal assistants); An agent drafts something a person reviews and sends
   - avoid: The agent's answer is a page section, not a conversation → AISurface; A one-shot request that produces a result → Intent-first input
+- [App column](docs/patterns/app-column.md): An app's own navigation, a column beside the product's side navigation that holds the app's main action and its places. One width at every moment, never empty, and it folds and grows with its rows.
+  - use: An app inside a product that has its own places (an inbox's folders, a ticket board's views, Settings' sections); The app's main action, which belongs to the app rather than to one of its pages
+  - avoid: The product's areas → Side navigation, the product's own nav; Views of one object (Overview · Activity) → Tabs; An app of one page → no column, the page alone
+- [App loading](docs/patterns/app-loading.md): The one wait before a product or an app can draw anything, then its arrival. The name alone under a line that only moves forward, once per opening, then the interface arrives left to right.
+  - use: A product starting, from its first paint until its shell can draw; An app opening inside a product, until its own code and first data are in
+  - avoid: A region waiting for its data → Skeletons on the Loading timeline, the frame already standing; Moving between pages of one place → Page transition in Motion; A wait that can be measured → ProgressBar
 - [Bulk actions](docs/patterns/bulk-actions.md): A bar that rises at the bottom of a list once rows are selected, with the count, Select all, up to four actions and Esc to clear. After an action it leaves, and a toast offers Undo.
   - use: Lists, threads, files or cards where people act on several items at once (archive, assign, move, delete); The same few actions apply to every selected item
   - avoid: A DataTable → its own batch bar, which morphs from the table's toolbar; One item at a time → the row's OverflowMenu; Acting on selected text → Selection toolbar; No action works on several items → rows that aren't selectable
+- [Card deck](docs/patterns/card-deck.md): Items that each ask for a decision, piled as cards in one place beside the list that names them. The top card is the one being read; the cards under it rest at their own small tilt, and its notification speaks for it alone.
+  - use: A queue of items someone decides one at a time (proposals, approvals, reviews), each with its own record; The list beside it names every item, and choosing one should bring that item forward, not open another page
+  - avoid: Items people compare or skim side by side → a list of cards, or a DataTable; Items with no decision to make → the list and a plain detail page; One item at a time with nothing waiting behind it → a single card
 - [Cards](docs/patterns/cards.md): A card is a pattern, not a component. It is composed of components (a Tile, an Icon, Text) to show one item people scan in a set.
   - use: Items people scan side by side (tasks, tickets, runs, documents); A board or a grid where each item needs a status and a title
   - avoid: Uniform records people compare → Data table; A list with one line per item → List / Contained list
@@ -322,8 +331,8 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - use: Text people select to act on it (notes, messages, documents, generated replies); Asking the AI about exactly the words someone selected (explain, summarise, rewrite); Offering product actions on a selection (Comment, Translate) next to the clipboard
   - avoid: Formatting an editor's text (bold, lists, links) → Text toolbar; Actions on a whole item (a row, a card, a file) → Menu
 - [Side navigation](docs/patterns/side-navigation.md): A side nav that goes one level deeper in place. A group slides in its pages and opens the first, its top row slides back, and the account menu sits at the foot.
-  - use: Areas that each hold several pages (Settings, Knowledge), more than one list can carry; The account belongs with the navigation, at the foot of the left panel
-  - avoid: Every area is one page → SideNavItem rows in LeftPanel; Two groups people use side by side all day → SideNavMenu, both open at once; The rail → SideNavMenu, since a level needs its labels
+  - use: Areas that each hold several pages (Agents, Knowledge), more than one list can carry; The account belongs with the navigation, at the foot of the left panel
+  - avoid: Every area is one page → SideNavItem rows in LeftPanel; Two groups people use side by side all day → SideNavMenu, both open at once; The rail → SideNavMenu, since a level needs its labels; Settings → an app with its own column ([App column](#/patterns/app-column)), never a level here; An app's own pages beside the product's navigation → App column
 - [Status indicators](docs/patterns/status-indicators.md): One vocabulary of states across the product, shape, color and word together, mapped in the taxonomy.
   - use: Showing the state of an object (agent, run, deployment, integration)
   - avoid: Categorising (not a state) → Tag neutral; Transient feedback about a user action → toast / InlineLoading

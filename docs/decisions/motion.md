@@ -53,3 +53,21 @@ related: [motion, principles]
 - **Animating the overlay's width and height.** Everything inside would reflow on every frame; a clip reveals the final layout instead.
 - **A caret on a liquid popover.** It would point at a button that's no longer there.
 
+
+## Revision, 2026-12-21: what Paper learned
+
+- **Text never blurs and keeps its weight.** No keyframe blurs, and `font-weight` left the transition lists: a label takes its new weight at once.
+- **Nothing between two pages.** A new page that still shows placeholders waits unseen, up to 1.5s, then rises whole (`usePageTransition`, `data-waiting`).
+- **A frame never stands empty.** An app's column folds away while its rows leave and grows before the next rows arrive; between two open tabs that both have one, it stands ([App column](#/patterns/app-column)).
+- **One loader before the frame exists.** A product starting or an app opening shows its name under a forward-only line, once, then arrives left to right ([App loading](#/patterns/app-loading)). It is the only whole-page loader: Loading's frame-first rule cannot apply while there is no frame.
+- **Arrivals end on the clock.** A tab out of sight plays no animation, so no step waits on an animation's end alone, and a part's hidden start lives only in its animation's backwards fill.
+
+### Why
+
+- **A blur reads as weight.** Letters passing through a blur look as if they swell and thin, and a static font stepping from regular to medium shows the faces in between.
+- **A page in between is a page nobody asked for.** Rising skeletons and then swapping them for content shows the eye two pages where one was asked for; an empty column says something is missing.
+
+### Rejected, avoid
+
+- **Blur on shapes that hold words.** Toasts, dialogs and capsules rise and fade instead, as text does.
+- **A fixed delay for the new page.** It shows a page that drew late at full strength under the old one's leave.

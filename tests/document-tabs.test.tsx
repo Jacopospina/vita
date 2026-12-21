@@ -150,3 +150,20 @@ describe("NewTab", () => {
     expect(onSearch).toHaveBeenCalledWith("invoices")
   })
 })
+
+describe("DocumentTabs: one box per tab", () => {
+  it("every tab has the same box, front or not, and the tabs touch", () => {
+    setup()
+    const all = screen.getAllByRole("tab")
+    for (const t of all) expect(t.className).not.toMatch(/aria-selected:(?:h|mb|pb)-/)
+    expect(new Set(all.map((t) => t.className)).size).toBe(1)
+    expect(screen.getByRole("tablist").className).not.toMatch(/\bgap-/)
+  })
+  it("× is a square as tall as the tab, flush with its end", () => {
+    setup()
+    const close = closeOf(tab(/Refund/))
+    expect(close.className).toMatch(/\baspect-square\b/)
+    expect(close.className).toMatch(/-inset-y-px/)
+    expect(close.className).toMatch(/-end-px/)
+  })
+})

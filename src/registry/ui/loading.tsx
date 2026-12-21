@@ -35,7 +35,7 @@ export function InlineLoading({ status = "active", description, mode = "basic", 
   onRetry?: () => void
   className?: string
 }) {
-  // Never pops: while inactive it keeps a zero-width slot; appearing/leaving fades, blurs and grows/collapses its width.
+  // Never pops: while inactive it keeps a zero-width slot; appearing/leaving fades and grows/collapses its width. Text never blurs.
   const [last, setLast] = React.useState({ status, description })
   if (status !== "inactive" && (status !== last.status || description !== last.description)) setLast({ status, description })
   const shown = status === "inactive" ? last : { status, description }
@@ -52,7 +52,7 @@ export function InlineLoading({ status = "active", description, mode = "basic", 
       role="status"
       aria-live="polite"
       aria-hidden={!visible || undefined}
-      className={cn("inline-grid items-center self-center motion-productive", visible ? "grid-cols-[1fr] opacity-100 blur-none" : "grid-cols-[0fr] opacity-0 blur-xs", className)}
+      className={cn("inline-grid items-center self-center motion-productive", visible ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0", className)}
     >
       <div className="flex min-w-0 items-center overflow-hidden">
         <div className={cn("flex items-center gap-2 text-footnote leading-none whitespace-nowrap motion-productive", error ? "text-error-foreground" : "text-muted-foreground")}>
@@ -76,7 +76,7 @@ export function InlineLoading({ status = "active", description, mode = "basic", 
                       tabIndex={error ? undefined : -1}
                       aria-hidden={!error || undefined}
                       onClick={onRetry}
-                      className={cn("rounded-sm font-medium text-link underline-offset-2 hover:underline focus-ring motion-productive", error ? "opacity-100 blur-none" : "opacity-0 blur-xs")}
+                      className={cn("rounded-sm font-medium text-link underline-offset-2 hover:underline focus-ring motion-productive", error ? "opacity-100" : "opacity-0")}
                     >
                       Retry
                     </button>
@@ -91,13 +91,22 @@ export function InlineLoading({ status = "active", description, mode = "basic", 
   )
 }
 
-/** Skeleton, placeholder shaped like the content that's coming. Match real dimensions. */
-export function Skeleton({ className, shape = "rect", ...props }: React.HTMLAttributes<HTMLDivElement> & { shape?: "rect" | "text" | "circle" }) {
+/**
+ * Skeleton, placeholder shaped like the content that's coming. Match real dimensions.
+ * `inline` stands in for words inside a line (a name in a sentence, a button's label, a heading): a span that sits on
+ * the text's middle, so it can live in a <p>, a button or a heading, where a div can't.
+ *
+ *   <Text>Assigned to <Skeleton inline shape="text" className="w-24" /></Text>
+ */
+export function Skeleton({ className, shape = "rect", inline = false, ...props }: React.HTMLAttributes<HTMLElement> & { shape?: "rect" | "text" | "circle"; inline?: boolean }) {
+  const Tag = inline ? "span" : "div"
   return (
-    <div
+    <Tag
       aria-hidden
+      data-skeleton=""
       className={cn(
         "animate-shimmer bg-skeleton bg-linear-to-r from-transparent via-hover to-transparent bg-size-[200%_100%]",
+        inline && "inline-block align-middle",
         shape === "text" && "h-3 rounded-sm",
         shape === "rect" && "rounded-md",
         shape === "circle" && "rounded-full",
@@ -129,16 +138,16 @@ const HANDOFF_MS = 110
 /**
  * Pending, page loading for one region: it runs the wait so nobody times it by hand. For the first 300ms nothing shows
  * (the placeholder holds the space, unseen). Then the placeholder, Skeletons shaped like the content, rises in like the
- * page's other regions. When the content is ready it rises into its place from blur while the placeholder fades out
+ * page's other regions. When the content is ready it rises into its place while the placeholder fades out
  * under it, fast, and nothing shifts because the placeholder had the content's shape. Content that goes away (a new
  * query) sinks out first, like a page leaving.
  *
  *   <Pending ready={!!runs} placeholder={<SkeletonText lines={3} />}>{runs && <RunsTable runs={runs} />}</Pending>
  *
- * A line of text waits in the same Text it will fill, as an inline-block Skeleton, so the placeholder is exactly one
- * line tall at every size:
+ * A line of text waits in the same Text it will fill, as an inline Skeleton, so the placeholder is exactly one line
+ * tall at every size:
  *
- *   <Pending ready={!!plan} placeholder={<Text as="div"><Skeleton shape="text" className="inline-block w-64 align-middle" /></Text>}>
+ *   <Pending ready={!!plan} placeholder={<Text><Skeleton inline shape="text" className="w-64" /></Text>}>
  *     <Text>{plan?.name}</Text>
  *   </Pending>
  *

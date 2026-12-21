@@ -15,8 +15,9 @@ import { Menu, MenuTrigger, MenuContent, MenuRadioGroup, MenuRadioItem } from "@
 /**
  * DocumentTabs, the things a person has OPEN (a thread, a file, a run), as a row of tabs over one content sheet,
  * like a browser. The front tab is cut from the sheet below it (flared corners), so tab and sheet read as one object.
- * Each tab: its app's icon, the title, a status glyph while it works, × on the front tab and on hover. + opens a new
- * tab (⌘T), ⌘W closes the front one, ⌘1–5 bring one forward, drag (or Shift+arrows) reorders. Tabs shrink to 120px;
+ * Each tab is one box in every state, and the tabs touch: its app's icon, the title, a status glyph while it works, and
+ * × as a square at its end, shown on the front tab and on hover. + opens a new tab (⌘T), ⌘W closes the front one,
+ * ⌘1–5 bring one forward, drag (or Shift+arrows) reorders. Tabs shrink to 120px;
  * past that the row scrolls and a count opens the list of every open tab.
  * Peer views of ONE object (Overview · Activity) → Tabs. Moving between areas of the product → side navigation.
  */
@@ -313,7 +314,7 @@ export function DocumentTabs({ tabs, value, onValueChange, onClose, onNew, onReo
         ref={listRef}
         aria-label={label}
         loop
-        className="group/list flex min-w-0 items-end gap-0.5 overflow-x-auto px-(--flare) scrollbar-none touch-pan-y [--flare:var(--vita-radius-md)]"
+        className="group/list flex min-w-0 items-end overflow-x-auto px-(--flare) scrollbar-none touch-pan-y [--flare:var(--vita-radius-md)]"
       >
         {tabs.map((t, i) => {
           const held = drag?.id === t.id
@@ -364,11 +365,13 @@ export function DocumentTabs({ tabs, value, onValueChange, onClose, onNew, onReo
                     close(t.id)
                   }}
                   className={cn(
-                    "group/tab relative mb-1 flex h-control-lg w-full min-w-0 items-center gap-2 rounded-md border border-transparent pr-1 pl-1.5 text-body text-muted-foreground outline-none focus-ring-inset",
+                    // One box for every tab, in every state: as tall as the front tab, so choosing one changes only its
+                    // fill, border and weight, never its size or place. The end padding is the ×'s square.
+                    "group/tab relative flex h-(--tab-h) w-full min-w-0 items-center gap-2 rounded-md border border-transparent pb-1 pl-1.5 pe-(--tab-h) text-body text-muted-foreground outline-none focus-ring-inset [--tab-h:calc(var(--spacing-control-lg)+var(--spacing-1))]",
                     "hover:bg-hover hover:text-foreground",
                     // Styled by aria-selected: the tooltip on the same element owns its data-state.
-                    // The front tab grows down into the sheet, takes its colour and opens its bottom edge into it.
-                    "aria-selected:mb-0 aria-selected:h-[calc(var(--spacing-control-lg)+var(--spacing))] aria-selected:rounded-b-none aria-selected:border-border-subtle aria-selected:border-b-transparent aria-selected:bg-layer-1 aria-selected:pb-1 aria-selected:font-medium aria-selected:text-foreground aria-selected:hover:bg-layer-1",
+                    // The front tab takes the sheet's colour and opens its bottom edge into it.
+                    "aria-selected:rounded-b-none aria-selected:border-border-subtle aria-selected:border-b-transparent aria-selected:bg-layer-1 aria-selected:font-medium aria-selected:text-foreground aria-selected:hover:bg-layer-1",
                     // Flared corners: a quarter circle the sheet's colour on each side, its rim the sheet's border, so the
                     // edge runs from the sheet up into the tab without a seam.
                     "before:pointer-events-none before:absolute before:right-[calc(100%+1px)] before:-bottom-px before:size-(--flare) before:opacity-0",
@@ -398,8 +401,10 @@ export function DocumentTabs({ tabs, value, onValueChange, onClose, onNew, onReo
                       e.stopPropagation()
                       close(t.id)
                     }}
+                    // A square as tall as the tab, flush with its end, its corners the tab's own: the whole height is
+                    // the target, and the title stops where it starts.
                     className={cn(
-                      "relative ms-auto flex size-control-xs shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground duration-fast-02",
+                      "absolute -inset-y-px -end-px flex aspect-square cursor-pointer items-center justify-center rounded-md pb-1 text-muted-foreground duration-fast-02 group-aria-selected/tab:rounded-b-none",
                       "scale-90 opacity-0 hover:bg-hover hover:text-foreground active:bg-active",
                       "group-hover/tab:scale-100 group-hover/tab:opacity-100 group-focus-visible/tab:scale-100 group-focus-visible/tab:opacity-100",
                       "group-aria-selected/tab:scale-100 group-aria-selected/tab:opacity-100 pointer-coarse:scale-100 pointer-coarse:opacity-100",

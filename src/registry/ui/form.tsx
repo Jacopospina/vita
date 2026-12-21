@@ -171,7 +171,7 @@ export function FieldShell({ id: idProp, label, hideLabel, helperText, invalid, 
             "group-focus-within/field:text-muted-foreground group-data-[invalid]/field:text-error-foreground",
             multiline ? cn("top-3", floatedMultiline) : cn("top-1/2 -translate-y-1/2", floatWhenFilled, floatOnFocus && floatWhenFocused),
             hideLabel && "sr-only",
-            fadeLabel && "opacity-0 blur-xs",
+            fadeLabel && "opacity-0",
           )}
         >
           {label}

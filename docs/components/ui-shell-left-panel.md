@@ -10,7 +10,7 @@ avoid_when:
   - 2–4 areas → HeaderNavItem in the Header
   - Views of one object → Tabs
   - Deep hierarchies → TreeView inside the panel
-related: [ui-shell-header, tree-view, breadcrumb, side-navigation]
+related: [ui-shell-header, tree-view, breadcrumb, side-navigation, app-column]
 ---
 
 ## Variants

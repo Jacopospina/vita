@@ -281,8 +281,10 @@
 
 /*
  * CHOREOGRAPHY, every region enters and leaves in sequence.
- * `stagger`: direct children (or the children of a single wrapper) rise from blur, 70ms apart.
+ * `stagger`: direct children (or the children of a single wrapper) rise and fade in, 70ms apart (text never blurs).
  * Inside an element with data-leaving, the same children sink out, 20ms apart, faster than they came.
+ * Inside an element with data-waiting (a new page still showing placeholders, usePageTransition), they hold unseen
+ * at their first frame, and rise once it comes off.
  */
 @utility stagger {
   & > *, & > :only-child > * {
@@ -306,6 +308,7 @@
     animation: vita-sink-out var(--vita-duration-fast-02) var(--vita-ease-productive-exit) both;
     animation-delay: calc(var(--vita-i, 12) * 20ms * var(--vita-motion-scale));
   }
+  [data-waiting] & > *, [data-waiting] & > :only-child > * { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
     & > *, & > :only-child > * { animation: vita-fade-in var(--vita-duration-fast-02) linear both; animation-delay: 0ms; }
   }

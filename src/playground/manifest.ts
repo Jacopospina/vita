@@ -107,7 +107,10 @@ export const manifest: Record<Section, NavEntry[]> = {
   ],
   patterns: [
     { slug: "agent-conversation", title: "Agent conversation" },
+    { slug: "app-column", title: "App column", added: "2026-12-21" },
+    { slug: "app-loading", title: "App loading", added: "2026-12-21" },
     { slug: "bulk-actions", title: "Bulk actions", added: "2026-12-21" },
+    { slug: "card-deck", title: "Card deck", added: "2026-12-21" },
     { slug: "cards", title: "Cards" },
     { slug: "common-actions", title: "Common actions" },
     { slug: "dialogs", title: "Dialogs" },

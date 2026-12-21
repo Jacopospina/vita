@@ -712,6 +712,7 @@
         "tabs",
         "new-tab",
         "side-navigation",
+        "app-column",
         "status-indicators",
         "icon-placeholder",
         "menu"
@@ -1293,7 +1294,7 @@
       "slug": "scramble-text",
       "path": "docs/components/scramble-text.md",
       "title": "Scramble text",
-      "summary": "Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each blurring out as the next blurs in, then the real text lands in random order.",
+      "summary": "Text on its way, set in its real typeface. Glyphs change one by one where the words will be, each fading out as the next fades in, then the real text lands in random order.",
       "status": "inception",
       "import": "import { ScrambleText } from \"@/components/vita/scramble-text\"",
       "use_when": [
@@ -1716,7 +1717,8 @@
         "ui-shell-header",
         "tree-view",
         "breadcrumb",
-        "side-navigation"
+        "side-navigation",
+        "app-column"
       ]
     },
     {
@@ -1768,6 +1770,55 @@
     },
     {
       "section": "patterns",
+      "slug": "app-column",
+      "path": "docs/patterns/app-column.md",
+      "title": "App column",
+      "summary": "An app's own navigation, a column beside the product's side navigation that holds the app's main action and its places. One width at every moment, never empty, and it folds and grows with its rows.",
+      "status": "experimental",
+      "use_when": [
+        "An app inside a product that has its own places (an inbox's folders, a ticket board's views, Settings' sections)",
+        "The app's main action, which belongs to the app rather than to one of its pages"
+      ],
+      "avoid_when": [
+        "The product's areas → Side navigation, the product's own nav",
+        "Views of one object (Overview · Activity) → Tabs",
+        "An app of one page → no column, the page alone"
+      ],
+      "related": [
+        "side-navigation",
+        "ui-shell-left-panel",
+        "document-tabs",
+        "app-loading",
+        "accordion"
+      ]
+    },
+    {
+      "section": "patterns",
+      "slug": "app-loading",
+      "path": "docs/patterns/app-loading.md",
+      "title": "App loading",
+      "summary": "The one wait before a product or an app can draw anything, then its arrival. The name alone under a line that only moves forward, once per opening, then the interface arrives left to right.",
+      "status": "experimental",
+      "use_when": [
+        "A product starting, from its first paint until its shell can draw",
+        "An app opening inside a product, until its own code and first data are in"
+      ],
+      "avoid_when": [
+        "A region waiting for its data → Skeletons on the Loading timeline, the frame already standing",
+        "Moving between pages of one place → Page transition in Motion",
+        "A wait that can be measured → ProgressBar"
+      ],
+      "related": [
+        "loading",
+        "thinking",
+        "progress-bar",
+        "side-navigation",
+        "app-column",
+        "ui-shell-left-panel"
+      ]
+    },
+    {
+      "section": "patterns",
       "slug": "bulk-actions",
       "path": "docs/patterns/bulk-actions.md",
       "title": "Bulk actions",
@@ -1791,6 +1842,32 @@
         "menu",
         "notification",
         "selection-toolbar"
+      ]
+    },
+    {
+      "section": "patterns",
+      "slug": "card-deck",
+      "path": "docs/patterns/card-deck.md",
+      "title": "Card deck",
+      "summary": "Items that each ask for a decision, piled as cards in one place beside the list that names them. The top card is the one being read; the cards under it rest at their own small tilt, and its notification speaks for it alone.",
+      "status": "experimental",
+      "import": "import { InlineNotification } from \"@/components/vita/notification\"\nimport { Tile } from \"@/components/vita/tile\"",
+      "use_when": [
+        "A queue of items someone decides one at a time (proposals, approvals, reviews), each with its own record",
+        "The list beside it names every item, and choosing one should bring that item forward, not open another page"
+      ],
+      "avoid_when": [
+        "Items people compare or skim side by side → a list of cards, or a DataTable",
+        "Items with no decision to make → the list and a plain detail page",
+        "One item at a time with nothing waiting behind it → a single card"
+      ],
+      "related": [
+        "cards",
+        "notifications",
+        "list-items",
+        "app-column",
+        "tile",
+        "motion"
       ]
     },
     {
@@ -2116,7 +2193,8 @@
         "contained-list",
         "structured-list",
         "data-table",
-        "toggle"
+        "toggle",
+        "card-deck"
       ]
     },
     {
@@ -2136,7 +2214,8 @@
         "thinking",
         "inline-loading",
         "progress-bar",
-        "empty-states"
+        "empty-states",
+        "app-loading"
       ]
     },
     {
@@ -2350,16 +2429,19 @@
       "status": "experimental",
       "import": "import { SideNavigation } from \"@/components/vita/blocks/side-navigation\"",
       "use_when": [
-        "Areas that each hold several pages (Settings, Knowledge), more than one list can carry",
+        "Areas that each hold several pages (Agents, Knowledge), more than one list can carry",
         "The account belongs with the navigation, at the foot of the left panel"
       ],
       "avoid_when": [
         "Every area is one page → SideNavItem rows in LeftPanel",
         "Two groups people use side by side all day → SideNavMenu, both open at once",
-        "The rail → SideNavMenu, since a level needs its labels"
+        "The rail → SideNavMenu, since a level needs its labels",
+        "Settings → an app with its own column ([App column](#/patterns/app-column)), never a level here",
+        "An app's own pages beside the product's navigation → App column"
       ],
       "related": [
         "ui-shell-left-panel",
+        "app-column",
         "global-header",
         "popover",
         "content-switcher",

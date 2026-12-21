@@ -50,7 +50,7 @@ related: [file-uploader, menu, notification, common-actions]
 ## States
 
 - **Source.** A grab cursor at rest, grabbing while held. Lifted, it fades back and takes a dashed outline (150ms, spring).
-- **Chip.** It springs in from small and blurred (`animate-chip-in`), then follows the pointer without gliding. It waits, hidden, while the pointer is outside the window.
+- **Chip.** It springs in from small (`animate-chip-in`), then follows the pointer without gliding. It waits, hidden, while the pointer is outside the window.
 - **Zone, ready.** The dashed outline and a faint primary wash ease in around the content, and its tag scales up into view.
 - **Zone, over.** The outline closes in and turns solid primary, the wash deepens and the tag fills. The browser shows a copy cursor; anywhere that doesn't take it shows not-allowed.
 - **Drop.** The chip shrinks away where it was let go, the zone settles back and the toast arrives.

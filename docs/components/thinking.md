@@ -50,7 +50,7 @@ related: [inline-loading, progress-bar, loading-pattern]
 ## Rules
 
 1. **Agentic modes are water** (`tone="water"`, the default: they are AI provenance); basic uses `tone="brand"` or `current`. `spectrum` is the old name of `water` and still works.
-2. **Skeletons first** when the layout is known, no orb over a blank card.
+2. **Skeletons first** when the layout is known, no orb over a blank card. A Skeleton for words inside a line (a `<p>`, a button, a heading) takes `inline`, so it renders as a span on the text's middle.
 3. **Delay 300ms** so fast responses never flash a loader.
 4. **Name the work.** `label="Searching the help center"` is announced to screen readers.
 5. **Sizes:** `md` 24 is the smallest Sofia that reads as Sofia beside text (provenance lines, headers); `sm` 16 only in dense rows; inside a button Sofia draws at `md` 24 within the 16px icon slot (negative margin), so she reads clearly and the button keeps its size · `md` 24 · `lg` 48 regions · `xl` 96 empty regions · `2xl` 160 hero moments · `3xl` 280 the epicenter of a landing page (one per page).
