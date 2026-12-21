@@ -356,6 +356,8 @@
    animation to end) while it flows back. A Popover or Menu covers its button: the button's place is its first place. */
 @keyframes vita-liquid-hold { from { opacity: 1 } to { opacity: 1 } }
 [data-liquid] { animation: none; }
+/* The button's face over the morphing surface is a still picture of it: its label's own reveal never replays there. */
+[data-liquid-face], [data-liquid-face] * { animation: none !important; transition: none !important; }
 [data-liquid][data-state="closed"] { animation: vita-liquid-hold var(--vita-duration-moderate-01) linear both; }
 [data-liquid][data-state="closed"][data-exit="send"] { animation: var(--animate-modal-send); }
 [data-liquid="cover"] { position: relative; min-width: var(--radix-popper-anchor-width, 0px); }

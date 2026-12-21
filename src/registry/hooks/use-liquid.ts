@@ -1,5 +1,4 @@
 import * as React from "react"
-import { motionMs } from "@/registry/lib/utils"
 
 /**
  * useLiquid, an overlay that a button opens grows out of that button and flows back into it when it closes: one
@@ -43,7 +42,8 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
   // A floating overlay is placed against its Trigger, so only its Trigger can be its button; a Modal sits in the
   // centre, so the button that opened it can be any button.
   const button = buttonOf(content) ?? (wrapper ? null : justPressed(content))
-  if (!button || typeof content.animate !== "function" || !onScreen(button)) return undefined
+  // Nothing is measured here: the overlay isn't placed yet, and a layout forced now is paid again once it is.
+  if (!button || typeof content.animate !== "function") return undefined
   content.dataset.liquid = wrapper ? "cover" : ""
   // Unseen until it is placed and starts from the button, so no frame shows it anywhere else.
   content.style.opacity = "0"
@@ -71,9 +71,9 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     closing = false
     content.style.opacity = ""
     restoreButton ??= hide(button)
-    const shape = shapes(content, button)
+    const shape = onScreen(button) ? shapes(content, button) : null
     // A covering overlay changes shape in place; a Modal also travels to the centre, so it takes a modal's time.
-    const duration = motionMs(wrapper ? 240 : 400)
+    const duration = durationMs(wrapper ? 240 : 400)
     if (!duration || !shape) {
       running = [content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs(), easing: "linear" })]
       return
@@ -82,7 +82,7 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     content.append(face)
     const label = face.firstElementChild as HTMLElement
     // The morph's own easing: it starts and lands gently, so the surface never jumps from the button's size to the overlay's.
-    const ease = token("--vita-ease-morph", "cubic-bezier(0.45, 0, 0.15, 1)")
+    const ease = theme().ease
     running = [
       // Each step eased on its own (the effect itself runs linear): the shape over its whole share, then the shadow out.
       content.animate([{ ...shape.asButton, easing: ease }, { ...shape.asOverlay, offset: SHAPED, easing: "ease-out" }, shape.withShadow], { duration, easing: "linear" }),
@@ -104,7 +104,7 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     // A Modal whose action succeeded sends itself away (`data-exit="send"`); everything else flows back.
     const sent = content.dataset.exit === "send"
     const shape = !sent && button.isConnected && onScreen(button) ? shapes(content, button) : null
-    const duration = motionMs(150)
+    const duration = durationMs(150)
     if (sent) {
       restoreButton?.()
       restoreButton = null
@@ -118,7 +118,7 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     face.style.opacity = "0"
     content.append(face)
     const label = face.firstElementChild as HTMLElement
-    const ease = token("--vita-ease-morph", "cubic-bezier(0.45, 0, 0.15, 1)")
+    const ease = theme().ease
     // The morph run backwards: the content goes first, the fill comes back as the shape closes, the label lands last.
     running = [
       ...ownParts().map((part) => part.animate([{ opacity: 1 }, { opacity: 0, offset: CONTENT_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" })),
@@ -319,6 +319,28 @@ function fadeMs(): number {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 110 : 0
 }
 
-function token(name: string, fallback: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+/**
+ * The theme's motion scale and morph easing, read once and kept until the root's theme changes. Reading them on every
+ * open forced the whole document's style to be worked out again in the very frame the overlay should first show.
+ */
+let themeRead: { scale: number; ease: string } | null = null
+function theme(): { scale: number; ease: string } {
+  if (themeRead) return themeRead
+  const root = document.documentElement
+  const style = getComputedStyle(root)
+  const scale = parseFloat(style.getPropertyValue("--vita-motion-scale"))
+  themeRead = { scale: Number.isFinite(scale) ? Math.max(0, scale) : 1, ease: style.getPropertyValue("--vita-ease-morph").trim() || "cubic-bezier(0.45, 0, 0.15, 1)" }
+  new MutationObserver((_, observer) => {
+    themeRead = null
+    observer.disconnect()
+  }).observe(root, { attributes: true, attributeFilter: ["class", "style", "data-theme", "data-brand", "data-motion", "data-density"] })
+  return themeRead
+}
+
+/** A duration on the theme's motion speed: none while the theme boots or swaps, or under reduced motion. */
+function durationMs(ms: number): number {
+  const root = document.documentElement
+  if (root.hasAttribute("data-vita-booting") || root.hasAttribute("data-vita-swapping")) return 0
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return 0
+  return ms * theme().scale
 }
