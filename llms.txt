@@ -107,6 +107,9 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Date picker](docs/components/date-picker.md): Dates by typing first, with a calendar when it helps. Simple, single and range.
   - use: simple, known dates far from today (birthday, contract start years ago): typing is fastest; single, near-future scheduling where weekday context matters (go-live, deadline); range, periods (reporting range, booking)
   - avoid: Relative ranges ("Last 7 days") → Dropdown of presets (optionally + custom range); Time only → TextInput with time type
+- [Document tabs](docs/components/document-tabs.md): The things a person has open, a thread, a file, a run, as tabs over one content sheet, like a browser. The front tab is cut from the sheet, so tab and sheet read as one object.
+  - use: Several things open at once that people switch between (threads, files, runs, agents); A workspace where people open, close and rearrange what they work on themselves
+  - avoid: Peer views of one object (Overview · Activity · Settings) → Tabs; Moving between the product's areas (Inbox, Agents, Settings) → side navigation; One thing at a time, opened from a list → the list and its page, no tabs; Steps the user completes in order → ProgressIndicator
 - [Dropdown](docs/components/dropdown.md): Choosing values from a list, Dropdown (one), Combobox (one, filterable) and Multiselect (many), all built from the same Option rows.
   - use: Dropdown, one of 7–20 options, options need descriptions/icons, or consistent styling in app chrome; Combobox, one of 20+ options where users know what to type (tool, country, team member); Multiselect, several of more than 6 options (markets, tags, assignees); Inline type, compact "Sort by: Newest ▾" in toolbars
   - avoid: 2–6 options → RadioGroup (or ContentSwitcher for views); Actions → Menu / MenuButton (dropdowns choose values; menus do things); Options written inline as children → Select (same control)
@@ -202,7 +205,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
   - avoid: A precise or continuous colour (any hue, a hex value) → Slider or TextInput; More than about 14 colours → Dropdown with a colour icon per option; Choosing anything that isn't a colour → RadioGroup / ContentSwitcher
 - [Tabs](docs/components/tabs.md): Switch between peer views of the same context, Overview · Activity · Settings.
   - use: pill (default), page-level views of one object; a raised pill slides between tabs; line, dense toolbars or where a track would be too heavy; contained, tabs attached to a panel/tile (secondary level)
-  - avoid: Same data in different presentations → ContentSwitcher; The same content at a different size or scale → StepSlider (tabs mean different content in each); Steps the user must complete in order → ProgressIndicator; Navigation between different objects/areas → Side nav; Content users need to compare side by side → show both; A single tab → no tabs
+  - avoid: Same data in different presentations → ContentSwitcher; The same content at a different size or scale → StepSlider (tabs mean different content in each); Steps the user must complete in order → ProgressIndicator; The things a person has open (threads, files, runs), that they open, close and reorder → DocumentTabs; Moving between the product's areas → Side nav; Content users need to compare side by side → show both; A single tab → no tabs
 - [Tag](docs/components/tag.md): Short labels that categorise, show status in dense rows, or represent applied filters.
   - use: Read-only, categories/metadata on items (region, type); Status in dense table rows (with icon); Dismissible, applied filters / chosen values the user can remove; Selectable, quick filter chips (toggle on/off); Operational, "+3" that reveals more in a popover
   - avoid: Actions → Button; Status on detail pages or with more nuance → StatusIndicator; Long text (> 3 words) → it's not a tag
@@ -242,6 +245,9 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Agent conversation](docs/patterns/agent-conversation.md): How people and agents talk in Vita, the mini chat, thinking states, suggested replies and hand-offs to a person.
   - use: A product lets people talk to an agent (support, onboarding, internal assistants); An agent drafts something a person reviews and sends
   - avoid: The agent's answer is a page section, not a conversation → AISurface; A one-shot request that produces a result → Intent-first input
+- [Bulk actions](docs/patterns/bulk-actions.md): A bar that rises at the bottom of a list once rows are selected, with the count, Select all, up to four actions and Esc to clear. After an action it leaves, and a toast offers Undo.
+  - use: Lists, threads, files or cards where people act on several items at once (archive, assign, move, delete); The same few actions apply to every selected item
+  - avoid: A DataTable → its own batch bar, which morphs from the table's toolbar; One item at a time → the row's OverflowMenu; Acting on selected text → Selection toolbar; No action works on several items → rows that aren't selectable
 - [Cards](docs/patterns/cards.md): A card is a pattern, not a component. It is composed of components (a Tile, an Icon, Text) to show one item people scan in a set.
   - use: Items people scan side by side (tasks, tickets, runs, documents); A board or a grid where each item needs a status and a title
   - avoid: Uniform records people compare → Data table; A list with one line per item → List / Contained list
@@ -257,8 +263,11 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Disclosures](docs/patterns/disclosures.md): Progressive disclosure, show what most people need, reveal the rest on demand.
   - use: Advanced options most users don't touch; Secondary details that would clutter a summary
   - avoid: Hiding required fields → keep them in view; Hiding errors or critical information → keep it in view
-- [Email message](docs/patterns/email-message.md): One email, read or reviewed in place. Subject, sender, recipients and message; when an agent drafted it, a provenance header says so and carries the actions.
-  - use: Reviewing an email an agent drafted before it's sent; Showing a sent or received email inside a product (a thread, an activity log)
+- [Drag and drop](docs/patterns/drag-and-drop.md): People carry a resource (a record, a thread, a file, a rate) to the place that needs it. Only the places that take it light up, each saying what the drop does, and every drop is also a Send to menu action.
+  - use: Using a thing somewhere else on screen (quote a rate in a reply, attach a file to a ticket, add a source to an agent); Moving a thing between regions or windows of the product (a thread to a folder, a record to a split view)
+  - avoid: Files from the desktop → File uploader; Reordering a list → move rows with the keyboard and let them glide (FLIP); Moving text → the Selection toolbar's Cut and Paste; One action on many selected rows → Bulk actions
+- [Email message](docs/patterns/email-message.md): One email, read or reviewed in place, or a thread of them. Subject, sender, recipients, message and attachments; when an agent drafted it, a provenance header says so and carries Discard, Edit and Send.
+  - use: Reviewing an email an agent drafted before it's sent; Showing a sent or received email inside a product (a thread, an activity log); Reading a conversation of several emails → EmailThread
   - avoid: A chat turn → ChatBubble; Writing an email from scratch → Form with a TextArea, or Composer
 - [Empty states](docs/patterns/empty-states.md): Every region that can be empty has a designed empty state, first use, no results, or error, each with a next step.
   - use: A table, list, dashboard widget or page has nothing to show
@@ -291,6 +300,9 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Mic selector](docs/patterns/mic-selector.md): Choose which microphone to talk through, hear that it works, and mute it. One useMicrophone() drives the device list, the live preview and the mute.
   - use: Before or during a voice conversation, in settings or the conversation bar's settings; Anywhere the person records audio and may have more than one microphone
   - avoid: Choosing any other value → Dropdown; The whole voice call → ConversationBar (it opens this from its settings button)
+- [New tab](docs/patterns/new-tab.md): What a blank document tab holds. One focused field to open anything in this tab, the apps, and the things opened lately, so ⌘T and a few letters reach anything.
+  - use: A blank tab in DocumentTabs, opened with + or ⌘T, or left when the last tab closes
+  - avoid: Finding anything from anywhere, over the page → GlobalSearch; Searching one list on a page → Search; A product's home or dashboard → a page of its own
 - [Notifications](docs/patterns/notifications.md): Matching the message to the right channel, toast, inline, modal, callout, or the notification panel.
   - use: The system needs to tell the user something
   - avoid: Messages the user doesn't need to act on or know about → don't send them
@@ -330,6 +342,7 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Buttons](docs/decisions/buttons.md): One primary per page, dialog or side panel; the secondary is a faint primary wash with primary text; xl is rounder.
 - [Components and patterns](docs/decisions/components-and-patterns.md): A component is one building block with one job. A pattern is made of several components, arranged to do a task. Patterns never become components.
 - [Cursors say the interaction](docs/decisions/cursors.md): The pointer changes with what is under it, so people know before they click whether a thing opens, selects, types, drags or is unavailable.
+- [Tabs and document tabs](docs/decisions/document-tabs.md): Tabs switch peer views of one object; DocumentTabs hold the set of things a person has open. Areas of the product stay in the side navigation.
 - [Fields and options](docs/decisions/fields-and-options.md): Soft field borders at rest; dropdown options are whole-row targets with a reserved left tick slot.
 - [Finish setting up Vita](docs/decisions/finish-setting-up.md): A local copy of Vita gathers what the maker still has to teach it in one row at the top of the docs menu, and stops offering Installation once it's installed.
 - [Glass by elevation](docs/decisions/glass-by-elevation.md): Every floating surface is frosted glass, more frosted the higher it floats; the page scrolls beneath the shell so the material is visible.

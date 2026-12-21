@@ -1,14 +1,14 @@
 import * as React from "react"
 import type { DemoMap } from "./types"
-import { CircleDash, Incomplete, CheckmarkFilled, ArrowUp, Edit } from "@/registry/icons"
+import { CircleDash, Incomplete, CheckmarkFilled } from "@/registry/icons"
 import { Stack, Inline } from "@/registry/ui/layout"
 import { Text } from "@/registry/ui/text"
 import { Icon } from "@/registry/ui/icon"
 import { Tile } from "@/registry/ui/tile"
-import { Button, IconButton } from "@/registry/ui/button"
+import { IconButton } from "@/registry/ui/button"
 import { Menu, MenuTrigger, MenuContent, MenuRadioGroup, MenuRadioItem } from "@/registry/ui/menu"
 import { Avatar } from "@/registry/ui/avatar"
-import { EmailMessage } from "@/registry/blocks/email-message"
+import { EmailMessage, EmailThread } from "@/registry/blocks/email-message"
 import { StructuredList } from "@/registry/ui/structured-list"
 import { toast } from "@/registry/ui/notification"
 
@@ -85,12 +85,9 @@ function EmailDemo({ drafted = true }: { drafted?: boolean }) {
       editableRecipients
       time="Now"
       draftedBy={drafted ? "Request assistant" : undefined}
-      actions={drafted ? (
-        <>
-          <Button variant="ghost" size="sm" icon={Edit}>Edit</Button>
-          <Button size="sm" icon={ArrowUp} onClick={() => toast({ kind: "success", title: "Reply sent", subtitle: "sam.reyes@theo.ai" })}>Send</Button>
-        </>
-      ) : undefined}
+      onSend={drafted ? () => new Promise((done) => window.setTimeout(done, 900)) : undefined}
+      onEdit={drafted ? () => toast({ title: "Editing the draft", subtitle: "Request assistant hands it to you as it is." }) : undefined}
+      onDiscard={drafted ? () => undefined : undefined}
     >
       {/* The agent read a free-text request and turned it into fields the person can confirm before anything happens. */}
       <Stack gap="sm">
@@ -116,6 +113,81 @@ function EmailDemo({ drafted = true }: { drafted?: boolean }) {
   )
 }
 
+const sam = { name: "Sam Reyes", email: "sam.reyes@theo.ai" }
+const indie = { name: "Indie Novak", email: "indie@theo.ai" }
+const lena = { name: "Lena Ortiz", email: "lena.ortiz@theo.ai" }
+const omar = { name: "Omar Haddad", email: "omar.haddad@theo.ai" }
+const download = (name: string) => () => toast({ kind: "info", title: "Downloading", subtitle: name })
+
+/** A received message with its header behind a chevron, and two attachments. */
+function ReceivedDemo({ open = false }: { open?: boolean }) {
+  return (
+    <EmailMessage
+      className="max-w-lg"
+      subject="Support workspace: access list"
+      from={sam}
+      to={["indie@theo.ai"]}
+      cc={["lena.ortiz@theo.ai", "omar.haddad@theo.ai"]}
+      replyTo="it-requests@theo.ai"
+      time="09:42"
+      date="Thu 3 Oct 2026, 09:42"
+      expandableDetails
+      defaultDetailsOpen={open}
+      attachments={[
+        { name: "access-list.csv", size: "4 KB", onDownload: download("access-list.csv") },
+        { name: "support-roles.pdf", size: "212 KB", onOpen: () => toast({ kind: "info", title: "Opening", subtitle: "support-roles.pdf" }), onDownload: download("support-roles.pdf") },
+      ]}
+    >
+      <Stack gap="sm">
+        <Text>Hi Indie,</Text>
+        <Text>The three new people need Editor on Support by Friday. The list and the role descriptions are attached.</Text>
+        <Text>Sam</Text>
+      </Stack>
+    </EmailMessage>
+  )
+}
+
+/** Five messages and a drafted reply: the three between the first and the latest fold into one row. */
+function ThreadDemo({ expanded = false }: { expanded?: boolean }) {
+  return (
+    <EmailThread
+      className="max-w-lg"
+      defaultExpanded={expanded}
+      label="Access for the new team"
+      reply={
+        <EmailMessage
+          from={indie}
+          to={["sam.reyes@theo.ai"]}
+          time="Now"
+          draftedBy="Request assistant"
+          onSend={() => new Promise((done) => window.setTimeout(done, 900))}
+          onEdit={() => toast({ title: "Editing the draft", subtitle: "Request assistant hands it to you as it is." })}
+          onDiscard={() => undefined}
+          onRestore={() => undefined}
+        >
+          <Text>Hi Sam, Lena, Omar and Mei have Editor on Support from today. Indie</Text>
+        </EmailMessage>
+      }
+    >
+      <EmailMessage from={sam} to={["indie@theo.ai"]} time="Mon 09:10" snippet="Can the new team get access by Friday?" expandableDetails>
+        <Text>Hi Indie, can the new team get access to Support by Friday? Sam</Text>
+      </EmailMessage>
+      <EmailMessage from={indie} to={["sam.reyes@theo.ai"]} time="Mon 11:02" snippet="Yes. Which role do they need?" expandableDetails>
+        <Text>Yes. Which role do they need? Indie</Text>
+      </EmailMessage>
+      <EmailMessage from={lena} to={["indie@theo.ai"]} cc={["sam.reyes@theo.ai"]} time="Tue 08:30" snippet="Editor, please: we answer tickets from day one." expandableDetails>
+        <Text>Editor, please: we answer tickets from day one. Lena</Text>
+      </EmailMessage>
+      <EmailMessage from={omar} to={["indie@theo.ai"]} cc={["sam.reyes@theo.ai"]} time="Tue 14:15" snippet="Same for me, and Mei joins on Thursday." expandableDetails>
+        <Text>Same for me, and Mei joins on Thursday. Omar</Text>
+      </EmailMessage>
+      <EmailMessage from={sam} to={["indie@theo.ai"]} cc={["lena.ortiz@theo.ai", "omar.haddad@theo.ai"]} time="09:42" date="Thu 3 Oct 2026, 09:42" expandableDetails>
+        <Text>Ada approved it. Four people, Editor on Support, by Friday. Sam</Text>
+      </EmailMessage>
+    </EmailThread>
+  )
+}
+
 export const peopleDemos: DemoMap = {
   "components/avatar": [
     {
@@ -135,8 +207,12 @@ export const peopleDemos: DemoMap = {
     },
   ],
   "patterns/email-message": [
-    { title: "Drafted by an agent", description: "The agent read a free-text request and turned it into structured fields to confirm. The header names the agent and carries the actions; add Cc or Bcc from the To line, remove them with ×.", render: () => <EmailDemo /> },
+    { title: "Drafted by an agent", description: "The agent read a free-text request and turned it into structured fields to confirm. The header names the agent and carries Discard, Edit and Send; add Cc or Bcc from the To line, remove them with ×. Discard folds the draft away and the toast's Undo brings it back.", render: () => <EmailDemo /> },
     { title: "Without the header", description: "A message people wrote: no provenance, no header.", render: () => <EmailDemo drafted={false} /> },
+    { title: "A thread", description: "The first and the latest message stay open; the three between fold into one row. Press it and they unfold in place, one after another. The drafted reply comes last.", render: () => <ThreadDemo /> },
+    { title: "A thread, unfolded", description: "Every message open; the row stays where it was and now says Hide, so a second press folds them away again.", render: () => <ThreadDemo expanded /> },
+    { title: "Header details", description: "A received message folds its recipients into one line. The chevron opens every field: From, Reply to, To, Cc, Subject and Date.", render: () => <ReceivedDemo /> },
+    { title: "Header details, open", description: "The same message with its details open: the chevron points up.", render: () => <ReceivedDemo open /> },
   ],
   "patterns/cards": [
     {

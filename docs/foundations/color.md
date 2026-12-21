@@ -56,6 +56,7 @@ One map from meaning to colour and glyph, used by every status surface (`registr
 3. **Status colors are reserved.** Green is success, red is error, destructive or left to do (a `Counter`), orange is warning. A red "Sale" badge is a bug.
 4. **Dark mode is its own palette.** Surfaces get lighter as they rise; system colors brighten. Never write `dark:` overrides.
 5. **Selection takes the solid primary on grey.** The wash is mixed for the page, so on a grey container (layer-2 and up) it reads brighter than the card in light mode and darker than it in dark mode. Give that container `selection-solid` and its selected rows take the primary, the brand's 500 step, with its label colour; `ListGroup` already does.
+6. **Selection rests grey when its list isn't in use.** A list you work through row by row (a mailbox's threads, a chat list, a file table) takes `selection-focus`: its selected row is the primary tint while focus is anywhere in the list, and a neutral grey once the person clicks or tabs elsewhere, so only the list in use shows its selection in colour. The row's text keeps its colours.
 
 ## Contrast
 

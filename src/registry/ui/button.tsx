@@ -2,7 +2,7 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
 import type { IconType } from "@/registry/icons"
-import { cn, motionMs, EASE_PRODUCTIVE } from "@/registry/lib/utils"
+import { cn } from "@/registry/lib/utils"
 import { OnPrimaryContext } from "@/registry/lib/on-primary"
 import { Icon, SwapIcon, DrawnMark } from "@/registry/ui/icon"
 import { ErrorFilled } from "@/registry/icons"
@@ -184,19 +184,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       return () => window.clearTimeout(t)
     }, [leaving])
 
-    // The width glides when the label or slot changes ("Save" → "Saving" → "Couldn't save"): measured before and
-    // after the change, then animated, so the button never jumps to its new size.
-    const lastWidth = React.useRef<number | null>(null)
-    React.useLayoutEffect(() => {
-      const el = inner.current
-      if (!el || asChild) return
-      const w = el.offsetWidth
-      const from = lastWidth.current
-      lastWidth.current = w
-      const duration = motionMs(240) // moderate-02, on the theme's motion speed
-      if (from === null || Math.abs(from - w) < 0.5 || !duration) return
-      el.animate([{ width: `${from}px`, overflow: "clip" }, { width: `${w}px`, overflow: "clip" }], { duration, easing: EASE_PRODUCTIVE })
-    }, [status, label, asChild])
+    // The width hugs the label at once when the label or slot changes ("Save" → "Saving" → "Couldn't save"): no glide.
+    // The label's own reveal carries the change, so a resize never makes the button swing.
     return (
       <Comp
         ref={inner}

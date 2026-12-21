@@ -148,7 +148,8 @@ export function LiveWaveform({
       role="img"
       aria-label={`${label}${active ? ", live" : processing ? ", working" : ""}`}
       className={cn(
-        "block w-full [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]",
+        // A whole-pixel width: the canvas is drawn at clientWidth, and a fractional width would stretch it soft.
+        "block w-[round(down,100%,1px)] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]",
         tone === "brand" && "text-primary",
         tone === "current" && "text-current",
         className,

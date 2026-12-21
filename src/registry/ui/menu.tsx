@@ -24,7 +24,7 @@ const contentClasses = cn(
 )
 const itemClasses = cn(
   "group/mi relative flex h-control-md cursor-pointer items-center gap-2 rounded-inner-1.5 px-2.5 text-body outline-none select-none",
-  "data-[highlighted]:bg-primary data-[highlighted]:text-primary-foreground data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground",
+  "data-[highlighted]:bg-primary data-[highlighted]:text-primary-foreground data-[highlighted]:[&_svg]:text-current! data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground",
 )
 
 // The mark is always drawn in the DOM; the item's data-state un-draws it (past the path's end, DRAWN_OFF) when unchecked.

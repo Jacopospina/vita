@@ -692,6 +692,33 @@
     },
     {
       "section": "components",
+      "slug": "document-tabs",
+      "path": "docs/components/document-tabs.md",
+      "title": "Document tabs",
+      "summary": "The things a person has open, a thread, a file, a run, as tabs over one content sheet, like a browser. The front tab is cut from the sheet, so tab and sheet read as one object.",
+      "status": "experimental",
+      "import": "import { DocumentTabs } from \"@/components/vita/document-tabs\"\n\n<DocumentTabs tabs={tabs} value={front} onValueChange={setFront} onClose={close} onNew={openNew} onReorder={reorder}>{page}</DocumentTabs>",
+      "use_when": [
+        "Several things open at once that people switch between (threads, files, runs, agents)",
+        "A workspace where people open, close and rearrange what they work on themselves"
+      ],
+      "avoid_when": [
+        "Peer views of one object (Overview · Activity · Settings) → Tabs",
+        "Moving between the product's areas (Inbox, Agents, Settings) → side navigation",
+        "One thing at a time, opened from a list → the list and its page, no tabs",
+        "Steps the user completes in order → ProgressIndicator"
+      ],
+      "related": [
+        "tabs",
+        "new-tab",
+        "side-navigation",
+        "status-indicators",
+        "icon-placeholder",
+        "menu"
+      ]
+    },
+    {
+      "section": "components",
       "slug": "dropdown",
       "path": "docs/components/dropdown.md",
       "title": "Dropdown",
@@ -735,7 +762,8 @@
       "related": [
         "form",
         "progress-bar",
-        "inline-loading"
+        "inline-loading",
+        "drag-and-drop"
       ]
     },
     {
@@ -1437,14 +1465,16 @@
         "Same data in different presentations → ContentSwitcher",
         "The same content at a different size or scale → StepSlider (tabs mean different content in each)",
         "Steps the user must complete in order → ProgressIndicator",
-        "Navigation between different objects/areas → Side nav",
+        "The things a person has open (threads, files, runs), that they open, close and reorder → DocumentTabs",
+        "Moving between the product's areas → Side nav",
         "Content users need to compare side by side → show both",
         "A single tab → no tabs"
       ],
       "related": [
         "content-switcher",
         "progress-indicator",
-        "page-header"
+        "page-header",
+        "document-tabs"
       ]
     },
     {
@@ -1738,6 +1768,33 @@
     },
     {
       "section": "patterns",
+      "slug": "bulk-actions",
+      "path": "docs/patterns/bulk-actions.md",
+      "title": "Bulk actions",
+      "summary": "A bar that rises at the bottom of a list once rows are selected, with the count, Select all, up to four actions and Esc to clear. After an action it leaves, and a toast offers Undo.",
+      "status": "experimental",
+      "import": "import { BulkActions, type BulkAction } from \"@/components/vita/blocks/bulk-actions\"\nimport { useRowSelection } from \"@/components/vita/hooks/use-row-selection\"",
+      "use_when": [
+        "Lists, threads, files or cards where people act on several items at once (archive, assign, move, delete)",
+        "The same few actions apply to every selected item"
+      ],
+      "avoid_when": [
+        "A DataTable → its own batch bar, which morphs from the table's toolbar",
+        "One item at a time → the row's OverflowMenu",
+        "Acting on selected text → Selection toolbar",
+        "No action works on several items → rows that aren't selectable"
+      ],
+      "related": [
+        "data-table",
+        "list-items",
+        "checkbox",
+        "menu",
+        "notification",
+        "selection-toolbar"
+      ]
+    },
+    {
+      "section": "patterns",
       "slug": "cards",
       "path": "docs/patterns/cards.md",
       "title": "Cards",
@@ -1843,15 +1900,41 @@
     },
     {
       "section": "patterns",
+      "slug": "drag-and-drop",
+      "path": "docs/patterns/drag-and-drop.md",
+      "title": "Drag and drop",
+      "summary": "People carry a resource (a record, a thread, a file, a rate) to the place that needs it. Only the places that take it light up, each saying what the drop does, and every drop is also a Send to menu action.",
+      "status": "experimental",
+      "import": "import { DragSource, useDragResource, dragSourceClass, DropZone, SendToMenu, useDropActions, sendTo, DragChip, RESOURCE_TYPE, type DragResource, type DropAction } from \"@/components/vita/drag-and-drop\"",
+      "use_when": [
+        "Using a thing somewhere else on screen (quote a rate in a reply, attach a file to a ticket, add a source to an agent)",
+        "Moving a thing between regions or windows of the product (a thread to a folder, a record to a split view)"
+      ],
+      "avoid_when": [
+        "Files from the desktop → File uploader",
+        "Reordering a list → move rows with the keyboard and let them glide (FLIP)",
+        "Moving text → the Selection toolbar's Cut and Paste",
+        "One action on many selected rows → Bulk actions"
+      ],
+      "related": [
+        "file-uploader",
+        "menu",
+        "notification",
+        "common-actions"
+      ]
+    },
+    {
+      "section": "patterns",
       "slug": "email-message",
       "path": "docs/patterns/email-message.md",
       "title": "Email message",
-      "summary": "One email, read or reviewed in place. Subject, sender, recipients and message; when an agent drafted it, a provenance header says so and carries the actions.",
+      "summary": "One email, read or reviewed in place, or a thread of them. Subject, sender, recipients, message and attachments; when an agent drafted it, a provenance header says so and carries Discard, Edit and Send.",
       "status": "experimental",
-      "import": "import { EmailMessage } from \"@/components/vita/blocks/email-message\"",
+      "import": "import { EmailMessage, EmailThread } from \"@/components/vita/blocks/email-message\"",
       "use_when": [
         "Reviewing an email an agent drafted before it's sent",
-        "Showing a sent or received email inside a product (a thread, an activity log)"
+        "Showing a sent or received email inside a product (a thread, an activity log)",
+        "Reading a conversation of several emails → EmailThread"
       ],
       "avoid_when": [
         "A chat turn → ChatBubble",
@@ -1861,7 +1944,10 @@
         "avatar",
         "ai-label",
         "chat-bubble",
-        "composer"
+        "composer",
+        "list-item",
+        "notification",
+        "disclosures"
       ]
     },
     {
@@ -2093,6 +2179,31 @@
         "voice-conversation",
         "live-waveform",
         "dropdown"
+      ]
+    },
+    {
+      "section": "patterns",
+      "slug": "new-tab",
+      "path": "docs/patterns/new-tab.md",
+      "title": "New tab",
+      "summary": "What a blank document tab holds. One focused field to open anything in this tab, the apps, and the things opened lately, so ⌘T and a few letters reach anything.",
+      "status": "experimental",
+      "import": "import { NewTab } from \"@/components/vita/blocks/new-tab\"",
+      "use_when": [
+        "A blank tab in DocumentTabs, opened with + or ⌘T, or left when the last tab closes"
+      ],
+      "avoid_when": [
+        "Finding anything from anywhere, over the page → GlobalSearch",
+        "Searching one list on a page → Search",
+        "A product's home or dashboard → a page of its own"
+      ],
+      "related": [
+        "document-tabs",
+        "search",
+        "list-item",
+        "icon-placeholder",
+        "empty-states",
+        "global-search"
       ]
     },
     {
@@ -2409,6 +2520,23 @@
         "motion",
         "touch",
         "ai-label"
+      ]
+    },
+    {
+      "section": "decisions",
+      "slug": "document-tabs",
+      "path": "docs/decisions/document-tabs.md",
+      "title": "Tabs and document tabs",
+      "summary": "Tabs switch peer views of one object; DocumentTabs hold the set of things a person has open. Areas of the product stay in the side navigation.",
+      "status": "accepted",
+      "date": "2026-12-21",
+      "decided_by": "Jacopo",
+      "related": [
+        "tabs",
+        "document-tabs",
+        "new-tab",
+        "side-navigation",
+        "components-and-patterns"
       ]
     },
     {

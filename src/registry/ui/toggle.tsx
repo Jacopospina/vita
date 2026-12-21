@@ -126,7 +126,7 @@ export function Toggle({ label, hideLabel, helperText, stateText, size = "md", l
             // Squircle track; the knob inside is concentric (its radius = track radius − the 2px padding). The track
             // stops at the knob's own radius (half its width) plus that padding, so a slim knob never crowds its curve.
             // Sideways touches belong to the switch (the drag); up and down stays the page's.
-            "group/switch peer relative tap inline-flex shrink-0 cursor-pointer touch-pan-y items-center squircle p-0.5 duration-fast-02 ease-productive focus-ring",
+            "group/switch peer @container relative tap inline-flex shrink-0 cursor-pointer touch-pan-y items-center squircle p-0.5 duration-fast-02 ease-productive focus-ring",
             "bg-border-strong data-[state=checked]:bg-success disabled:cursor-not-allowed disabled:bg-layer-3",
             // Hover, on and off: the track moves a step toward the text colour (darker in light, lighter in dark).
             "enabled:hover:bg-[color-mix(in_oklab,var(--vita-border-strong)_80%,var(--vita-foreground))]",
@@ -140,12 +140,13 @@ export function Toggle({ label, hideLabel, helperText, stateText, size = "md", l
           <SwitchPrimitive.Thumb
             ref={knob}
             className={cn(
-              "pointer-events-none block squircle bg-background shadow-raised duration-moderate-01 ease-spring [--vita-squircle-r:calc(var(--vita-radius-sm)-2px)]",
+              "pointer-events-none block h-full squircle bg-background shadow-raised duration-moderate-01 ease-spring [--vita-squircle-r:calc(var(--vita-radius-sm)-2px)]",
               // A slim rectangle knob (half as wide as tall-ish: 12×20 md, 8×12 sm). Press: it stretches toward where it will travel (anchored on its
-              // resting side); release: springs back.
-              size === "md"
-                ? "h-5 w-3 data-[state=checked]:translate-x-6 group-active/switch:w-4 group-active/switch:data-[state=checked]:translate-x-5"
-                : "h-3 w-2 data-[state=checked]:translate-x-4 group-active/switch:w-3 group-active/switch:data-[state=checked]:translate-x-3",
+              // resting side); release: springs back. On, it travels the track's inner width less its own (100cqw − 100%), measured rather than
+              // summed from spacing steps that each round to a whole pixel, so both ends keep the same gap at any density. Its height
+              // is the track's inner height for the same reason: top and bottom gaps both equal the padding.
+              "data-[state=checked]:translate-x-[calc(100cqw-100%)]",
+              size === "md" ? "w-3 group-active/switch:w-4" : "w-2 group-active/switch:w-3",
             )}
           />
         </SwitchPrimitive.Root>

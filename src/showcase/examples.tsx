@@ -258,7 +258,7 @@ export function RunsExample() {
       toolbar={
         <>
           <Search variant="toolbar" size="md" placeholder="Search runs" />
-          <Inline gap="xs">
+          <Inline gap="xs" wrap>
             {(["error", "pending", "in-progress"] as const).map((s) => (
               <SelectableTag key={s} selected={only === s} onSelectedChange={(on) => setOnly(on ? s : null)}>{statusLabel[s]}</SelectableTag>
             ))}

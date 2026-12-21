@@ -16,6 +16,8 @@ status: stable
 | Several related actions under one label ("Export ▾") | `MenuButton` | A dropdown (dropdowns pick values) |
 | One default action + variations ("Save" + "Save as…") | `ComboButton` | Two separate buttons |
 | Secondary actions on a row, card or tile | `OverflowMenu` (⋮) | Rows of icon buttons (max 2 visible) |
+| One action on several selected items in a list, thread, file view or card grid | `BulkActions` + `useRowSelection` (Bulk actions pattern); a `DataTable` keeps its own batch bar | The same action repeated row by row |
+| Use a record, thread or file somewhere else on screen (quote it, attach it, add it) | `DragSource` + `DropZone`, with `SendToMenu` in the row's ⋮ (Drag and drop pattern) | Copying its text across, a drop with no menu path |
 | Destructive action | `Button` danger **inside** a `ConfirmModal` | A danger button that acts immediately |
 | Go somewhere | `Link` (text) / `ClickableTile` (card) | A button that navigates |
 | Format text | `Toolbar` (Text toolbar pattern) | A row of loose icon buttons |
@@ -82,6 +84,7 @@ Are items uniform records with the same attributes?
 | Need | Use | Not |
 |---|---|---|
 | Peer views of one object (Overview · Activity · Settings) | `Tabs` | ContentSwitcher |
+| The things a person has open, to switch, close and reorder (threads, files, runs) | `DocumentTabs` (+ the New tab pattern) | Tabs, open things in the side nav |
 | Same data, different presentation (List · Grid) | `ContentSwitcher` | Tabs |
 | The same content at a different scale (size 48 · 64 · 80, density, zoom) | `StepSlider` | Tabs, ContentSwitcher |
 | Many sections the user scans by title (FAQ, filters) | `Accordion` | Tabs (> 6) |

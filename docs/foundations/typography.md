@@ -46,4 +46,4 @@ avoid_when:
 5. **Numbers are values.** Mark them `tabular-nums` and right-align them when they're compared.
 6. **Never truncate** labels, errors or actions.
 
-> [!NOTE] Sizes are `base × ratio^n`. Change `--vita-type-base` or `--vita-type-ratio`, never individual sizes.
+> [!NOTE] Sizes are `base × ratio^n`, and sizes and line heights are rounded to whole pixels. Change `--vita-type-base` or `--vita-type-ratio`, never individual sizes.

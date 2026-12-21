@@ -24,7 +24,7 @@ export function Timeline({ events, label = "Timeline", className }: { events: Ti
       {events.map((e, i) => (
         <li key={e.id} className="relative grid grid-cols-[1.5rem_1fr] gap-x-3 pb-6 last:pb-0">
           {/* the line: joins this marker to the next one */}
-          {i < events.length - 1 && <span aria-hidden className="absolute top-6 bottom-0 left-3 w-px -translate-x-1/2 bg-divider" />}
+          {i < events.length - 1 && <span aria-hidden className="absolute top-6 bottom-0 left-3 -ml-px w-px bg-divider" />}
           <span aria-hidden className="flex size-6 items-center justify-center">
             {e.tone ? (
               <Icon as={status[e.tone].icon} className={status[e.tone].iconColor} />

@@ -7,6 +7,7 @@ import { Label } from "@/registry/ui/form"
 import { Thinking } from "@/registry/ui/thinking"
 import { useExit } from "@/registry/hooks/use-exit"
 import { useFlip } from "@/registry/hooks/use-flip"
+import { useDropTarget } from "@/registry/hooks/use-drop-target"
 
 /**
  * FileUploader, attach files. Two entry points, one list:
@@ -35,7 +36,8 @@ export function FileUploader({ label, description, accept, multiple = true, maxS
   className?: string
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null)
-  const [over, setOver] = React.useState(false)
+  // Only files light it up: a record or a thread carried from elsewhere in the product passes over it.
+  const drop = useDropTarget({ accepts: (types) => types.includes("Files"), onDrop: (data) => onFilesAdded(Array.from(data.files)), disabled })
   const id = React.useId()
   const hint = description ?? [accept && `Accepted: ${accept.replaceAll(",", ", ")}`, maxSizeMb && `Max ${maxSizeMb} MB per file`].filter(Boolean).join(" · ")
   const pick = () => inputRef.current?.click()
@@ -58,13 +60,11 @@ export function FileUploader({ label, description, accept, multiple = true, maxS
           type="button"
           disabled={disabled}
           onClick={pick}
-          onDragOver={(e) => { e.preventDefault(); setOver(true) }}
-          onDragLeave={() => setOver(false)}
-          onDrop={(e) => { e.preventDefault(); setOver(false); onFilesAdded(Array.from(e.dataTransfer.files)) }}
+          {...drop.props}
           className={cn(
             "flex min-h-20 w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border-strong p-5 text-body text-muted-foreground",
             " duration-fast-02 ease-productive hover:bg-hover focus-ring disabled:pointer-events-none disabled:text-disabled-foreground",
-            over && "border-primary bg-selected",
+            drop.over && "border-primary bg-selected",
           )}
         >
           <Icon as={Upload} size="md" className="text-primary" />

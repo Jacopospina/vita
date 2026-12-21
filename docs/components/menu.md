@@ -27,6 +27,7 @@ Trigger → content (surface `raised`, `shadow-floating`) → items (icon? · la
 4. **One level of sub-menu, max.** If you need two, the menu is a page.
 5. **Context menus are accelerators, never the only path.** Every context action must exist in visible UI too.
 6. **Show shortcuts** when they exist; this is how users learn them.
+7. **One colour on the highlighted row.** The moved-to row fills with primary, and its words and every icon in it (leading icon, sub-menu chevron, check) turn `primary-foreground`: never a grey icon on the fill. The item enforces it, so an icon given its own muted colour still follows.
 
 ## Behavior
 

@@ -5,6 +5,9 @@ import { inputDemos } from "./inputs"
 import { dataDemos } from "./data"
 import { feedbackDemos } from "./feedback"
 import { patternDemos } from "./patterns"
+import { documentTabDemos } from "./document-tabs"
+import { bulkActionsDemos } from "./bulk-actions"
+import { dragAndDropDemos } from "./drag-and-drop"
 import { aboutDemos } from "./about"
 import { interactionDemos } from "./interaction"
 import { chatDemos } from "./chat"
@@ -23,4 +26,7 @@ export const demos: DemoMap = {
   ...dataDemos,
   ...feedbackDemos,
   ...patternDemos,
+  ...documentTabDemos,
+  ...bulkActionsDemos,
+  ...dragAndDropDemos,
 }

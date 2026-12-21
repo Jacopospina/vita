@@ -11,10 +11,11 @@ avoid_when:
   - Same data in different presentations → ContentSwitcher
   - The same content at a different size or scale → StepSlider (tabs mean different content in each)
   - Steps the user must complete in order → ProgressIndicator
-  - Navigation between different objects/areas → Side nav
+  - The things a person has open (threads, files, runs), that they open, close and reorder → DocumentTabs
+  - Moving between the product's areas → Side nav
   - Content users need to compare side by side → show both
   - A single tab → no tabs
-related: [content-switcher, progress-indicator, page-header]
+related: [content-switcher, progress-indicator, page-header, document-tabs]
 ---
 
 ## Variants

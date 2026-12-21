@@ -278,32 +278,34 @@
   /* A square with centred content: 0 at Square, half its side (a circle) at Round. Without length division, md. */
   --vita-radius-disc: calc(var(--vita-radius-md) + var(--vita-radius-reach));
 
-  /* density-driven control sizes, desktop-native density (xs 20 · sm 24 · md 28 · lg 32 · xl 36) */
-  --vita-control-xs: calc(1.25rem * var(--_d));
-  --vita-control-sm: calc(1.5rem * var(--_d));
-  --vita-control-md: calc(1.75rem * var(--_d));
-  --vita-control-lg: calc(2rem * var(--_d));
-  --vita-control-xl: calc(2.25rem * var(--_d));
-  --vita-inset-sm: calc(0.375rem * var(--_d));
-  --vita-inset: calc(0.5rem * var(--_d));
-  --vita-inset-lg: calc(0.75rem * var(--_d));
+  /* density-driven control sizes, desktop-native density (xs 20 · sm 24 · md 28 · lg 32 · xl 36). Every derived length
+     lands on a whole pixel: at a density like 0.9 a control would be 25.2px tall, its edges would blur, and two equal
+     gaps would render a pixel apart. */
+  --vita-control-xs: round(calc(1.25rem * var(--_d)), 1px);
+  --vita-control-sm: round(calc(1.5rem * var(--_d)), 1px);
+  --vita-control-md: round(calc(1.75rem * var(--_d)), 1px);
+  --vita-control-lg: round(calc(2rem * var(--_d)), 1px);
+  --vita-control-xl: round(calc(2.25rem * var(--_d)), 1px);
+  --vita-inset-sm: round(calc(0.375rem * var(--_d)), 1px);
+  --vita-inset: round(calc(0.5rem * var(--_d)), 1px);
+  --vita-inset-lg: round(calc(0.75rem * var(--_d)), 1px);
   /* fields hold a floating label, so they are a step taller (sm 36 · md 40 · lg 44) */
-  --vita-field-sm: calc(2.25rem * var(--_d));
-  --vita-field-md: calc(2.5rem * var(--_d));
-  --vita-field-lg: calc(2.75rem * var(--_d));
+  --vita-field-sm: round(calc(2.25rem * var(--_d)), 1px);
+  --vita-field-md: round(calc(2.5rem * var(--_d)), 1px);
+  --vita-field-lg: round(calc(2.75rem * var(--_d)), 1px);
 
-  /* type ramp: base × ratio^n, ratio 1.2 on 13px gives 11 · 13 · 16 · 19 · 22 · 27 · 32 */
+  /* type ramp: base × ratio^n, each size rounded to a whole pixel: ratio 1.2 on 13px gives 11 · 13 · 16 · 19 · 22 · 27 · 32 */
   --_r: var(--vita-type-ratio);
-  --vita-text-caption: calc(var(--_t) * pow(var(--_r), -1));
-  --vita-text-footnote: calc(var(--_t) * pow(var(--_r), -0.5));
-  --vita-text-body: var(--_t);
-  --vita-text-body-lg: calc(var(--_t) * pow(var(--_r), 0.75));
-  --vita-text-headline: calc(var(--_t) * var(--_r));
-  --vita-text-title-3: calc(var(--_t) * pow(var(--_r), 2));
-  --vita-text-title-2: calc(var(--_t) * pow(var(--_r), 3));
-  --vita-text-title-1: calc(var(--_t) * pow(var(--_r), 4));
-  --vita-text-large-title: calc(var(--_t) * pow(var(--_r), 5));
-  --vita-text-display: calc(var(--_t) * pow(var(--_r), 7));
+  --vita-text-caption: round(calc(var(--_t) * pow(var(--_r), -1)), 1px);
+  --vita-text-footnote: round(calc(var(--_t) * pow(var(--_r), -0.5)), 1px);
+  --vita-text-body: round(var(--_t), 1px);
+  --vita-text-body-lg: round(calc(var(--_t) * pow(var(--_r), 0.75)), 1px);
+  --vita-text-headline: round(calc(var(--_t) * var(--_r)), 1px);
+  --vita-text-title-3: round(calc(var(--_t) * pow(var(--_r), 2)), 1px);
+  --vita-text-title-2: round(calc(var(--_t) * pow(var(--_r), 3)), 1px);
+  --vita-text-title-1: round(calc(var(--_t) * pow(var(--_r), 4)), 1px);
+  --vita-text-large-title: round(calc(var(--_t) * pow(var(--_r), 5)), 1px);
+  --vita-text-display: round(calc(var(--_t) * pow(var(--_r), 7)), 1px);
 }
 /* With length division: in proportion to the square's side, 22% at the default radius, a circle (50%) at Round. */
 @supports (width: calc(1px * (1px / 1px))) {
