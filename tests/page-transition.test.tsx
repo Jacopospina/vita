@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach, vi } from "vitest"
 import { render, cleanup, act } from "@testing-library/react"
 import { usePageTransition, PAGE_WAIT_MS } from "@/registry/hooks/use-page-transition"
 import { Skeleton } from "@/registry/ui/loading"
+import { ScrambleText } from "@/registry/ui/scramble-text"
 
 function Shell({ page, loading, waiting }: { page: string; loading: boolean; waiting?: React.ReactNode }) {
   const main = React.useRef<HTMLElement>(null)
@@ -83,5 +84,15 @@ describe("Skeleton", () => {
   it("is a block by default", () => {
     const { container } = render(<Skeleton />)
     expect(container.querySelector("[data-skeleton]")!.tagName).toBe("DIV")
+  })
+})
+
+describe("ScrambleText", () => {
+  afterEach(cleanup)
+  it("holds a page like a Skeleton while it scrambles, and lets go once its text is in", () => {
+    const { container, rerender } = render(<ScrambleText text={undefined} length={8} />)
+    expect(container.querySelector("[data-skeleton]")).not.toBeNull()
+    rerender(<ScrambleText text="Ada Lovelace" />)
+    expect(container.querySelector("[data-skeleton]")).toBeNull()
   })
 })

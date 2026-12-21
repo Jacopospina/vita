@@ -25,7 +25,7 @@ related: [loading, thinking, inline-loading]
 - **Set the style, not a shape.** Pass the same text classes the final text will have, so nothing moves when it arrives.
 - **Guess the length.** `length` is the expected number of characters: a name about 14, a value about 6.
 - **Pick the charset by content.** `letters` for words, `digits` for numbers, `mixed` for IDs and codes.
-- **Never clipped.** A changing glyph's blur reaches past it; nothing around it may cut it flat.
+- **Never clipped.** A glyph cut flat at its edge reads as broken; nothing around it may clip it.
 - **Values use it too.** `Kpi loading` scrambles its digits in the numeric face, and the real number locks in digit by digit at the same size.
 - **Text present on mount never scrambles.** Static content never animates on load; only text that arrives later resolves.
 

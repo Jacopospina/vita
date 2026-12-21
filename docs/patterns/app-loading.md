@@ -42,7 +42,7 @@ Once the loader has gone, the interface arrives in reading order, left to right,
 
 ## Rules
 
-1. **End on the clock.** Every step ends on a timer as long as its own animation, whichever comes first with the animation's end. A tab out of sight plays no animation; a step that waits for one would never end there.
+1. **End on the clock.** Every step ends on its animation's end or on a timer as long as that animation, whichever comes first. A tab out of sight plays no animation; a step that waits for one would never end there.
 2. **Rest visible.** The hidden start belongs only to the running animation (`animation-fill-mode: backwards`), never to a base style cleared later, so a part whose animation never runs is simply there.
 3. **Out of sight, no motion.** A tab opened in the background skips the loader and the arrival and shows the interface as it is; a tab put out of sight midway ends at once.
 4. **Nothing left behind.** When the arrival is done no part stays marked, hidden or on its own layer, so nothing that mounts later replays it.

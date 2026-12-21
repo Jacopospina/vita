@@ -41,6 +41,7 @@ related: [ui-shell-left-panel, app-column, global-header, popover, content-switc
 - **Rows leave first,** top first, 10ms apart and fast (`duration-fast-01`, `ease-productive-exit`), so two lists never mix.
 - **Then rows arrive in sequence.** Each follows the row above by 30ms, once the old list has cleared (`fast-02`). They fade in and travel 8px (`duration-moderate-01`, `ease-expressive`).
 - **Six beats at most.** The sixth row and every row after it share the sixth beat, so a long list never keeps people waiting.
+- **Two tabs of one app keep it.** Switching between two [Document tabs](#/components/document-tabs) of the same app changes no level and replays no rows: the selected fill slides from the old tab's row to the new one, as it does between pages of one tab.
 - **A reload doesn't replay it.** At page load the nav is simply in place; only a level change moves rows.
 - **Chevrons lean where they lead.** On hover, › moves a hair right and ‹ a hair left (`duration-fast-02`).
 - **Reduced motion.** Nothing slides: the old rows fade out, then the new ones fade in together.

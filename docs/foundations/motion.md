@@ -52,6 +52,10 @@ avoid_when:
 6. **Same rule, bigger scale.** Variants of one component already morph (*Nothing snaps*, 2); a component and its overlay are variants of one thing too.
 7. **A click is one gesture.** A menu opens on the press and covers its button, so the release of that same click lands on an item: it picks nothing. A press held on the button, dragged onto an item and released there does pick it.
 8. **Off only with a designer's approval.** `liquid={false}` fails the audit (`liquid-off`) unless a `vita-allow` line gives the reason.
+9. **Between places, one material.** A morph between places of one surface (a launcher, a card, a side panel) keeps one material in all of them. The travelling box carries the fill, frost, rim, corner and shadow through the change, and each element's own surface steps aside in both pictures, so the glass never fades or doubles.
+10. **Contents hand over at once.** Inside the box, the old contents give way to the new with no blur (text never blurs) and no empty box between. A part both places share, such as an agent's mark, is pinned so it never jumps.
+11. **Shrinking never overshoots.** Flowing into a smaller control eases out, so the box never dips under the control's own height, and the control's picture slides home with the box instead of snapping at the end.
+12. **Name it only while it moves.** A `view-transition-name` makes an element a backdrop root, so glass inside it loses its frost. Name elements only for the transition and take the names off after.
 
 | Phase | Duration and easing | What moves |
 |---|---|---|

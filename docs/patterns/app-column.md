@@ -16,7 +16,7 @@ related: [side-navigation, ui-shell-left-panel, document-tabs, app-loading, acco
 
 ## Anatomy
 
-- **Head.** The app's name, and its main action beside it: a verb and a noun in sentence case ("New chat", "Create ticket"), or the action's icon alone where the name already says it.
+- **Head.** The app's name, singular (Task, Document, Mail), and its main action beside it: a verb and a noun in sentence case ("New chat", "Create ticket"), or the action's icon alone where the name already says it.
 - **Body.** The app's places as rows, each led by its icon or tile, the current one in the neutral selected fill.
 - **Level.** A place that holds places of its own opens one level deeper in place, as [Side navigation](#/patterns/side-navigation) does: no head, and its first row is a single ‹ with the group's name, the way back and the title in one.
 - **Disclosure row.** A row that opens rows under it in place, with a chevron down when shut and up when open; one open at a time.

@@ -56,6 +56,7 @@ related: [tabs, new-tab, side-navigation, app-column, status-indicators, icon-pl
 - **The front tab joins the sheet.** Colour, border and the flares change together on the default transition; its box stays put, and its weight changes at once.
 - **Dragging is direct.** The held tab follows the pointer with no lag; the others slide aside on the spring, and on release it glides into its slot (`duration-fast-02`, `ease-spring`). A keyboard move glides every tab from where it was.
 - **The count fades and gives back its width** (`reveal-x`) as the row stops overflowing.
+- **Two tabs of one app share one column.** Switching between two tabs of the same app keeps the [App column](#/patterns/app-column) exactly as it stands: no fold, no grow, no rows arriving again. Only the selection slides to the new tab's row and the page changes.
 - **Reduced motion.** Nothing grows, shrinks or slides: tabs appear and leave, and colour still fades.
 
 ## States

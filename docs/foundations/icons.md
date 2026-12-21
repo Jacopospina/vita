@@ -44,4 +44,6 @@ avoid_when:
 | External link | `Launch` |
 | Close | `Close` |
 | Back | `ChevronLeft` |
+| Open in a side panel | `Maximize` |
+| Give a side panel back | `Minimize` |
 | Status | `CheckmarkFilled` · `WarningAltFilled` · `ErrorFilled` · `InformationFilled` |

@@ -25,6 +25,9 @@ Start with: docs/components/choosing-components.md (decision guide) · docs/iden
 - [Accessibility](docs/foundations/accessibility.md): WCAG 2.2 AA is the floor. Components are accessible by default; composition is where teams break it.
   - use: Always
   - avoid: Never "add accessibility later" → check it before calling UI done
+- [App icons](docs/foundations/app-icons.md): An app's own picture, where it stands for the app (its document tab, its tile among all apps, a launcher). Drawn flat, in the app's own colour, with one accent in ink.
+  - use: A document tab that holds an app; An app's tile where all apps are listed, or in a launcher
+  - avoid: Rows, buttons and table cells inside an app → Icon; Empty states and onboarding → Pictograms
 - [Color](docs/foundations/color.md): Semantic tokens only. Color communicates interactivity, status and hierarchy; it never decorates.
   - use: Coloring anything, via semantic utilities (bg-layer-1, text-muted-foreground, border-border-subtle)
   - avoid: Palette colors in product code (bg-blue-500) → semantic tokens, since palette utilities don't exist; Hex/rgb/oklch literals → only semantic tokens; Color as the only carrier of meaning → pair it with an icon and text

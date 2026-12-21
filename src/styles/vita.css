@@ -288,7 +288,7 @@
  */
 @utility stagger {
   & > *, & > :only-child > * {
-    animation: vita-rise-in var(--vita-duration-expressive) var(--vita-ease-expressive-enter) backwards; /* no fill after: a lingering filter would cut glass inside off from its backdrop */
+    animation: vita-rise-in var(--vita-duration-expressive) var(--vita-ease-expressive-enter) backwards; /* no fill after: a part whose animation never runs is simply there (App loading, Rest visible) */
     animation-delay: calc(var(--vita-i, 12) * 70ms * var(--vita-motion-scale));
   }
   & > :only-child:has(> *) { animation: none; }

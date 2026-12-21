@@ -31,6 +31,7 @@ export const manifest: Record<Section, NavEntry[]> = {
   ],
   foundations: [
     { slug: "accessibility", title: "Accessibility" },
+    { slug: "app-icons", title: "App icons", added: "2026-12-21" },
     { slug: "color", title: "Color" },
     { slug: "content", title: "Content, personae & taxonomy" },
     { slug: "vita-for-ai", title: "Vita for AI" },

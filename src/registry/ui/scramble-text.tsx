@@ -132,6 +132,8 @@ export function ScrambleText({ text, loading, length = 12, charset = "letters", 
     <span
       ref={ref}
       aria-busy={busy || undefined}
+      // While it scrambles it stands in for content not here yet, so a page waits for it like for a Skeleton.
+      data-skeleton={busy ? "" : undefined}
       // Never clipped: a cut edge reads as broken. During the short width glide the letters may reach a hair past the
       // box; that is invisible, a flat-cut glyph is not.
       className={cn(

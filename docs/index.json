@@ -123,6 +123,29 @@
     },
     {
       "section": "foundations",
+      "slug": "app-icons",
+      "path": "docs/foundations/app-icons.md",
+      "title": "App icons",
+      "summary": "An app's own picture, where it stands for the app (its document tab, its tile among all apps, a launcher). Drawn flat, in the app's own colour, with one accent in ink.",
+      "status": "stable",
+      "use_when": [
+        "A document tab that holds an app",
+        "An app's tile where all apps are listed, or in a launcher"
+      ],
+      "avoid_when": [
+        "Rows, buttons and table cells inside an app → Icon",
+        "Empty states and onboarding → Pictograms"
+      ],
+      "related": [
+        "icons",
+        "pictograms",
+        "document-tabs",
+        "app-column",
+        "color"
+      ]
+    },
+    {
+      "section": "foundations",
       "slug": "color",
       "path": "docs/foundations/color.md",
       "title": "Color",
