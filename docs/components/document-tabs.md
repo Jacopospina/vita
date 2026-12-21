@@ -52,7 +52,7 @@ related: [tabs, new-tab, side-navigation, app-column, status-indicators, icon-pl
 ## Motion
 
 - **A new tab grows from nothing** while its neighbours make room (240ms, `ease-productive`).
-- **A closed tab fades and closes its space,** gap included (`collapseOut`, 220ms), and its neighbour rises to the front at the same time.
+- **A closed tab fades and closes its space** (`collapseOut`, 220ms), and its neighbour rises to the front at the same time.
 - **The front tab joins the sheet.** Colour, border and the flares change together on the default transition; its box stays put, and its weight changes at once.
 - **Dragging is direct.** The held tab follows the pointer with no lag; the others slide aside on the spring, and on release it glides into its slot (`duration-fast-02`, `ease-spring`). A keyboard move glides every tab from where it was.
 - **The count fades and gives back its width** (`reveal-x`) as the row stops overflowing.

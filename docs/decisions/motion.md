@@ -53,7 +53,6 @@ related: [motion, principles]
 - **Animating the overlay's width and height.** Everything inside would reflow on every frame; a clip reveals the final layout instead.
 - **A caret on a liquid popover.** It would point at a button that's no longer there.
 
-
 ## Revision, 2026-12-21: what Paper learned
 
 - **Text never blurs and keeps its weight.** No keyframe blurs, and `font-weight` left the transition lists: a label takes its new weight at once.

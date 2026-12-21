@@ -199,7 +199,7 @@ export function Pending({ ready, placeholder, children, className }: {
     return () => window.clearTimeout(t)
   }, [leaving])
   return (
-    <div aria-busy={!ready || undefined} className={cn("grid", className)}>
+    <div data-pending="" aria-busy={!ready || undefined} className={cn("grid", className)}>
       {(!ready || handing) && (
         <div aria-hidden className={cn("min-w-0 duration-fast-02 ease-productive-exit [grid-area:1/1]", !waited && !handing && "invisible", ready && "opacity-0")}>
           {/* One rise for the whole placeholder: in a stagger, a Skeleton's shimmer and the rise fight over one animation,

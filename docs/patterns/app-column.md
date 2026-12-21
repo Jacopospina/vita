@@ -32,7 +32,7 @@ related: [side-navigation, ui-shell-left-panel, document-tabs, app-loading, acco
 
 ## Motion
 
-1. **Leaving a place hides its column, quickly.** Going anywhere else (another app, a place with no column, search, a link), the column's rows leave top first, 10ms apart (`duration-fast-01`, `ease-productive-exit`), WHILE the column folds to zero width from its end (`duration-moderate-01`, `ease-productive-exit`), and what stood beside it moves over with it.
+1. **Leaving a place hides its column, quickly.** Going anywhere else (another app, a place with no column, search, a link), the column's rows leave top first, 10ms apart (`duration-fast-01`, `ease-productive-exit`) while the column folds to zero width from its end (`duration-moderate-01`, `ease-productive-exit`), and what stood beside it moves over with it.
 2. **It grows before its rows arrive.** The next column opens from zero, from its start (`duration-moderate-02`, `ease-productive-enter`); only once it is fully open do its rows arrive in sequence, 30ms apart, six beats at most, then the content beside it.
 3. **A column never stands empty.** With nothing to hold (a place with no column, an app still loading) there is no column at all, not even its frame.
 4. **Two open tabs keep it standing.** Switching between two open [Document tabs](#/components/document-tabs) that both show a column, the column keeps its width: only its content swaps, the old rows leaving quickly and the new tab's arriving. Two tabs on the same app and level swap only the page, and the selected row slides to the new tab's place.

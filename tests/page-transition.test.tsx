@@ -4,12 +4,12 @@ import { render, cleanup, act } from "@testing-library/react"
 import { usePageTransition, PAGE_WAIT_MS } from "@/registry/hooks/use-page-transition"
 import { Skeleton } from "@/registry/ui/loading"
 
-function Shell({ page, loading }: { page: string; loading: boolean }) {
+function Shell({ page, loading, waiting }: { page: string; loading: boolean; waiting?: React.ReactNode }) {
   const main = React.useRef<HTMLElement>(null)
   const [shown, leaving] = usePageTransition(page, { container: main })
   return (
     <main ref={main} data-leaving={leaving || undefined}>
-      <div className="stagger">{shown === "b" && loading ? <Skeleton /> : <p>{shown}</p>}</div>
+      <div className="stagger">{shown === "b" && loading ? (waiting ?? <Skeleton />) : <p>{shown}</p>}</div>
     </main>
   )
 }
@@ -50,6 +50,19 @@ describe("usePageTransition: nothing shows between two pages", () => {
     act(() => { vi.advanceTimersByTime(200) })
     expect(main().hasAttribute("data-waiting")).toBe(true)
     act(() => { vi.advanceTimersByTime(PAGE_WAIT_MS) })
+    expect(main().hasAttribute("data-waiting")).toBe(false)
+  })
+
+  it("waits for a Pending whose placeholder is no Skeleton, but never for other busy parts", () => {
+    vi.useFakeTimers()
+    const { rerender } = render(<Shell page="a" loading={false} />)
+    rerender(<Shell page="b" loading waiting={<div data-pending="" aria-busy="true" />} />)
+    act(() => { vi.advanceTimersByTime(200) })
+    expect(main().hasAttribute("data-waiting")).toBe(true)
+    rerender(<Shell page="a" loading={false} />)
+    act(() => { vi.advanceTimersByTime(200) })
+    rerender(<Shell page="b" loading waiting={<div role="progressbar" aria-busy="true" />} />)
+    act(() => { vi.advanceTimersByTime(200) })
     expect(main().hasAttribute("data-waiting")).toBe(false)
   })
 

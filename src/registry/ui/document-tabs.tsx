@@ -367,7 +367,7 @@ export function DocumentTabs({ tabs, value, onValueChange, onClose, onNew, onReo
                   className={cn(
                     // One box for every tab, in every state: as tall as the front tab, so choosing one changes only its
                     // fill, border and weight, never its size or place. The end padding is the ×'s square.
-                    "group/tab relative flex h-(--tab-h) w-full min-w-0 items-center gap-2 rounded-md border border-transparent pb-1 pl-1.5 pe-(--tab-h) text-body text-muted-foreground outline-none focus-ring-inset [--tab-h:calc(var(--spacing-control-lg)+var(--spacing-1))]",
+                    "group/tab relative flex h-(--tab-h) w-full min-w-0 items-center gap-2 rounded-md border border-transparent pb-1 ps-1.5 pe-(--tab-h) text-body text-muted-foreground outline-none focus-ring-inset [--tab-h:calc(var(--spacing-control-lg)+var(--spacing-1))]",
                     "hover:bg-hover hover:text-foreground",
                     // Styled by aria-selected: the tooltip on the same element owns its data-state.
                     // The front tab takes the sheet's colour and opens its bottom edge into it.

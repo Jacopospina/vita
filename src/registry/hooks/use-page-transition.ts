@@ -5,8 +5,9 @@ import { motionMs } from "@/registry/lib/utils"
 const LEAVE_MS = 200
 /** The longest a new page waits unseen for its content before it rises with whatever placeholders it still shows. */
 export const PAGE_WAIT_MS = 1500
-/** What still loading looks like in a page: a Skeleton, or a Pending region that hasn't got its content. */
-const STILL_LOADING = '[data-skeleton], [aria-busy="true"]'
+/** What still loading looks like in a page: a Skeleton, or a Pending region that hasn't got its content. Other busy
+ * parts (an active ProgressBar, a busy Button) are the page's content, so they never hold it. */
+const STILL_LOADING = '[data-skeleton], [data-pending][aria-busy="true"]'
 
 /**
  * usePageTransition, the page transition. When `page` changes, the page on screen leaves first: `leaving` goes on its
