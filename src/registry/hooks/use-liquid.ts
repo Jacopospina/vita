@@ -6,8 +6,9 @@ import { EASE_PRODUCTIVE, motionMs } from "@/registry/lib/utils"
  * surface changing shape like water, never a button and an overlay side by side.
  *
  * Give the overlay's content element its ref. Radix names the overlay on the button that opens it (`aria-controls`),
- * so every Popover, Menu and Modal opened by its Trigger finds its button. Opened any other way (a shortcut, state, a
- * field it anchors to) it has no button to grow from, and it plays its own enter and exit instead.
+ * so every Popover, Menu and Modal opened by its Trigger finds its button. A Modal opened from a button's own click
+ * handler (state, no Trigger) grows from the button just pressed. Opened any other way (a shortcut, a timer, a field
+ * it anchors to) it has no button to grow from, and it plays its own enter and exit instead.
  *
  *   in:  the surface starts as the button (its place, size, corners and colour, its label on top) and widens into the
  *        overlay while the button's face fades out. The button itself hides: the overlay is the button now.
@@ -27,9 +28,11 @@ const SHADOW_ROOM = 64
 const SHAPED = 0.85
 
 function liquefy(content: HTMLElement): (() => void) | undefined {
-  const button = buttonOf(content)
-  if (!button || typeof content.animate !== "function" || !onScreen(button)) return undefined
   const wrapper = content.parentElement?.hasAttribute("data-radix-popper-content-wrapper") ? content.parentElement : null
+  // A floating overlay is placed against its Trigger, so only its Trigger can be its button; a Modal sits in the
+  // centre, so the button that opened it can be any button.
+  const button = buttonOf(content) ?? (wrapper ? null : justPressed(content))
+  if (!button || typeof content.animate !== "function" || !onScreen(button)) return undefined
   content.dataset.liquid = wrapper ? "cover" : ""
   // Unseen until it is placed and starts from the button, so no frame shows it anywhere else.
   content.style.opacity = "0"
@@ -111,6 +114,30 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     stop()
     restoreButton?.()
   }
+}
+
+/**
+ * The control a person pressed last, and when: a click (keyboard Enter and Space on a button click too) is noted in
+ * the capture phase, before the page's own handlers open anything.
+ */
+let pressed: { control: HTMLElement; at: number } | null = null
+const PRESS_OPENS_WITHIN = 1000
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "click",
+    (event) => {
+      const control = (event.target as Element | null)?.closest?.("button, [role='button'], a[href], [role='menuitem']")
+      if (control instanceof HTMLElement) pressed = { control, at: performance.now() }
+    },
+    true,
+  )
+}
+
+/** The button pressed just before this overlay opened, when it opened from that button's click. */
+function justPressed(content: HTMLElement): HTMLElement | null {
+  if (!pressed || performance.now() - pressed.at > PRESS_OPENS_WITHIN) return null
+  const { control } = pressed
+  return control.isConnected && !content.contains(control) ? control : null
 }
 
 /** The button that opened this overlay: Radix gives it `aria-controls` with the overlay's id. */

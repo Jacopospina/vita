@@ -74,3 +74,29 @@ describe("Liquid: a button becomes the overlay it opens", () => {
     expect(button.style.opacity).toBe("")
   })
 })
+
+describe("Liquid: a modal opened from a button's own click", () => {
+  it("grows from the button just pressed, though no Trigger names it", async () => {
+    const { useState } = await import("react")
+    const { Modal, ModalContent } = await import("@/registry/ui/modal")
+    function Upload() {
+      const [open, setOpen] = useState(false)
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Upload</button>
+          <Modal open={open} onOpenChange={setOpen}>
+            <ModalContent aria-describedby={undefined}>
+              <h2>Upload files</h2>
+            </ModalContent>
+          </Modal>
+        </>
+      )
+    }
+    render(<Upload />)
+    const button = screen.getByRole("button", { name: "Upload" })
+    fireEvent.click(button)
+    await screen.findByRole("dialog")
+    await waitFor(() => expect(button.style.opacity).toBe("0"))
+    expect(screen.getByRole("dialog").querySelector("[data-liquid-face]")?.textContent).toBe("Upload")
+  })
+})
