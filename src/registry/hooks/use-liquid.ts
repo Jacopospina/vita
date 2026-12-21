@@ -34,6 +34,9 @@ const LABEL_GONE = 0.3
 const FILL_GONE = 0.6
 const CONTENT_FROM = 0.3
 const CONTENT_SHOWN = 0.8
+/** Closing: the content is gone by this share, and the shadow is drawn in over the first SHADOW_IN before the shape moves. */
+const CONTENT_GONE = 0.35
+const SHADOW_IN = 0.15
 
 function liquefy(content: HTMLElement): (() => void) | undefined {
   const wrapper = content.parentElement?.hasAttribute("data-radix-popper-content-wrapper") ? content.parentElement : null
@@ -81,7 +84,8 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     // The morph's own easing: it starts and lands gently, so the surface never jumps from the button's size to the overlay's.
     const ease = token("--vita-ease-morph", "cubic-bezier(0.45, 0, 0.15, 1)")
     running = [
-      content.animate([shape.asButton, { ...shape.asOverlay, offset: SHAPED }, shape.withShadow], { duration, easing: ease }),
+      // Each step eased on its own (the effect itself runs linear): the shape over its whole share, then the shadow out.
+      content.animate([{ ...shape.asButton, easing: ease }, { ...shape.asOverlay, offset: SHAPED, easing: "ease-out" }, shape.withShadow], { duration, easing: "linear" }),
       face.animate([{ opacity: 1 }, { opacity: 0, offset: FILL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
       label.animate([{ opacity: 1 }, { opacity: 0, offset: LABEL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
       ...ownParts().map((part) =>
@@ -117,8 +121,8 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     const ease = token("--vita-ease-morph", "cubic-bezier(0.45, 0, 0.15, 1)")
     // The morph run backwards: the content goes first, the fill comes back as the shape closes, the label lands last.
     running = [
-      ...ownParts().map((part) => part.animate([{ opacity: 1 }, { opacity: 0, offset: 1 - CONTENT_SHOWN }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" })),
-      content.animate([shape.withShadow, { ...shape.asOverlay, offset: 1 - SHAPED }, shape.asButton], { duration, easing: ease, fill: "forwards" }),
+      ...ownParts().map((part) => part.animate([{ opacity: 1 }, { opacity: 0, offset: CONTENT_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" })),
+      content.animate([{ ...shape.withShadow, easing: "ease-in" }, { ...shape.asOverlay, offset: SHADOW_IN, easing: ease }, shape.asButton], { duration, easing: "linear", fill: "forwards" }),
       face.animate([{ opacity: 0 }, { opacity: 0, offset: 1 - FILL_GONE }, { opacity: 1 }], { duration, easing: "linear", fill: "forwards" }),
       label.animate([{ opacity: 0 }, { opacity: 0, offset: 1 - LABEL_GONE }, { opacity: 1 }], { duration, easing: "linear", fill: "forwards" }),
     ]
