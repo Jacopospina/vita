@@ -78,8 +78,8 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     face = faceOf(button, shape)
     content.append(face)
     const label = face.firstElementChild as HTMLElement
-    // Standard easing: it starts and lands gently, so the surface never jumps from the button's size to the overlay's.
-    const ease = token("--vita-ease-productive", "cubic-bezier(0.2, 0, 0.38, 0.9)")
+    // The morph's own easing: it starts and lands gently, so the surface never jumps from the button's size to the overlay's.
+    const ease = token("--vita-ease-morph", "cubic-bezier(0.45, 0, 0.15, 1)")
     running = [
       content.animate([shape.asButton, { ...shape.asOverlay, offset: SHAPED }, shape.withShadow], { duration, easing: ease }),
       face.animate([{ opacity: 1 }, { opacity: 0, offset: FILL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
@@ -114,7 +114,7 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
     face.style.opacity = "0"
     content.append(face)
     const label = face.firstElementChild as HTMLElement
-    const ease = token("--vita-ease-productive", "cubic-bezier(0.2, 0, 0.38, 0.9)")
+    const ease = token("--vita-ease-morph", "cubic-bezier(0.45, 0, 0.15, 1)")
     // The morph run backwards: the content goes first, the fill comes back as the shape closes, the label lands last.
     running = [
       ...ownParts().map((part) => part.animate([{ opacity: 1 }, { opacity: 0, offset: 1 - CONTENT_SHOWN }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" })),

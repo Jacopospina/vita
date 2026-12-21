@@ -55,8 +55,8 @@ avoid_when:
 
 | Phase | Duration and easing | What moves |
 |---|---|---|
-| Flow out | `duration-moderate-02` (a modal, which travels: `duration-slow-01`), `ease-productive` | The surface takes its shape in the first 80% and lets its shadow out in the rest. The button's label fades over the first 30% and its fill over the first 60%; the overlay's own content fades in from 30% to 80%. Never both at full strength at once |
-| Flow back | `duration-moderate-01`, `ease-productive` | The same, mirrored: the content goes first, the fill returns as the shape closes, the label lands last |
+| Flow out | `duration-moderate-02` (a modal, which travels: `duration-slow-01`), `ease-morph` | The surface takes its shape in the first 80% and lets its shadow out in the rest. The button's label fades over the first 30% and its fill over the first 60%; the overlay's own content fades in from 30% to 80%. Never both at full strength at once |
+| Flow back | `duration-moderate-01`, `ease-morph` | The same, mirrored: the content goes first, the fill returns as the shape closes, the label lands last |
 | Reduced motion | `duration-fast-02` fade | Nothing changes shape: the overlay fades in over the button's place and out again |
 
 The surface is never resized while it flows: it's laid out at its final size from its first frame and revealed from the button's shape (a clip), so nothing inside it reflows.
@@ -128,6 +128,7 @@ The lowest point is at 60% of the enter. Exits never bounce; they are productive
 - **`ease-productive` (+ `-enter`, `-exit`).** Task-focused changes.
 - **`ease-expressive` (+ `-enter`, `-exit`).** Significant moments.
 - **`ease-spring`.** Things users touch: switches, the segmented pill, drag and drop.
+- **`ease-morph`.** One shape turning into another: a button flowing into its overlay and back (*Liquid*). Gentle at both ends, so the shape never jumps; a brand that sharpens its productive or expressive curves leaves this one alone.
 
 ## Choreography
 

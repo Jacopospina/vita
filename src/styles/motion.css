@@ -21,6 +21,8 @@
   --vita-ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
   --vita-ease-expressive-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --vita-ease-expressive-exit: cubic-bezier(0.55, 0, 0.75, 0.2);
+  /* morph: one shape turning into another (Liquid). Gentle at both ends, so no frame jumps; the same in every brand. */
+  --vita-ease-morph: cubic-bezier(0.45, 0, 0.15, 1);
   /* critically damped spring (no visible bounce) */
   --vita-ease-spring: linear(0, 0.18 4%, 0.5 11%, 0.76 19%, 0.9 27%, 0.97 37%, 1.005 50%, 1.008 62%, 1.002 80%, 1);
 }
