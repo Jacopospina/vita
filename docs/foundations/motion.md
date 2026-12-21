@@ -45,7 +45,7 @@ avoid_when:
 > [!IMPORTANT] A component and the overlay it opens are one thing in two states. Between them it flows like water: it changes shape, it never swaps.
 
 1. **A button becomes what it opens.** Clicking a button that opens a popover, a menu or a modal turns the button into that overlay. Its surface widens out of the button's place, size, corners and colour, the button's label fades as the overlay's content shows, and the button is gone while the overlay is open. Only one of them is ever on screen.
-2. **It flows back.** Closing (Escape, a click outside, ×, choosing an item) pours the overlay back into the button's shape and colour, and the button is there again as it lands.
+2. **It flows back: the open, rewound.** Closing (Escape, a click outside, ×, choosing an item) plays the very same morph backwards, frame for frame and at the same speed, so the overlay pours back into the button's shape and colour and the button is there again as it lands. Closed while still opening, it turns round where it is; reopened while closing, the same.
 3. **The button's place is the overlay's first place.** A popover or menu covers its button instead of opening beside it, so nothing is left behind. A modal travels from the button to the centre of the screen while it grows. A modal whose action succeeded still flies up and away (*Modal → Exit choreography*): the work went somewhere, so it doesn't come back.
 4. **Built in.** `PopoverContent`, `MenuContent` and `ModalContent` do it whenever their Trigger opened them (`useLiquid`). A modal opened from a button's own click handler grows from that button too, Trigger or not. Opened any other way (a shortcut, a timer, a right-click) there's no button to flow from, and they play their own enter and exit.
 5. **Fields keep their place.** A field that opens a list (Select, Dropdown, Combobox, Date picker) stays on screen, because it's where people read and type the value; its list grows from it instead.
@@ -56,7 +56,7 @@ avoid_when:
 | Phase | Duration and easing | What moves |
 |---|---|---|
 | Flow out | `duration-moderate-02` (a modal, which travels: `duration-slow-01`), `ease-morph` | The surface takes its shape in the first 80% and lets its shadow out in the rest. The button's label fades over the first 30% and its fill over the first 60%; the overlay's own content fades in from 30% to 80%. Never both at full strength at once |
-| Flow back | `duration-moderate-01`, `ease-morph` | The same, mirrored: the content goes first, the fill returns as the shape closes, the label lands last |
+| Flow back | The flow out's duration, `ease-morph` | The flow out rewound: the same frames played backwards |
 | Reduced motion | `duration-fast-02` fade | Nothing changes shape: the overlay fades in over the button's place and out again |
 
 The surface is never resized while it flows: it's laid out at its final size from its first frame and revealed from the button's shape (a clip), so nothing inside it reflows.

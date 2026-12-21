@@ -358,7 +358,8 @@
 [data-liquid] { animation: none; }
 /* The button's face over the morphing surface is a still picture of it: its label's own reveal never replays there. */
 [data-liquid-face], [data-liquid-face] * { animation: none !important; transition: none !important; }
-[data-liquid][data-state="closed"] { animation: vita-liquid-hold var(--vita-duration-moderate-01) linear both; }
+/* --vita-liquid-close: how long the rewind takes, set by useLiquid; the closed overlay stays until it has played. */
+[data-liquid][data-state="closed"] { animation: vita-liquid-hold var(--vita-liquid-close, var(--vita-duration-moderate-01)) linear both; }
 [data-liquid][data-state="closed"][data-exit="send"] { animation: var(--animate-modal-send); }
 [data-liquid="cover"] { position: relative; min-width: var(--radix-popper-anchor-width, 0px); }
 /* --vita-liquid-gap: the gap the overlay keeps from its button when it doesn't cover it (its side offset). */

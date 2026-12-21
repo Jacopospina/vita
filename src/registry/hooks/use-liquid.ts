@@ -11,7 +11,8 @@ import * as React from "react"
  *
  *   in:  the surface starts as the button (its place, size, corners and colour, its label on top) and widens into the
  *        overlay while the button's face fades out. The button itself hides: the overlay is the button now.
- *   out: the overlay flows back into the button's shape and the face fades back in; the button returns as it goes.
+ *   out: the same morph rewound, frame for frame: the overlay flows back into the button's shape and the face fades
+ *        back in. Closed while it is still opening, it turns round where it is, and so does a reopen while closing.
  *
  * A Popover or Menu covers its button (`data-liquid="cover"`): the button's place is the overlay's first place, so
  * nothing is left behind. A Modal travels from the button to the centre of the screen.
@@ -27,15 +28,12 @@ const SHADOW_ROOM = 64
 const SHAPED = 0.8
 /**
  * One surface, never two: the button's label goes first, its fill turns into the overlay's, and the overlay's own
- * content shows only once the shape is mostly there (fractions of the morph). Closing plays the same, mirrored.
+ * content shows only once the shape is mostly there (fractions of the morph). Closing rewinds the same frames.
  */
 const LABEL_GONE = 0.3
 const FILL_GONE = 0.6
 const CONTENT_FROM = 0.3
 const CONTENT_SHOWN = 0.8
-/** Closing: the content is gone by this share, and the shadow is drawn in over the first SHADOW_IN before the shape moves. */
-const CONTENT_GONE = 0.35
-const SHADOW_IN = 0.15
 
 function liquefy(content: HTMLElement): (() => void) | undefined {
   const wrapper = content.parentElement?.hasAttribute("data-radix-popper-content-wrapper") ? content.parentElement : null
@@ -65,67 +63,82 @@ function liquefy(content: HTMLElement): (() => void) | undefined {
   }
   const placed = () => !wrapper || !wrapper.style.transform.includes("-200%")
 
-  const open = () => {
-    stop()
-    shown = true
-    closing = false
-    content.style.opacity = ""
-    restoreButton ??= hide(button)
-    const shape = onScreen(button) ? shapes(content, button) : null
-    // A covering overlay changes shape in place; a Modal also travels to the centre, so it takes a modal's time.
-    const duration = durationMs(wrapper ? 240 : 400)
-    if (!duration || !shape) {
-      running = [content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs(), easing: "linear" })]
-      return
-    }
+  /** The morph, played from the button to the overlay or rewound: the very same frames, run backwards. */
+  const morph = (shape: Shape, duration: number, rewind: boolean) => {
     face = faceOf(button, shape)
+    if (rewind) face.style.opacity = "0"
     content.append(face)
     const label = face.firstElementChild as HTMLElement
     // The morph's own easing: it starts and lands gently, so the surface never jumps from the button's size to the overlay's.
     const ease = theme().ease
+    // Rewound, every part holds its last frame (the button's) until the overlay is gone.
+    const timing: KeyframeAnimationOptions = { duration, easing: "linear", direction: rewind ? "reverse" : "normal", fill: rewind ? "forwards" : "none" }
+    const held: KeyframeAnimationOptions = { ...timing, fill: "forwards" }
     running = [
       // Each step eased on its own (the effect itself runs linear): the shape over its whole share, then the shadow out.
-      content.animate([{ ...shape.asButton, easing: ease }, { ...shape.asOverlay, offset: SHAPED, easing: "ease-out" }, shape.withShadow], { duration, easing: "linear" }),
-      face.animate([{ opacity: 1 }, { opacity: 0, offset: FILL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
-      label.animate([{ opacity: 1 }, { opacity: 0, offset: LABEL_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
-      ...ownParts().map((part) =>
-        part.animate([{ opacity: 0 }, { opacity: 0, offset: CONTENT_FROM }, { opacity: 1, offset: CONTENT_SHOWN }, { opacity: 1 }], { duration, easing: "linear" }),
-      ),
+      content.animate([{ ...shape.asButton, easing: ease }, { ...shape.asOverlay, offset: SHAPED, easing: "ease-out" }, shape.withShadow], timing),
+      face.animate([{ opacity: 1 }, { opacity: 0, offset: FILL_GONE }, { opacity: 0 }], held),
+      label.animate([{ opacity: 1 }, { opacity: 0, offset: LABEL_GONE }, { opacity: 0 }], held),
+      ...ownParts().map((part) => part.animate([{ opacity: 0 }, { opacity: 0, offset: CONTENT_FROM }, { opacity: 1, offset: CONTENT_SHOWN }, { opacity: 1 }], timing)),
     ]
+    // Open, the face has done its work; a rewind keeps it, since its last frame is the button.
     void running[0].finished.then(() => {
+      if (closing) return
       face?.remove()
       face = null
     }, () => undefined)
   }
 
-  const close = () => {
+  /** A morph still under way turns round where it is, rather than starting again from an end. */
+  const turnRound = () => {
+    if (!face || running.length === 0 || running.some((a) => a.playState !== "running")) return false
+    running.forEach((a) => {
+      a.effect?.updateTiming({ fill: "forwards" })
+      a.reverse()
+    })
+    return true
+  }
+
+  const morphMs = () => durationMs(wrapper ? 240 : 400)
+
+  const open = () => {
+    const turned = closing && turnRound()
+    closing = false
+    shown = true
+    if (turned) return
     stop()
+    content.style.opacity = ""
+    restoreButton ??= hide(button)
+    const shape = onScreen(button) ? shapes(content, button) : null
+    // A covering overlay changes shape in place; a Modal also travels to the centre, so it takes a modal's time.
+    const duration = morphMs()
+    // The closed overlay stays on screen for as long as its rewind takes.
+    content.style.setProperty("--vita-liquid-close", `${Math.max(duration, fadeMs())}ms`)
+    if (!duration || !shape) {
+      running = [content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs(), easing: "linear" })]
+      return
+    }
+    morph(shape, duration, false)
+  }
+
+  const close = () => {
     closing = true
     // A Modal whose action succeeded sends itself away (`data-exit="send"`); everything else flows back.
-    const sent = content.dataset.exit === "send"
-    const shape = !sent && button.isConnected && onScreen(button) ? shapes(content, button) : null
-    const duration = durationMs(150)
-    if (sent) {
+    if (content.dataset.exit === "send") {
+      stop()
       restoreButton?.()
       restoreButton = null
       return
     }
+    if (turnRound()) return
+    stop()
+    const shape = button.isConnected && onScreen(button) ? shapes(content, button) : null
+    const duration = morphMs()
     if (!duration || !shape) {
       running = [content.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs(), easing: "linear", fill: "forwards" })]
       return
     }
-    face = faceOf(button, shape)
-    face.style.opacity = "0"
-    content.append(face)
-    const label = face.firstElementChild as HTMLElement
-    const ease = theme().ease
-    // The morph run backwards: the content goes first, the fill comes back as the shape closes, the label lands last.
-    running = [
-      ...ownParts().map((part) => part.animate([{ opacity: 1 }, { opacity: 0, offset: CONTENT_GONE }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" })),
-      content.animate([{ ...shape.withShadow, easing: "ease-in" }, { ...shape.asOverlay, offset: SHADOW_IN, easing: ease }, shape.asButton], { duration, easing: "linear", fill: "forwards" }),
-      face.animate([{ opacity: 0 }, { opacity: 0, offset: 1 - FILL_GONE }, { opacity: 1 }], { duration, easing: "linear", fill: "forwards" }),
-      label.animate([{ opacity: 0 }, { opacity: 0, offset: 1 - LABEL_GONE }, { opacity: 1 }], { duration, easing: "linear", fill: "forwards" }),
-    ]
+    morph(shape, duration, true)
   }
 
   const settle = () => {
