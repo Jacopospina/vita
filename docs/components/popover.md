@@ -19,8 +19,9 @@ related: [tooltip, modal, menu, filtering]
 1. **Opens on click, never on hover.** Hover content can't be interactive (you can't reach it).
 2. **Small:** 1–3 controls or ~3 sentences. It grows into a panel beyond that.
 3. **Closes** on Escape, on outside click, and after its primary action completes.
-4. **The caret** (`caret`) is used for toggletips and callouts attached to small triggers. Otherwise omit it.
-5. **Toggletip vs tooltip:** a tooltip is for names and short hints; a toggletip is for explanations that deserve a click and may contain a link.
+4. **The caret** (`caret`) points at a trigger that stays beside the popover, so it shows only on a popover that isn't liquid (`liquid={false}`, a designer-approved exception). A liquid popover is its button, so there's nothing to point at.
+5. **Liquid** (*Motion → Liquid*): opened by its PopoverTrigger, the button flows into the popover over the button's place and the popover flows back into it when it closes. Only one of them is on screen at a time.
+6. **Toggletip vs tooltip:** a tooltip is for names and short hints; a toggletip is for explanations that deserve a click and may contain a link.
 
 ## Actions
 

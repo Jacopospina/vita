@@ -1,3 +1,4 @@
+import type * as React from "react"
 import { clsx, type ClassValue } from "clsx"
 import { extendTailwindMerge } from "tailwind-merge"
 
@@ -39,4 +40,21 @@ export function motionMs(ms: number): number {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return 0
   const scale = parseFloat(getComputedStyle(root).getPropertyValue("--vita-motion-scale"))
   return ms * (Number.isFinite(scale) ? Math.max(0, scale) : 1)
+}
+
+/** One ref callback that fills every ref given, for a component that keeps a ref of its own and forwards the caller's. */
+export function composeRefs<T>(...refs: (React.Ref<T> | undefined)[]): React.RefCallback<T> {
+  return (node) => {
+    const cleanups = refs.map((ref) => {
+      if (typeof ref === "function") return ref(node)
+      if (ref) (ref as React.RefObject<T | null>).current = node
+      return undefined
+    })
+    return () => cleanups.forEach((cleanup, i) => {
+      const ref = refs[i]
+      if (typeof cleanup === "function") cleanup()
+      else if (typeof ref === "function") ref(null)
+      else if (ref) (ref as React.RefObject<T | null>).current = null
+    })
+  }
 }

@@ -217,6 +217,7 @@
   --ease-expressive-enter: var(--vita-ease-expressive-enter);
   --ease-expressive-exit: var(--vita-ease-expressive-exit);
   --ease-spring: var(--vita-ease-spring);
+  --ease-morph: var(--vita-ease-morph);
   --default-transition-duration: var(--vita-duration-fast-02);
   --default-transition-timing-function: var(--vita-ease-productive);
 }

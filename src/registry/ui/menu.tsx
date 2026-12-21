@@ -2,7 +2,8 @@ import * as React from "react"
 import { DropdownMenu as MenuPrimitive, ContextMenu as ContextPrimitive } from "radix-ui"
 import type { IconType } from "@/registry/icons"
 import { ChevronRight } from "@/registry/icons"
-import { cn } from "@/registry/lib/utils"
+import { useLiquid } from "@/registry/hooks/use-liquid"
+import { cn, composeRefs } from "@/registry/lib/utils"
 import { Icon, DrawnMark } from "@/registry/ui/icon"
 
 /**
@@ -29,10 +30,19 @@ const itemClasses = cn(
 // The mark is always drawn in the DOM; the item's data-state un-draws it (past the path's end, DRAWN_OFF) when unchecked.
 const indicatorClasses = "absolute left-2.5 flex [&[data-state=unchecked]_path]:[stroke-dashoffset:1.02]"
 
-export function MenuContent({ className, sideOffset = 4, align = "start", ...props }: React.ComponentProps<typeof MenuPrimitive.Content>) {
+/** Liquid: opened by its MenuTrigger, the menu grows out of that button over the button's place (`useLiquid`). */
+export function MenuContent({ className, sideOffset = 4, align = "start", liquid = true, ref, style, ...props }: React.ComponentProps<typeof MenuPrimitive.Content> & { liquid?: boolean }) {
+  const liquefy = useLiquid<HTMLDivElement>(liquid)
   return (
     <MenuPrimitive.Portal>
-      <MenuPrimitive.Content sideOffset={sideOffset} align={align} className={cn(contentClasses, className)} {...props} />
+      <MenuPrimitive.Content
+        ref={composeRefs(ref, liquefy)}
+        sideOffset={sideOffset}
+        align={align}
+        style={{ "--vita-liquid-gap": `${sideOffset}px`, ...style } as React.CSSProperties}
+        className={cn(contentClasses, className)}
+        {...props}
+      />
     </MenuPrimitive.Portal>
   )
 }

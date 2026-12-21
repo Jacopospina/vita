@@ -28,6 +28,7 @@ related: [dialogs, ui-shell-right-panel, popover, notification]
 ## Exit choreography
 
 - **Enter is expressive, exits are productive.** The modal arrives with presence and leaves quickly, the user has already moved on.
+- **Opened by a button, it flows out of it** (*Motion → Liquid*): the button grows into the modal while travelling to the centre, and a dismissal pours it back into the button instead of falling. Opened any other way, it scales in and falls as below.
 - **Dismissed → falls.** ×, Escape or click-outside: it drops with gravity and tilts away.
 - **Sent → flies up.** When its data is submitted successfully (`ModalAction`, `ConfirmModal`), it dips for a beat, then shoots out through the top, solid all the way, it never fades.
 - **Failed → stays.** If the action throws, the modal stays open so the user can fix it.
@@ -55,7 +56,7 @@ related: [dialogs, ui-shell-right-panel, popover, notification]
 3. **Prefer Undo over Confirm** for reversible actions (toast with Undo).
 4. **Never a Cancel, Close or Dismiss button.** ×, Escape and click-outside already close it. The footer is a full-bleed, joined `ActionBar`: one primary, at most one secondary *alternative* (Save as draft, Back).
 5. **Motion:**
-   - Enter: the scrim fades in while the dialog scales from 96%.
+   - Enter: the scrim fades in while the dialog grows out of the button that opened it (*Liquid*), or scales from 96% when nothing did.
    - Exit: faster than enter.
    - Reduced motion: fades only.
 6. **Esc and × always close** transactional and passive modals without losing typed data silently. Warn first if the user has edited something.

@@ -113,6 +113,11 @@ export function createRules({ alias = "@/components/vita" } = {}) {
     msg: `${d.component} \`${d.prop}\` is deprecated since ${d.since} and will be removed in ${d.removeIn}. ${d.use}`,
   })),
   {
+    id: "liquid-off",
+    test: (line) => /<(?:PopoverContent|MenuContent|ModalContent)\b[^<>]*\bliquid=\{false\}/.exec(line),
+    msg: "A button that opens an overlay becomes it (Motion → Liquid). Keep the overlay liquid; turning it off needs a designer's approval.",
+  },
+  {
     id: "foreign-ui",
     test: (line) => /from\s+["'](?:@radix-ui\/[^"']+|radix-ui|@headlessui\/react|@mui\/material|antd|@chakra-ui\/[^"']+|@mantine\/[^"']+|react-bootstrap)["']/.exec(line),
     msg: `UI primitives are wrapped by Vita. Import from "${ALIAS}/…" instead.`,

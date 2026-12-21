@@ -14,6 +14,7 @@ Vita transitions every property change by default and morphs variants. Your job 
 - **Productive** (default): task-focused changes, states, dropdowns, reveals, tables.
 - **Expressive**: significant moments, page changes, the primary action, alerts and notifications appearing, movement that carries meaning.
 - **Glyphs**: an icon that changes with state is a `SwapIcon`: the old glyph morphs into the new one (copy → check), where swapping the `as` of a plain `Icon` would snap. Between the sun and the moon, a light and dark switch, it orbits instead, with nothing to set.
+- **A button becomes what it opens (Liquid).** A button that opens a popover, menu or modal flows into it: the overlay starts as the button (its place, size, corners and colour), widens into itself while the button's label fades, covers the button's place, and pours back into the button when it closes. Only one of them is ever on screen. Vita's `PopoverContent`, `MenuContent` and `ModalContent` do it whenever their Trigger opened them; an overlay you build on Radix yourself takes `useLiquid()` on its content. Fields (Select, Dropdown, Combobox, Date picker) keep their place and their list grows from them. `liquid={false}` needs a designer's approval.
 - **Values**: numbers use `AnimatedNumber` (slot-machine roll, staggered, blur→sharp); changing text uses `AnimatedText` (letter-by-letter stagger, slide up, blur→sharp).
 - **Reorders and layout jumps**: wrap the state change in `morph()` and give moving items a `view-transition-name`.
 - **The space a thing leaves closes over time.** When an item leaves a row, check its NEIGHBOURS, not just the item: a field that fills the row (`flex-1`), the next chip, the button after it. Close the space with it: `Tag onDismiss` does it for you; for your own items use `collapseOut(el)` with `useExit`, or wrap optional controls in `reveal-x` and pull back their gap (`-ml-2` while closed). An exit that fades the item and then lets the row jump is still a snap.
@@ -24,7 +25,7 @@ Vita transitions every property change by default and morphs variants. Your job 
 
 ## Step 2: prefer what the component already does
 
-Vita components ship with correct motion: Modal, Popover, Menu, Tooltip, Toast, Accordion, RightPanel, Toggle, Button press, Skeleton. **Keep their animation as it ships,** because it already follows Vita's choreography and anything added on top fights it.
+Vita components ship with correct motion, Liquid included: Modal, Popover, Menu, Tooltip, Toast, Accordion, RightPanel, Toggle, Button press, Skeleton. **Keep their animation as it ships,** because it already follows Vita's choreography and anything added on top fights it.
 
 - **Changing page:** `usePageTransition`, with the page's major regions in `stagger`. The old page sinks out, then the new one rises in, so never time a page swap by hand.
 - **Waiting for a page's data:** `Pending` around each region that waits. It shows nothing for 300ms, then its Skeletons, then the content rising into their place.

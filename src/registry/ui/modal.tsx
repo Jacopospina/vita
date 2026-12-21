@@ -2,7 +2,8 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { Close } from "@/registry/icons"
-import { cn } from "@/registry/lib/utils"
+import { useLiquid } from "@/registry/hooks/use-liquid"
+import { cn, composeRefs } from "@/registry/lib/utils"
 import { Button, ActionBar, type ButtonProps } from "@/registry/ui/button"
 import { Icon } from "@/registry/ui/icon"
 
@@ -34,10 +35,16 @@ export interface ModalContentProps extends React.ComponentProps<typeof DialogPri
   size?: keyof typeof sizes
   /** Danger modals ignore click-outside and open with focus on × , so a stray Enter never destroys anything. */
   danger?: boolean
+  /**
+   * Opened by its ModalTrigger, the modal grows out of that button and travels to the centre, and a dismissal flows
+   * back into it (`useLiquid`); a successful action still sends it away. Off only with a designer's approval.
+   */
+  liquid?: boolean
 }
 
-export function ModalContent({ size = "md", danger, className, children, ...props }: ModalContentProps) {
+export function ModalContent({ size = "md", danger, liquid = true, className, children, ref, ...props }: ModalContentProps) {
   const closeRef = React.useRef<HTMLButtonElement>(null)
+  const liquefy = useLiquid<HTMLDivElement>(liquid)
   const [exit, setExit] = React.useState<ModalExit>("fall")
   const ctx = React.useMemo(
     () => ({
@@ -54,6 +61,7 @@ export function ModalContent({ size = "md", danger, className, children, ...prop
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-overlay data-[state=open]:animate-enter-fade data-[state=closed]:animate-exit-fade" />
       <DialogPrimitive.Content
         {...props}
+        ref={composeRefs(ref, liquefy)}
         // Every dismissal (click outside, Escape, ×) falls; only a successful action flies up, reset on each open and dismissal.
         onPointerDownOutside={(e) => { if (danger) e.preventDefault(); else setExit("fall"); props.onPointerDownOutside?.(e) }}
         onEscapeKeyDown={(e) => { setExit("fall"); props.onEscapeKeyDown?.(e) }}

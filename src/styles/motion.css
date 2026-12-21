@@ -21,6 +21,8 @@
   --vita-ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
   --vita-ease-expressive-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --vita-ease-expressive-exit: cubic-bezier(0.55, 0, 0.75, 0.2);
+  /* morph: one shape turning into another (Liquid). Gentle at both ends, so no frame jumps; the same in every brand. */
+  --vita-ease-morph: cubic-bezier(0.45, 0, 0.15, 1);
   /* critically damped spring (no visible bounce) */
   --vita-ease-spring: linear(0, 0.18 4%, 0.5 11%, 0.76 19%, 0.9 27%, 0.97 37%, 1.005 50%, 1.008 62%, 1.002 80%, 1);
 }
@@ -348,3 +350,20 @@
 .vita-glow > span:nth-child(4) { --_glow: var(--vita-ai-deep); --_drift: vita-drift-1 23s reverse; left: -9rem; top: -2rem; }
 .vita-glow[data-paused] > span { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .vita-glow > span { animation: none; } }
+
+/* Liquid (useLiquid): an overlay opened by a button grows out of that button and flows back into it, so the hook
+   plays its motion and the overlay's own enter and exit stand down. Closing holds it on screen (Radix waits for this
+   animation to end) while it flows back. A Popover or Menu covers its button: the button's place is its first place. */
+@keyframes vita-liquid-hold { from { opacity: 1 } to { opacity: 1 } }
+[data-liquid] { animation: none; }
+/* The button's face over the morphing surface is a still picture of it: its label's own reveal never replays there. */
+[data-liquid-face], [data-liquid-face] * { animation: none !important; transition: none !important; }
+/* --vita-liquid-close: how long the rewind takes, set by useLiquid; the closed overlay stays until it has played. */
+[data-liquid][data-state="closed"] { animation: vita-liquid-hold var(--vita-liquid-close, var(--vita-duration-moderate-01)) linear both; }
+[data-liquid][data-state="closed"][data-exit="send"] { animation: var(--animate-modal-send); }
+[data-liquid="cover"] { position: relative; min-width: var(--radix-popper-anchor-width, 0px); }
+/* --vita-liquid-gap: the gap the overlay keeps from its button when it doesn't cover it (its side offset). */
+[data-liquid="cover"][data-side="bottom"] { top: calc(-1 * (var(--radix-popper-anchor-height, 0px) + var(--vita-liquid-gap, 0px))); }
+[data-liquid="cover"][data-side="top"] { top: calc(var(--radix-popper-anchor-height, 0px) + var(--vita-liquid-gap, 0px)); }
+[data-liquid="cover"][data-side="right"] { left: calc(-1 * (var(--radix-popper-anchor-width, 0px) + var(--vita-liquid-gap, 0px))); }
+[data-liquid="cover"][data-side="left"] { left: calc(var(--radix-popper-anchor-width, 0px) + var(--vita-liquid-gap, 0px)); }

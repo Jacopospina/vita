@@ -217,7 +217,7 @@
       "slug": "motion",
       "path": "docs/foundations/motion.md",
       "title": "Motion",
-      "summary": "Choreography is everything. Nothing snaps, every change transitions, variants morph like liquid, numbers roll and text reveals.",
+      "summary": "Choreography is everything. Nothing snaps, every change transitions, variants morph like liquid, a button flows into the overlay it opens, numbers roll and text reveals.",
       "status": "stable",
       "use_when": [
         "Always, motion is on by default for every property change"

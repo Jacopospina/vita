@@ -18,3 +18,4 @@ export const SharpTile = () => <div className="rounded-none bg-layer-1 p-3">Shar
 export const Pitch = () => <p title="It's not just a dashboard, it&apos;s mission control">Powerful agents, seamlessly deployed</p>
 // vita-allow hype: a partner's product is called Seamless, approved by @jacopo
 export const Partner = () => <p>Seamless</p>
+export const Stiff = () => <PopoverContent liquid={false}>Opens beside its button</PopoverContent>

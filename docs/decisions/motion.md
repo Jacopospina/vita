@@ -35,3 +35,21 @@ related: [motion, principles]
 - **Static layout never moves.** Layout glide (FLIP) is opt-in, only for lists whose items are added, removed or reordered. Stack and Inline no longer glide by default: font loading and reflow made headings and buttons drift.
 - **No transition before styles exist.** The page sets the boot flag before any CSS applies, and style hot-updates (development) apply with transitions off, otherwise every element animated from its unstyled, top-left default.
 
+## Revision, 2026-12-21: Liquid
+
+- **A button becomes the overlay it opens.** Popover, Menu and Modal opened by their Trigger grow out of the button (its place, size, corners and colour) and flow back into it on close; the button hides while the overlay is open, so only one of them is ever on screen (*Motion → Liquid*, `useLiquid`).
+- **A popover or menu covers its button.** The button's place is the overlay's first place, so nothing is left behind when the button hides.
+- **Still measured, not animated.** The surface is laid out at its final size on its first frame and revealed from the button's shape with a clip, so "floating surfaces never grow from 0" holds: nothing inside reflows, and it grows from the button, not from nothing.
+- **Fields keep their place.** Select, Dropdown, Combobox and Date picker keep their field on screen and their list grows from it.
+- **Off needs a designer.** `liquid={false}` fails the audit (`liquid-off`) without a `vita-allow` reason.
+
+### Why
+
+- **A button and what it opens are one thing in two states.** A popover that scales in beside its button shows two things where there's one, and the eye has to jump between them. Flowing one into the other keeps the person's eye on the same spot, like water changing shape.
+
+### Rejected, avoid
+
+- **Opening beside the button with the button hidden.** It leaves a hole where the button was.
+- **Animating the overlay's width and height.** Everything inside would reflow on every frame; a clip reveals the final layout instead.
+- **A caret on a liquid popover.** It would point at a button that's no longer there.
+
